@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33103.184
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "smart house", "smart house\smart house.csproj", "{989287A0-00EC-4CC3-BD88-54D1C9BB452B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{989287A0-00EC-4CC3-BD88-54D1C9BB452B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{989287A0-00EC-4CC3-BD88-54D1C9BB452B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{989287A0-00EC-4CC3-BD88-54D1C9BB452B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{989287A0-00EC-4CC3-BD88-54D1C9BB452B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2D1C40D5-10DD-42BB-90FA-C11E0E0AB781}
+	EndGlobalSection
+EndGlobal
