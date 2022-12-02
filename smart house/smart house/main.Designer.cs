@@ -28,62 +28,67 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
+            this.buttonMainMain = new System.Windows.Forms.Button();
+            this.buttonMainRules = new System.Windows.Forms.Button();
+            this.buttonMainSchedule = new System.Windows.Forms.Button();
+            this.buttonMainComplaints = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // button1
+            // buttonMainMain
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.button1.Location = new System.Drawing.Point(156, 30);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(109, 45);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "main";
-            this.button1.UseVisualStyleBackColor = true;
+            this.buttonMainMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.buttonMainMain.Location = new System.Drawing.Point(234, 47);
+            this.buttonMainMain.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonMainMain.Name = "buttonMainMain";
+            this.buttonMainMain.Size = new System.Drawing.Size(164, 70);
+            this.buttonMainMain.TabIndex = 0;
+            this.buttonMainMain.Text = "main";
+            this.buttonMainMain.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // buttonMainRules
             // 
-            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.button2.Location = new System.Drawing.Point(303, 30);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(109, 45);
-            this.button2.TabIndex = 1;
-            this.button2.Text = "rules";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            this.buttonMainRules.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.buttonMainRules.Location = new System.Drawing.Point(454, 47);
+            this.buttonMainRules.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonMainRules.Name = "buttonMainRules";
+            this.buttonMainRules.Size = new System.Drawing.Size(164, 70);
+            this.buttonMainRules.TabIndex = 1;
+            this.buttonMainRules.Text = "rules";
+            this.buttonMainRules.UseVisualStyleBackColor = true;
+            this.buttonMainRules.Click += new System.EventHandler(this.buttonMainRules_Click);
             // 
-            // button3
+            // buttonMainSchedule
             // 
-            this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.button3.Location = new System.Drawing.Point(432, 30);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(109, 45);
-            this.button3.TabIndex = 2;
-            this.button3.Text = "schedule ";
-            this.button3.UseVisualStyleBackColor = true;
-            this.button3.Click += new System.EventHandler(this.button3_Click);
+            this.buttonMainSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.buttonMainSchedule.Location = new System.Drawing.Point(648, 47);
+            this.buttonMainSchedule.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonMainSchedule.Name = "buttonMainSchedule";
+            this.buttonMainSchedule.Size = new System.Drawing.Size(164, 70);
+            this.buttonMainSchedule.TabIndex = 2;
+            this.buttonMainSchedule.Text = "schedule ";
+            this.buttonMainSchedule.UseVisualStyleBackColor = true;
+            this.buttonMainSchedule.Click += new System.EventHandler(this.buttonMainSchedule_Click);
             // 
-            // button4
+            // buttonMainComplaints
             // 
-            this.button4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.button4.Location = new System.Drawing.Point(570, 30);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(109, 45);
-            this.button4.TabIndex = 3;
-            this.button4.Text = "complaints";
-            this.button4.UseVisualStyleBackColor = true;
-            this.button4.Click += new System.EventHandler(this.button4_Click);
+            this.buttonMainComplaints.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.buttonMainComplaints.Location = new System.Drawing.Point(855, 47);
+            this.buttonMainComplaints.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonMainComplaints.Name = "buttonMainComplaints";
+            this.buttonMainComplaints.Size = new System.Drawing.Size(164, 70);
+            this.buttonMainComplaints.TabIndex = 3;
+            this.buttonMainComplaints.Text = "complaints";
+            this.buttonMainComplaints.UseVisualStyleBackColor = true;
+            this.buttonMainComplaints.Click += new System.EventHandler(this.buttonMainComplaints_Click);
             // 
             // button5
             // 
-            this.button5.Location = new System.Drawing.Point(354, 145);
+            this.button5.Location = new System.Drawing.Point(234, 274);
+            this.button5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(84, 89);
+            this.button5.Size = new System.Drawing.Size(126, 139);
             this.button5.TabIndex = 4;
             this.button5.Text = "\'reminders\'";
             this.button5.UseVisualStyleBackColor = true;
@@ -91,23 +96,25 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(351, 116);
+            this.label1.Location = new System.Drawing.Point(229, 228);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(73, 16);
+            this.label1.Size = new System.Drawing.Size(115, 25);
             this.label1.TabIndex = 5;
             this.label1.Text = "Reminders";
             // 
             // main
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(820, 368);
+            this.ClientSize = new System.Drawing.Size(1230, 575);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button5);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.buttonMainComplaints);
+            this.Controls.Add(this.buttonMainSchedule);
+            this.Controls.Add(this.buttonMainRules);
+            this.Controls.Add(this.buttonMainMain);
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "main";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -117,10 +124,10 @@
 
         #endregion
 
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button buttonMainMain;
+        private System.Windows.Forms.Button buttonMainRules;
+        private System.Windows.Forms.Button buttonMainSchedule;
+        private System.Windows.Forms.Button buttonMainComplaints;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Label label1;
     }

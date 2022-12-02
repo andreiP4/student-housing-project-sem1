@@ -17,19 +17,19 @@ namespace smart_house
             InitializeComponent();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void buttonMainRules_Click(object sender, EventArgs e)
         {
             rules f2 = new rules();
             f2.Show();
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void buttonMainSchedule_Click(object sender, EventArgs e)
         {
             schedule f3 = new schedule();
             f3.Show();
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void buttonMainComplaints_Click(object sender, EventArgs e)
         {
             complaints f4 = new complaints();
             f4.Show();
