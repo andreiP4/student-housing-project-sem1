@@ -119,7 +119,7 @@ namespace smart_house
 
         }
         //
-
+    
         public void DeleteSpecialEvent(Event event)
         {
 

@@ -8,14 +8,14 @@ namespace smart_house
 {
     public class Event
     {
-        private string eventID;
+        private int eventID;
         private string name;
         private string description;
         private string date;
         private string time;
         private User creator;
 
-        public Event(string eventID, string name, string description, string date, string time, User creator)
+        public Event(int eventID, string name, string description, string date, string time, User creator)
         {
             this.eventID = eventID;
             this.name = name;
@@ -30,7 +30,7 @@ namespace smart_house
     {
         private List<Student> participants;
         private ActivityType type;
-        public Activity(string eventID, string name, string description, string date, string time, User creator, List<Student> participants, ActivityType type) : base(eventID, name, description, date, time, creator)
+        public Activity(int eventID, string name, string description, string date, string time, User creator, List<Student> participants, ActivityType type) : base(eventID, name, description, date, time, creator)
         {
             this.participants = participants;
             this.type = type;
@@ -41,7 +41,7 @@ namespace smart_house
     {
         private User assignedUser;
         private TaskType type;
-        public Task(string eventID, string name, string description, string date, string time, User creator, User assignedUser, TaskType type) : base(eventID, name, description, date, time, creator)
+        public Task(int eventID, string name, string description, string date, string time, User creator, User assignedUser, TaskType type) : base(eventID, name, description, date, time, creator)
         {
             this.assignedUser = assignedUser;
             this.type = type;
