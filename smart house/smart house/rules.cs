@@ -20,12 +20,14 @@ namespace smart_house
         private void buttonRulesMain_Click(object sender, EventArgs e)
         {
             main f1 = new main();
+            this.Hide();
             f1.Show();
         }
 
         private void buttonRulesSchedule_Click(object sender, EventArgs e)
         {
             schedule f3 = new schedule();
+            this.Hide();
             f3.Show();
         }
 

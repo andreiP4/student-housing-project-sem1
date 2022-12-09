@@ -39,7 +39,7 @@ namespace smart_house
         private int addressID;
         private int roomNumber;
 
-        public Student(string username, string password,string firstName, string lastName, string phone, int addressID, int roomNumber) : base(username, password)
+        public Student(string username, string password, string firstName, string lastName, string phone, int addressID, int roomNumber) : base(username, password)
         {
             this.firstName = firstName;
             this.lastName = lastName;
@@ -73,61 +73,62 @@ namespace smart_house
 
         }
 
-        public Reminder[] GetReminders()
-        {
-            return remindersList;
-        }
+        //public Reminder[] GetReminders()
+        //        {
+        //            return reminderslist;
+        //        }
 
-        public Complaint[] GetComplaints()
-        {
-            return complaintsList;
-        }
+        //        public complaint[] getcomplaints()
+        //        {
+        //            return complaintslist;
+        //        }
 
-        public Event[] GetEvents()
-        {
-            return eventsList;
-        }
-    }
+        //        public event[] getevents()
+        //        {
+        //            return eventslist;
+        //        }
+        //    }
 
-    public class Admin : User
-    {
-        private string adminName;
+        //    public class admin : user
+        //    {
+        //        private string adminname;
 
-        public Admin(string username, string password, string adminName) : base(username, password)
-        {
-            this.adminName = adminName;
-        }
+        //        public admin(string username, string password, string adminname) : base(username, password)
+        //        {
+        //            this.adminname = adminname;
+        //        }
 
-        public void ChangeHouseOverview()
-        {
+        //        public void changehouseoverview()
+        //        {
 
-        }
+        //        }
 
-        public void AddStudent(Student student)
-        {
+        //        public void addstudent(student student)
+        //        {
 
-        }
+        //        }
 
-        public void AddSpecialEvent(Event event)
-        {
+        //        public void addspecialevent(event event)
+        //        {
 
-        }
+        //        }
 
-        //?
-        public void DeleteComplaint(Complaint complaint)
-        {
+        //        //?
+        //        public void deletecomplaint(complaint complaint)
+        //        {
 
-        }
-        //
+        //        }
+        //        //
 
-        public void DeleteSpecialEvent(Event event)
-        {
+        //        public void deletespecialevent(event event)
+        //        {
 
-        }
+        //        }
 
-        public void DeleteStudent(Student student)
-        {
+        //        public void deletestudent(student student)
+        //        {
 
-        }
+        //        }
+        //    }
     }
 }

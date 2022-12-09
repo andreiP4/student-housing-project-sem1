@@ -70,6 +70,7 @@ namespace smart_house
             if (is_name_correct == true && is_password_correct == true)
             {
                 main f1 = new main();
+                this.Hide();
                 f1.Show();
             }
             else

@@ -33,15 +33,18 @@
             this.buttonComplaintsRules = new System.Windows.Forms.Button();
             this.buttonComplaintsMain = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.adminComp = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.regComp = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // buttonComplaintsComplaints
             // 
             this.buttonComplaintsComplaints.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonComplaintsComplaints.Location = new System.Drawing.Point(830, 61);
-            this.buttonComplaintsComplaints.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsComplaints.Location = new System.Drawing.Point(553, 39);
             this.buttonComplaintsComplaints.Name = "buttonComplaintsComplaints";
-            this.buttonComplaintsComplaints.Size = new System.Drawing.Size(164, 70);
+            this.buttonComplaintsComplaints.Size = new System.Drawing.Size(109, 45);
             this.buttonComplaintsComplaints.TabIndex = 7;
             this.buttonComplaintsComplaints.Text = "complaints";
             this.buttonComplaintsComplaints.UseVisualStyleBackColor = true;
@@ -49,10 +52,9 @@
             // buttonComplaintsSchedule
             // 
             this.buttonComplaintsSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonComplaintsSchedule.Location = new System.Drawing.Point(622, 61);
-            this.buttonComplaintsSchedule.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsSchedule.Location = new System.Drawing.Point(415, 39);
             this.buttonComplaintsSchedule.Name = "buttonComplaintsSchedule";
-            this.buttonComplaintsSchedule.Size = new System.Drawing.Size(164, 70);
+            this.buttonComplaintsSchedule.Size = new System.Drawing.Size(109, 45);
             this.buttonComplaintsSchedule.TabIndex = 6;
             this.buttonComplaintsSchedule.Text = "schedule ";
             this.buttonComplaintsSchedule.UseVisualStyleBackColor = true;
@@ -61,10 +63,9 @@
             // buttonComplaintsRules
             // 
             this.buttonComplaintsRules.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonComplaintsRules.Location = new System.Drawing.Point(429, 61);
-            this.buttonComplaintsRules.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsRules.Location = new System.Drawing.Point(286, 39);
             this.buttonComplaintsRules.Name = "buttonComplaintsRules";
-            this.buttonComplaintsRules.Size = new System.Drawing.Size(164, 70);
+            this.buttonComplaintsRules.Size = new System.Drawing.Size(109, 45);
             this.buttonComplaintsRules.TabIndex = 5;
             this.buttonComplaintsRules.Text = "rules";
             this.buttonComplaintsRules.UseVisualStyleBackColor = true;
@@ -73,10 +74,9 @@
             // buttonComplaintsMain
             // 
             this.buttonComplaintsMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonComplaintsMain.Location = new System.Drawing.Point(208, 61);
-            this.buttonComplaintsMain.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsMain.Location = new System.Drawing.Point(139, 39);
             this.buttonComplaintsMain.Name = "buttonComplaintsMain";
-            this.buttonComplaintsMain.Size = new System.Drawing.Size(164, 70);
+            this.buttonComplaintsMain.Size = new System.Drawing.Size(109, 45);
             this.buttonComplaintsMain.TabIndex = 4;
             this.buttonComplaintsMain.Text = "main";
             this.buttonComplaintsMain.UseVisualStyleBackColor = true;
@@ -85,24 +85,68 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(204, 192);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(136, 123);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(149, 25);
+            this.label1.Size = new System.Drawing.Size(93, 16);
             this.label1.TabIndex = 8;
             this.label1.Text = "my complaints";
             // 
+            // adminComp
+            // 
+            this.adminComp.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.adminComp.Location = new System.Drawing.Point(673, 338);
+            this.adminComp.Name = "adminComp";
+            this.adminComp.Size = new System.Drawing.Size(75, 70);
+            this.adminComp.TabIndex = 16;
+            this.adminComp.Text = "+";
+            this.adminComp.UseVisualStyleBackColor = true;
+            this.adminComp.Click += new System.EventHandler(this.adminComp_Click);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.label3.Location = new System.Drawing.Point(645, 414);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(131, 20);
+            this.label3.TabIndex = 15;
+            this.label3.Text = "admin complaint";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.label2.Location = new System.Drawing.Point(474, 411);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(138, 20);
+            this.label2.TabIndex = 14;
+            this.label2.Text = "regular complaint";
+            // 
+            // regComp
+            // 
+            this.regComp.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.regComp.Location = new System.Drawing.Point(507, 338);
+            this.regComp.Name = "regComp";
+            this.regComp.Size = new System.Drawing.Size(75, 70);
+            this.regComp.TabIndex = 13;
+            this.regComp.Text = "+";
+            this.regComp.UseVisualStyleBackColor = true;
+            this.regComp.Click += new System.EventHandler(this.regComp_Click);
+            // 
             // complaints
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.adminComp);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.regComp);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.buttonComplaintsComplaints);
             this.Controls.Add(this.buttonComplaintsSchedule);
             this.Controls.Add(this.buttonComplaintsRules);
             this.Controls.Add(this.buttonComplaintsMain);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "complaints";
             this.Text = "complaints";
             this.ResumeLayout(false);
@@ -117,5 +161,9 @@
         private System.Windows.Forms.Button buttonComplaintsRules;
         private System.Windows.Forms.Button buttonComplaintsMain;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button adminComp;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button regComp;
     }
 }

@@ -20,12 +20,14 @@ namespace smart_house
         private void buttonScheduleMaim_Click(object sender, EventArgs e)
         {
             main f1 = new main();
+            this.Hide();
             f1.Show();
         }
 
         private void buttonScheduleRules_Click(object sender, EventArgs e)
         {
             rules f2 = new rules();
+            this.Hide();
             f2.Show();
         }
         private void button3_Click(object sender, EventArgs e)
@@ -36,6 +38,7 @@ namespace smart_house
         private void buttonScheduleComplaints_Click(object sender, EventArgs e)
         {
             complaints f4 = new complaints();
+            this.Hide();
             f4.Show();
         }
     }
