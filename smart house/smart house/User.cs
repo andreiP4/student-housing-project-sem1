@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.Tracing;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,6 +19,8 @@ namespace smart_house
             this.username = username;
             this.password = password;
         }
+        public string Username { get { return username; } }
+        public string Password { get { return password; } }
 
         public void ChangePassword(string newPassword)
         {
@@ -47,6 +50,8 @@ namespace smart_house
             this.addressID = addressID;
             this.roomNumber = roomNumber;
         }
+        public string FirstName { get { return firstName; } }
+        public string LastName { get { return lastName; } }
 
         public void UpdatePhone(string newPhone)
         {
@@ -117,19 +122,19 @@ namespace smart_house
         //        public void deletecomplaint(complaint complaint)
         //        {
 
-<<<<<<< HEAD
-        }
+//<<<<<<< HEAD
+        //}
         //
     
-        public void DeleteSpecialEvent(Event event)
-        {
-=======
+//        public void DeleteSpecialEvent(Event event)
+//        {
+//=======
         //        }
         //        //
 
         //        public void deletespecialevent(event event)
         //        {
->>>>>>> 9b133774ed5f2e9c8665c98427f0e28a0f84d049
+//>>>>>>> 9b133774ed5f2e9c8665c98427f0e28a0f84d049
 
         //        }
 

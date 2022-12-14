@@ -34,6 +34,7 @@
             this.textBoxLoginPassword = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.buttonLogin = new System.Windows.Forms.Button();
+            this.listBox1 = new System.Windows.Forms.ListBox();
             this.SuspendLayout();
             // 
             // label1
@@ -91,11 +92,21 @@
             this.buttonLogin.UseVisualStyleBackColor = true;
             this.buttonLogin.Click += new System.EventHandler(this.buttonLogin_Click);
             // 
+            // listBox1
+            // 
+            this.listBox1.FormattingEnabled = true;
+            this.listBox1.ItemHeight = 25;
+            this.listBox1.Location = new System.Drawing.Point(821, 118);
+            this.listBox1.Name = "listBox1";
+            this.listBox1.Size = new System.Drawing.Size(271, 254);
+            this.listBox1.TabIndex = 6;
+            // 
             // login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(805, 450);
+            this.ClientSize = new System.Drawing.Size(1273, 450);
+            this.Controls.Add(this.listBox1);
             this.Controls.Add(this.buttonLogin);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.textBoxLoginPassword);
@@ -117,5 +128,6 @@
         private System.Windows.Forms.TextBox textBoxLoginPassword;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button buttonLogin;
+        private System.Windows.Forms.ListBox listBox1;
     }
 }
