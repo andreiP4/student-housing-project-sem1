@@ -35,13 +35,8 @@ namespace smart_house
                 studentList.Add(new Student(userList[i - 1].Username, userList[i - 1].Password, data[3], data[4], data[5], Convert.ToInt16(data[6]), Convert.ToInt16(data[7])));
             }
 
-            foreach(var student in studentList)
-            {
-                listBox1.Items.Add(student.FirstName + " - " + student.LastName);
-            }
-
-            
         }
+        
 
         private void buttonLogin_Click(object sender, EventArgs e)
         {
@@ -78,6 +73,8 @@ namespace smart_house
             {
                 MessageBox.Show("The authentication details are incorrect.");
             }
+
+            
 
         }
     }
