@@ -52,6 +52,7 @@
     <Compile Include="adminComp.Designer.cs">
       <DependentUpon>adminComp.cs</DependentUpon>
     </Compile>
+    <Compile Include="App.cs" />
     <Compile Include="Complaint.cs" />
     <Compile Include="complaints.cs">
       <SubType>Form</SubType>

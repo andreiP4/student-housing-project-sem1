@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace smart_house
 {
@@ -19,8 +20,8 @@ namespace smart_house
             this.username = username;
             this.password = password;
         }
-        public string Username { get { return username; } }
-        public string Password { get { return password; } }
+        public string Username { get { return username; } set { this.username = value; } }
+        public string Password { get { return password; } set { this.password = value; } }
 
         public void ChangePassword(string newPassword)
         {
@@ -32,6 +33,7 @@ namespace smart_house
             if (true) return true; //authentication
             return false;
         }
+
     }
 
     public class Student : User
@@ -39,11 +41,12 @@ namespace smart_house
         private string firstName;
         private string lastName;
         private string phone;
-        private int addressID;
-        private int roomNumber;
-
-        public Student(string username, string password, string firstName, string lastName, string phone, int addressID, int roomNumber) : base(username, password)
+        private string addressID;
+        private string roomNumber;
+        private int studentID;
+        public Student(int studentID, string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber) : base(username, password)
         {
+            this.studentID = studentID;
             this.firstName = firstName;
             this.lastName = lastName;
             this.phone = phone;
@@ -58,90 +61,103 @@ namespace smart_house
             this.phone = newPhone;
         }
 
-        public void AddEvent()
+        public int GetStudentID()
         {
-
+            return this.studentID;
         }
 
-        public void AddComplaint()
-        {
+        //public void AddEvent()
+        //{
 
-        }
+        //}
 
-        public void AcceptEvent()
-        {
+        //public void AddComplaint()
+        //{
 
-        }
+        //}
 
-        public void DeclineEvent()
-        {
+        //public void AcceptEvent()
+        //{
 
-        }
+        //}
+
+        //public void DeclineEvent()
+        //{
+
+        //}
 
         //public Reminder[] GetReminders()
-        //        {
-        //            return reminderslist;
-        //        }
+        //{
+        //    return reminderslist;
+        //}
 
-        //        public complaint[] getcomplaints()
-        //        {
-        //            return complaintslist;
-        //        }
+        //public complaint[] getcomplaints()
+        //{
+        //    return complaintslist;
+        //}
 
-        //        public event[] getevents()
+        //public event[] getevents()
         //        {
         //            return eventslist;
         //        }
+    }
+
+    public class Admin : User
+    {
+        private string adminname;
+        private int adminID;
+
+        public Admin(int adminID, string username, string password, string adminname) : base(username, password)
+        {
+            this.adminID = adminID;
+            this.adminname = adminname;
+        }
+
+        public int GetAdminID()
+        {
+            return this.adminID;
+        }
+
+        //    public void changehouseoverview()
+        //    {
+
         //    }
 
-        //    public class admin : user
+        //    public void addstudent(student student)
         //    {
-        //        private string adminname;
 
-        //        public admin(string username, string password, string adminname) : base(username, password)
-        //        {
-        //            this.adminname = adminname;
-        //        }
+        //    }
 
-        //        public void changehouseoverview()
-        //        {
+        //    public void addspecialevent(event event)
+        //                {
 
-        //        }
+        //    }
 
-        //        public void addstudent(student student)
-        //        {
+        //
+        //                public void deletecomplaint(complaint complaint)
+        //    {
 
-        //        }
+        //
+        //    }
 
-        //        public void addspecialevent(event event)
-        //        {
 
-        //        }
-
-        //        //?
-        //        public void deletecomplaint(complaint complaint)
+        //    public void DeleteSpecialEvent(Event event)
         //        {
 
-//<<<<<<< HEAD
+        //
+        //                }
+        //                //
+
+        //                public void deletespecialevent(event event)
+        //                {
+        //
+        //    }
+
+        //                public void deletestudent(student student)
+        //    {
+
+        //    }
         //}
         //
-    
-//        public void DeleteSpecialEvent(Event event)
-//        {
-//=======
-        //        }
-        //        //
-
-        //        public void deletespecialevent(event event)
-        //        {
-//>>>>>>> 9b133774ed5f2e9c8665c98427f0e28a0f84d049
-
-        //        }
-
-        //        public void deletestudent(student student)
-        //        {
-
-        //        }
-        //    }
     }
 }

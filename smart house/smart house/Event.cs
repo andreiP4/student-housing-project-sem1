@@ -47,4 +47,13 @@ namespace smart_house
             this.type = type;
         }
     }
+
+    public class SpecialEvent : Event
+    {
+        private string type;
+        public SpecialEvent(int eventID, string name, string description, string date, string time, User creator, string type) : base(eventID, name, description, date, time, creator)
+        {
+            this.type = type;
+        }
+    }
 }
