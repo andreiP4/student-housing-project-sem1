@@ -40,20 +40,18 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label1.Location = new System.Drawing.Point(184, 142);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(48, 110);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(187, 37);
+            this.label1.Size = new System.Drawing.Size(116, 25);
             this.label1.TabIndex = 0;
             this.label1.Text = "House rules";
             // 
             // buttonRulesComplaints
             // 
             this.buttonRulesComplaints.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonRulesComplaints.Location = new System.Drawing.Point(802, 59);
-            this.buttonRulesComplaints.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonRulesComplaints.Location = new System.Drawing.Point(620, 32);
             this.buttonRulesComplaints.Name = "buttonRulesComplaints";
-            this.buttonRulesComplaints.Size = new System.Drawing.Size(170, 50);
+            this.buttonRulesComplaints.Size = new System.Drawing.Size(127, 45);
             this.buttonRulesComplaints.TabIndex = 7;
             this.buttonRulesComplaints.Text = "complaints";
             this.buttonRulesComplaints.UseVisualStyleBackColor = true;
@@ -62,10 +60,9 @@
             // buttonRulesSchedule
             // 
             this.buttonRulesSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonRulesSchedule.Location = new System.Drawing.Point(603, 59);
-            this.buttonRulesSchedule.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonRulesSchedule.Location = new System.Drawing.Point(433, 32);
             this.buttonRulesSchedule.Name = "buttonRulesSchedule";
-            this.buttonRulesSchedule.Size = new System.Drawing.Size(170, 50);
+            this.buttonRulesSchedule.Size = new System.Drawing.Size(127, 45);
             this.buttonRulesSchedule.TabIndex = 6;
             this.buttonRulesSchedule.Text = "schedule ";
             this.buttonRulesSchedule.UseVisualStyleBackColor = true;
@@ -74,10 +71,9 @@
             // buttonRulesRules
             // 
             this.buttonRulesRules.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonRulesRules.Location = new System.Drawing.Point(410, 59);
-            this.buttonRulesRules.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonRulesRules.Location = new System.Drawing.Point(238, 32);
             this.buttonRulesRules.Name = "buttonRulesRules";
-            this.buttonRulesRules.Size = new System.Drawing.Size(170, 50);
+            this.buttonRulesRules.Size = new System.Drawing.Size(127, 45);
             this.buttonRulesRules.TabIndex = 5;
             this.buttonRulesRules.Text = "rules";
             this.buttonRulesRules.UseVisualStyleBackColor = true;
@@ -85,10 +81,9 @@
             // buttonRulesMain
             // 
             this.buttonRulesMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonRulesMain.Location = new System.Drawing.Point(189, 59);
-            this.buttonRulesMain.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonRulesMain.Location = new System.Drawing.Point(53, 32);
             this.buttonRulesMain.Name = "buttonRulesMain";
-            this.buttonRulesMain.Size = new System.Drawing.Size(170, 50);
+            this.buttonRulesMain.Size = new System.Drawing.Size(127, 45);
             this.buttonRulesMain.TabIndex = 4;
             this.buttonRulesMain.Text = "main";
             this.buttonRulesMain.UseVisualStyleBackColor = true;
@@ -98,25 +93,23 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label2.Location = new System.Drawing.Point(740, 142);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Location = new System.Drawing.Point(428, 110);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(251, 37);
+            this.label2.Size = new System.Drawing.Size(155, 25);
             this.label2.TabIndex = 8;
             this.label2.Text = "House members";
             // 
             // rules
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.buttonRulesComplaints);
             this.Controls.Add(this.buttonRulesSchedule);
             this.Controls.Add(this.buttonRulesRules);
             this.Controls.Add(this.buttonRulesMain);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "rules";
             this.Text = "Form2";
             this.ResumeLayout(false);

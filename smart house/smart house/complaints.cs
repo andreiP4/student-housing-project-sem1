@@ -51,5 +51,7 @@ namespace smart_house
             this.Hide();
             f6.Show();
         }
+
+       
     }
 }

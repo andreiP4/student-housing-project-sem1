@@ -38,10 +38,9 @@
             // buttonScheduleComplaints
             // 
             this.buttonScheduleComplaints.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonScheduleComplaints.Location = new System.Drawing.Point(813, 64);
-            this.buttonScheduleComplaints.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonScheduleComplaints.Location = new System.Drawing.Point(620, 49);
             this.buttonScheduleComplaints.Name = "buttonScheduleComplaints";
-            this.buttonScheduleComplaints.Size = new System.Drawing.Size(170, 50);
+            this.buttonScheduleComplaints.Size = new System.Drawing.Size(127, 49);
             this.buttonScheduleComplaints.TabIndex = 11;
             this.buttonScheduleComplaints.Text = "complaints";
             this.buttonScheduleComplaints.UseVisualStyleBackColor = true;
@@ -50,10 +49,9 @@
             // buttonScheduleSchedule
             // 
             this.buttonScheduleSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonScheduleSchedule.Location = new System.Drawing.Point(614, 64);
-            this.buttonScheduleSchedule.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonScheduleSchedule.Location = new System.Drawing.Point(433, 49);
             this.buttonScheduleSchedule.Name = "buttonScheduleSchedule";
-            this.buttonScheduleSchedule.Size = new System.Drawing.Size(170, 50);
+            this.buttonScheduleSchedule.Size = new System.Drawing.Size(127, 45);
             this.buttonScheduleSchedule.TabIndex = 10;
             this.buttonScheduleSchedule.Text = "schedule ";
             this.buttonScheduleSchedule.UseVisualStyleBackColor = true;
@@ -62,10 +60,9 @@
             // buttonScheduleRules
             // 
             this.buttonScheduleRules.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonScheduleRules.Location = new System.Drawing.Point(420, 64);
-            this.buttonScheduleRules.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonScheduleRules.Location = new System.Drawing.Point(238, 49);
             this.buttonScheduleRules.Name = "buttonScheduleRules";
-            this.buttonScheduleRules.Size = new System.Drawing.Size(170, 50);
+            this.buttonScheduleRules.Size = new System.Drawing.Size(127, 45);
             this.buttonScheduleRules.TabIndex = 9;
             this.buttonScheduleRules.Text = "rules";
             this.buttonScheduleRules.UseVisualStyleBackColor = true;
@@ -74,10 +71,9 @@
             // buttonScheduleMain
             // 
             this.buttonScheduleMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonScheduleMain.Location = new System.Drawing.Point(200, 64);
-            this.buttonScheduleMain.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonScheduleMain.Location = new System.Drawing.Point(53, 49);
             this.buttonScheduleMain.Name = "buttonScheduleMain";
-            this.buttonScheduleMain.Size = new System.Drawing.Size(170, 50);
+            this.buttonScheduleMain.Size = new System.Drawing.Size(127, 45);
             this.buttonScheduleMain.TabIndex = 8;
             this.buttonScheduleMain.Text = "main";
             this.buttonScheduleMain.UseVisualStyleBackColor = true;
@@ -86,24 +82,22 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(195, 172);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(130, 131);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(102, 25);
+            this.label1.Size = new System.Drawing.Size(64, 16);
             this.label1.TabIndex = 12;
             this.label1.Text = "Schedule";
             // 
             // schedule
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.buttonScheduleComplaints);
             this.Controls.Add(this.buttonScheduleSchedule);
             this.Controls.Add(this.buttonScheduleRules);
             this.Controls.Add(this.buttonScheduleMain);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "schedule";
             this.Text = "schedule";
             this.ResumeLayout(false);

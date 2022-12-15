@@ -32,16 +32,16 @@
             this.buttonMainRules = new System.Windows.Forms.Button();
             this.buttonMainSchedule = new System.Windows.Forms.Button();
             this.buttonMainComplaints = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.SuspendLayout();
             // 
             // buttonMainMain
             // 
             this.buttonMainMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainMain.Location = new System.Drawing.Point(156, 30);
+            this.buttonMainMain.Location = new System.Drawing.Point(66, 30);
             this.buttonMainMain.Name = "buttonMainMain";
-            this.buttonMainMain.Size = new System.Drawing.Size(109, 45);
+            this.buttonMainMain.Size = new System.Drawing.Size(127, 45);
             this.buttonMainMain.TabIndex = 0;
             this.buttonMainMain.Text = "main";
             this.buttonMainMain.UseVisualStyleBackColor = true;
@@ -49,9 +49,9 @@
             // buttonMainRules
             // 
             this.buttonMainRules.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainRules.Location = new System.Drawing.Point(303, 30);
+            this.buttonMainRules.Location = new System.Drawing.Point(251, 30);
             this.buttonMainRules.Name = "buttonMainRules";
-            this.buttonMainRules.Size = new System.Drawing.Size(109, 45);
+            this.buttonMainRules.Size = new System.Drawing.Size(127, 45);
             this.buttonMainRules.TabIndex = 1;
             this.buttonMainRules.Text = "rules";
             this.buttonMainRules.UseVisualStyleBackColor = true;
@@ -60,9 +60,9 @@
             // buttonMainSchedule
             // 
             this.buttonMainSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainSchedule.Location = new System.Drawing.Point(432, 30);
+            this.buttonMainSchedule.Location = new System.Drawing.Point(446, 30);
             this.buttonMainSchedule.Name = "buttonMainSchedule";
-            this.buttonMainSchedule.Size = new System.Drawing.Size(109, 45);
+            this.buttonMainSchedule.Size = new System.Drawing.Size(127, 45);
             this.buttonMainSchedule.TabIndex = 2;
             this.buttonMainSchedule.Text = "schedule ";
             this.buttonMainSchedule.UseVisualStyleBackColor = true;
@@ -71,39 +71,37 @@
             // buttonMainComplaints
             // 
             this.buttonMainComplaints.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainComplaints.Location = new System.Drawing.Point(570, 30);
+            this.buttonMainComplaints.Location = new System.Drawing.Point(633, 30);
             this.buttonMainComplaints.Name = "buttonMainComplaints";
-            this.buttonMainComplaints.Size = new System.Drawing.Size(109, 45);
+            this.buttonMainComplaints.Size = new System.Drawing.Size(127, 45);
             this.buttonMainComplaints.TabIndex = 3;
             this.buttonMainComplaints.Text = "complaints";
             this.buttonMainComplaints.UseVisualStyleBackColor = true;
             this.buttonMainComplaints.Click += new System.EventHandler(this.buttonMainComplaints_Click);
             // 
-            // button5
-            // 
-            this.button5.Location = new System.Drawing.Point(156, 174);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(84, 89);
-            this.button5.TabIndex = 4;
-            this.button5.Text = "\'reminders\'";
-            this.button5.UseVisualStyleBackColor = true;
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(153, 146);
+            this.label1.Location = new System.Drawing.Point(63, 95);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(73, 16);
             this.label1.TabIndex = 5;
             this.label1.Text = "Reminders";
             // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(66, 129);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(694, 200);
+            this.flowLayoutPanel1.TabIndex = 6;
+            // 
             // main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(820, 368);
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.button5);
             this.Controls.Add(this.buttonMainComplaints);
             this.Controls.Add(this.buttonMainSchedule);
             this.Controls.Add(this.buttonMainRules);
@@ -121,8 +119,8 @@
         private System.Windows.Forms.Button buttonMainRules;
         private System.Windows.Forms.Button buttonMainSchedule;
         private System.Windows.Forms.Button buttonMainComplaints;
-        private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
     }
 }
 
