@@ -11,7 +11,8 @@ namespace smart_house
         Noise,
         Garbage,
         Cleaning,
-        Groceries
+        Groceries,
+        Other
     }
 
     public enum ActivityType
@@ -32,7 +33,8 @@ namespace smart_house
         Garbage,
         Cleaning,
         Dishes,
-        WateringPlants
+        WateringPlants,
+        Other
     }
 
 }
