@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,9 +13,26 @@ namespace smart_house
 {
     public partial class regular : Form
     {
-        public regular()
+        App app ;
+        List<Student> students = new List<Student>();
+        List<Student> peopleInvolved = new List<Student>();
+        public regular(App app)
         {
             InitializeComponent();
+            //this.comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
+            //this.comboProblem.SelectedIndex = -1;
+            this.app = app;
+
+            students = app.Students;
+            foreach (var person in students)
+            {
+                comboPerson.Items.Add(person.FirstName + " " + person.LastName);
+            }
+
+            foreach (var compaintType in Enum.GetValues(typeof(ComplaintType)))
+            {
+                comboProblem.Items.Add(compaintType);
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -22,23 +40,58 @@ namespace smart_house
 
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void back_Click(object sender, EventArgs e)
         {
-            complaints f4= new complaints();
+            complaints f4= new complaints(app);
             this.Hide();
             f4.Show();
         }
 
+        private void comboPerson_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int index = comboPerson.SelectedIndex;
+            peopleInvolved.Add(students[index]);
+        }
+
         private void enter_Click(object sender, EventArgs e)
         {
-            main f1 = new main();
+            Enum.TryParse(comboProblem.SelectedItem.ToString(), out ComplaintType selectedComplaintType);
+
+            string date = DateTextBox.Text;
+            string comment = CommTextBox.Text;
+
+            bool anonymity = checkBoxAnonimity.Checked;
+
+            Complaint c = new Complaint(1, date, comment, peopleInvolved, anonymity, selectedComplaintType);
+
+            var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");
+
+            
+
+            StreamWriter sw = new StreamWriter(PATH, true);
+
+            app.GetStudent(app.LoggedInUser).AddComplaint(c);
+
+            List<string> idsToJoinList = new List<string>();
+            foreach(Student student in peopleInvolved)
+            {
+                idsToJoinList.Add(student.GetStudentID().ToString());
+            }
+            string idsPeopleInvolved = string.Join(",", idsToJoinList.ToArray());
+
+            string[] csvDataArray = { "1", selectedComplaintType.ToString(), date, comment, app.GetStudent(app.LoggedInUser).GetStudentID().ToString(), idsPeopleInvolved, anonymity.ToString()};
+
+            string csvDataString = string.Join(";", csvDataArray);
+            sw.WriteLine(csvDataString);
+            sw.Close();
+
+
+            main f1 = new main(app);
             this.Hide();
             f1.Show();
         }
+
+        
     }
 }

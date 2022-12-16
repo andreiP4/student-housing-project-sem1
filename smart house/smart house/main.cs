@@ -12,9 +12,11 @@ namespace smart_house
 {
     public partial class main : Form
     {
-        public main()
+        private App app;
+        public main(App app)
         {
             InitializeComponent();
+            this.app = app;
         }
 
         private void buttonMainRules_Click(object sender, EventArgs e)
@@ -33,7 +35,7 @@ namespace smart_house
 
         private void buttonMainComplaints_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints();
+            complaints f4 = new complaints(app);
             this.Hide();
             f4.Show();
         }

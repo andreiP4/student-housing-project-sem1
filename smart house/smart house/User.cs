@@ -3,17 +3,20 @@ using System.Collections.Generic;
 using System.Diagnostics.Tracing;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace smart_house
 {
+    [DataContract]
     public class User
     {
+        [DataMember]
         private string username;
+        [DataMember]
         private string password;
-        private int userID;
 
         public User(string username, string password)
         {
@@ -35,15 +38,24 @@ namespace smart_house
         }
 
     }
-
+    [DataContract]
     public class Student : User
     {
+        [DataMember]
         private string firstName;
+        [DataMember]
         private string lastName;
+        [DataMember]
         private string phone;
+        [DataMember]
         private string addressID;
+        [DataMember]
         private string roomNumber;
+        [DataMember]
         private int studentID;
+        [DataMember]
+        private List<Complaint> complaints;
+
         public Student(int studentID, string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber) : base(username, password)
         {
             this.studentID = studentID;
@@ -52,6 +64,8 @@ namespace smart_house
             this.phone = phone;
             this.addressID = addressID;
             this.roomNumber = roomNumber;
+            this.complaints = new List<Complaint>();
+
         }
         public string FirstName { get { return firstName; } }
         public string LastName { get { return lastName; } }
@@ -64,6 +78,11 @@ namespace smart_house
         public int GetStudentID()
         {
             return this.studentID;
+        }
+
+        public void AddComplaint(Complaint complaint)
+        {
+            complaints.Add(complaint);
         }
 
         //public void AddEvent()
@@ -101,10 +120,12 @@ namespace smart_house
         //            return eventslist;
         //        }
     }
-
+    [DataContract]
     public class Admin : User
     {
+        [DataMember]
         private string adminname;
+        [DataMember]
         private int adminID;
 
         public Admin(int adminID, string username, string password, string adminname) : base(username, password)

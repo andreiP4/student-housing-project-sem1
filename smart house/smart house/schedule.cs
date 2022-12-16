@@ -12,6 +12,7 @@ namespace smart_house
 {
     public partial class schedule : Form
     {
+        private App app;
         public schedule()
         {
             InitializeComponent();
@@ -19,7 +20,7 @@ namespace smart_house
 
         private void buttonScheduleMaim_Click(object sender, EventArgs e)
         {
-            main f1 = new main();
+            main f1 = new main(app);
             this.Hide();
             f1.Show();
         }
@@ -37,7 +38,7 @@ namespace smart_house
 
         private void buttonScheduleComplaints_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints();
+            complaints f4 = new complaints(app);
             this.Hide();
             f4.Show();
         }

@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,6 +16,8 @@ namespace smart_house
     {
         List<Student> studentList;
         List<User> userList;
+        User loggedInUser;
+        App app;
 
         public login()
         {
@@ -32,7 +35,7 @@ namespace smart_house
                 IList<string> data = line.Split(new string[] {","}, StringSplitOptions.RemoveEmptyEntries);
 
                 userList.Add(new User(data[1], data[2]));
-                studentList.Add(new Student(userList[i - 1].Username, userList[i - 1].Password, data[3], data[4], data[5], Convert.ToInt16(data[6]), Convert.ToInt16(data[7])));
+                studentList.Add(new Student(Convert.ToInt16(data[0]),userList[i - 1].Username, userList[i - 1].Password, data[3], data[4], data[5], data[6], data[7]));
             }
 
         }
@@ -42,6 +45,8 @@ namespace smart_house
         {
             string enteredName, enteredPassword, correctName, correctPassword;
             bool isNameCorrect, isPasswordCorrect;
+            
+
             enteredName = textBoxLoginName.Text;
             enteredPassword = textBoxLoginPassword.Text;
 
@@ -51,21 +56,27 @@ namespace smart_house
 
             for(int i = 0; i < userList.Count; i++)
             {
-                if (string.Compare(enteredName, userList[i].Username) == 0)
+                if (string.Compare(enteredName, userList[i].Username) == 0 && string.Compare(enteredPassword, userList[i].Password) == 0)
                 {
                     correctName = userList[i].Username;
-                    isNameCorrect = true;
-                }
-                if (string.Compare(enteredPassword, userList[i].Password) == 0)
-                {
                     correctPassword = userList[i].Password;
+                    loggedInUser = userList[i];
+
+                    isNameCorrect = true;
                     isPasswordCorrect = true;
                 }
             }
 
             if (isNameCorrect == true && isPasswordCorrect == true)
             {
-                main f1 = new main();
+                app = new App(loggedInUser);
+                for(int i = 0; i < studentList.Count; i++)
+                {
+                    app.AddStudent(studentList[i]);
+                }
+
+
+                main f1 = new main(app);
                 this.Hide();
                 f1.Show();
             }
