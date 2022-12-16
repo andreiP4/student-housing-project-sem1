@@ -38,8 +38,9 @@ namespace smart_house
         private int taskIDSeeder;
         [DataMember]
         private int specialEventIDSeeder;
-
+        [DataMember]
         private User loggedInUser;
+
         public User LoggedInUser
         {
             get { return loggedInUser; }

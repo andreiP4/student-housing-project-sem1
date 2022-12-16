@@ -17,6 +17,7 @@ namespace smart_house
         {
             InitializeComponent();
             this.app = app;
+            //MessageBox.Show(app.GetStudent(app.LoggedInUser).ComplaintsReceived.ToString());
         }
 
         private void buttonMainRules_Click(object sender, EventArgs e)

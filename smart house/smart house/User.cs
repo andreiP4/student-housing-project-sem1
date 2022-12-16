@@ -54,7 +54,9 @@ namespace smart_house
         [DataMember]
         private int studentID;
         [DataMember]
-        private List<Complaint> complaints;
+        private List<Complaint> complaintsCreated;
+        [DataMember]
+        private List<Complaint> complaintsReceived;
 
         public Student(int studentID, string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber) : base(username, password)
         {
@@ -64,11 +66,14 @@ namespace smart_house
             this.phone = phone;
             this.addressID = addressID;
             this.roomNumber = roomNumber;
-            this.complaints = new List<Complaint>();
+            this.complaintsCreated = new List<Complaint>();
 
         }
         public string FirstName { get { return firstName; } }
         public string LastName { get { return lastName; } }
+        public List<Complaint> ComplaintsCreated { get { return this.complaintsCreated;  } }
+        public List<Complaint> ComplaintsReceived { get { return this.complaintsReceived;  } }
+
 
         public void UpdatePhone(string newPhone)
         {
@@ -82,7 +87,12 @@ namespace smart_house
 
         public void AddComplaint(Complaint complaint)
         {
-            complaints.Add(complaint);
+            complaintsCreated.Add(complaint);
+        }
+        
+        public void ReceiveComplaint(Complaint complaint)
+        {
+            complaintsReceived.Add(complaint);
         }
 
         //public void AddEvent()

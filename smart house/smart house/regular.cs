@@ -72,8 +72,13 @@ namespace smart_house
             StreamWriter sw = new StreamWriter(PATH, true);
 
             app.GetStudent(app.LoggedInUser).AddComplaint(c);
+            foreach (Student s in peopleInvolved)
+            {
+                s.ReceiveComplaint(c);
+            }
 
             List<string> idsToJoinList = new List<string>();
+
             foreach(Student student in peopleInvolved)
             {
                 idsToJoinList.Add(student.GetStudentID().ToString());
