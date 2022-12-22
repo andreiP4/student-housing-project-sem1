@@ -112,6 +112,7 @@
             this.Controls.Add(this.label1);
             this.Name = "rules";
             this.Text = "Form2";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rules_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();
 

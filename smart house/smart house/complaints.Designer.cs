@@ -158,6 +158,7 @@
             this.Controls.Add(this.buttonComplaintsMain);
             this.Name = "complaints";
             this.Text = "complaints";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.complaints_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();
 

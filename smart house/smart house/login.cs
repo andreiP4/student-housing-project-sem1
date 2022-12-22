@@ -5,10 +5,12 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml;
 
 namespace smart_house
 {
@@ -16,6 +18,7 @@ namespace smart_house
     {
         List<Student> studentList;
         List<User> userList;
+        List<Admin> adminList;
         User loggedInUser;
         App app;
 
@@ -23,12 +26,40 @@ namespace smart_house
         {
             InitializeComponent();
 
-            var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
+            try
+            {
+                string filename = @"..\..\Data\data.xml";
+                FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
+                XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+                List<Type> auxiliaryTypes = new List<Type>
+                    {
+                        typeof(User),
+                        typeof(Student),
+                        typeof(Admin),
+                        typeof(Complaint),
+                        typeof(Event),
+                        typeof(Activity),
+                        typeof(Task),
+                        typeof(SpecialEvent),
+                        typeof(ComplaintType),
+                        typeof(ActivityType),
+                        typeof(TaskType)
+                    };
+                DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+                app = (App)dcs.ReadObject(reader);
+                fs.Close();
+            }
+            catch (Exception ex)
+            { MessageBox.Show(ex.ToString()); }
 
+            var PATH1 = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
+            var PATH2 = Path.Combine(Directory.GetCurrentDirectory(), "Admin.csv");
+
+            adminList = new List<Admin>();
             studentList = new List<Student>();
             userList = new List<User>();
 
-            var lines = File.ReadAllLines(PATH);
+            var lines = File.ReadAllLines(PATH1);
             for (var i = 1; i < lines.Length; i += 1)
             {
                 var line = lines[i];
@@ -37,9 +68,7 @@ namespace smart_house
                 userList.Add(new User(data[1], data[2]));
                 studentList.Add(new Student(Convert.ToInt16(data[0]),userList[i - 1].Username, userList[i - 1].Password, data[3], data[4], data[5], data[6], data[7]));
             }
-
         }
-        
 
         private void buttonLogin_Click(object sender, EventArgs e)
         {
@@ -70,23 +99,47 @@ namespace smart_house
             if (isNameCorrect == true && isPasswordCorrect == true)
             {
                 app = new App(loggedInUser);
-                for(int i = 0; i < studentList.Count; i++)
+                for (int i = 0; i < studentList.Count; i++)
                 {
                     app.AddStudent(studentList[i]);
                 }
 
 
-                main f1 = new main(app);
+                main f1 = new main(app, this);
                 this.Hide();
-                f1.Show();
+                f1.ShowDialog();
             }
             else
             {
                 MessageBox.Show("The authentication details are incorrect.");
             }
-
-            
-
+        }
+        public void login_FormClosing(object sender, EventArgs e)
+        {
+            try
+            {
+                string filename = @"..\..\Data\data.xml";
+                FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Write);
+                List<Type> auxiliaryTypes = new List<Type>
+                    {
+                        typeof(User),
+                        typeof(Student),
+                        typeof(Admin),
+                        typeof(Complaint),
+                        typeof(Event),
+                        typeof(Activity),
+                        typeof(Task),
+                        typeof(SpecialEvent),
+                        typeof(ComplaintType),
+                        typeof(ActivityType),
+                        typeof(TaskType)
+                    };
+                DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+                dcs.WriteObject(fs, app);
+                fs.Close();
+            }
+            catch (Exception ex)
+            { MessageBox.Show(ex.ToString()); }
         }
     }
 }

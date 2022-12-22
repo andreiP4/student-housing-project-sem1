@@ -13,15 +13,17 @@ namespace smart_house
 {
     public partial class regular : Form
     {
-        App app ;
+        private App app;
+        private login login;
         List<Student> students = new List<Student>();
         List<Student> peopleInvolved = new List<Student>();
-        public regular(App app)
+        public regular(App app, login login)
         {
             InitializeComponent();
             //this.comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
             //this.comboProblem.SelectedIndex = -1;
             this.app = app;
+            this.login = login;
 
             students = app.Students;
             foreach (var person in students)
@@ -43,9 +45,10 @@ namespace smart_house
 
         private void back_Click(object sender, EventArgs e)
         {
-            complaints f4= new complaints(app);
+            complaints f4= new complaints(app, login);
             this.Hide();
-            f4.Show();
+            f4.ShowDialog();
+            this.Close();
         }
 
         private void comboPerson_SelectedIndexChanged(object sender, EventArgs e)
@@ -87,11 +90,14 @@ namespace smart_house
             sw.Close();
 
 
-            main f1 = new main(app);
+            main f1 = new main(app, login);
             this.Hide();
-            f1.Show();
+            f1.ShowDialog();
+            this.Close();
         }
-
-        
+        public void regularComplaint_FormClosing(object sender, EventArgs e)
+        {
+            login.Close();
+        }
     }
 }

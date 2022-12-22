@@ -180,6 +180,7 @@
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "regular";
             this.Text = "regular";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.regularComplaint_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();
 

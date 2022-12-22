@@ -13,23 +13,28 @@ namespace smart_house
     public partial class schedule : Form
     {
         private App app;
-        public schedule()
+        private login login;
+        public schedule(App app, login login)
         {
             InitializeComponent();
+            this.app = app;
+            this.login = login;
         }
 
         private void buttonScheduleMaim_Click(object sender, EventArgs e)
         {
-            main f1 = new main(app);
+            main f1 = new main(app, login);
             this.Hide();
-            f1.Show();
+            f1.ShowDialog();
+            this.Close();
         }
 
         private void buttonScheduleRules_Click(object sender, EventArgs e)
         {
-            rules f2 = new rules();
+            rules f2 = new rules(app, login);
             this.Hide();
-            f2.Show();
+            f2.ShowDialog();
+            this.Close();
         }
         private void button3_Click(object sender, EventArgs e)
         {
@@ -38,9 +43,14 @@ namespace smart_house
 
         private void buttonScheduleComplaints_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints(app);
+            complaints f4 = new complaints(app, login);
             this.Hide();
-            f4.Show();
+            f4.ShowDialog();
+            this.Close();
+        }
+        public void schedule_FormClosing(object sender, EventArgs e)
+        {
+            login.Close();
         }
     }
 }
