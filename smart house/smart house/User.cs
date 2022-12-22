@@ -37,6 +37,7 @@ namespace smart_house
             return false;
         }
 
+
     }
     [DataContract]
     public class Student : User
@@ -67,8 +68,10 @@ namespace smart_house
             this.addressID = addressID;
             this.roomNumber = roomNumber;
             this.complaintsCreated = new List<Complaint>();
+            this.complaintsReceived = new List<Complaint>();
 
         }
+        public int StudentId { get { return this.studentID; } }
         public string FirstName { get { return firstName; } }
         public string LastName { get { return lastName; } }
         public List<Complaint> ComplaintsCreated { get { return this.complaintsCreated;  } }

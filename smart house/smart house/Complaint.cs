@@ -11,7 +11,7 @@ namespace smart_house
     public class Complaint
     {
         [DataMember]
-        private int complaintID;
+        private int id;
         [DataMember]
         public string date;
         [DataMember]
@@ -24,7 +24,6 @@ namespace smart_house
         private ComplaintType type;
 
         private static int idSeeder = 0;
-        private int id;
 
         public Complaint(int complaintID, string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type)
         {
@@ -38,9 +37,10 @@ namespace smart_house
             idSeeder++;
         }
 
-        public int GetComplaintID()
+
+        public int Id
         {
-            return complaintID;
+            get { return id; }
         }
 
     }

@@ -33,16 +33,16 @@
             this.buttonMainSchedule = new System.Windows.Forms.Button();
             this.buttonMainComplaints = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.listBoxReminders = new System.Windows.Forms.ListBox();
             this.SuspendLayout();
             // 
             // buttonMainMain
             // 
             this.buttonMainMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainMain.Location = new System.Drawing.Point(50, 24);
-            this.buttonMainMain.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonMainMain.Location = new System.Drawing.Point(100, 46);
+            this.buttonMainMain.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonMainMain.Name = "buttonMainMain";
-            this.buttonMainMain.Size = new System.Drawing.Size(95, 37);
+            this.buttonMainMain.Size = new System.Drawing.Size(190, 71);
             this.buttonMainMain.TabIndex = 0;
             this.buttonMainMain.Text = "main";
             this.buttonMainMain.UseVisualStyleBackColor = true;
@@ -50,10 +50,10 @@
             // buttonMainRules
             // 
             this.buttonMainRules.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainRules.Location = new System.Drawing.Point(188, 24);
-            this.buttonMainRules.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonMainRules.Location = new System.Drawing.Point(376, 46);
+            this.buttonMainRules.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonMainRules.Name = "buttonMainRules";
-            this.buttonMainRules.Size = new System.Drawing.Size(95, 37);
+            this.buttonMainRules.Size = new System.Drawing.Size(190, 71);
             this.buttonMainRules.TabIndex = 1;
             this.buttonMainRules.Text = "rules";
             this.buttonMainRules.UseVisualStyleBackColor = true;
@@ -62,10 +62,10 @@
             // buttonMainSchedule
             // 
             this.buttonMainSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainSchedule.Location = new System.Drawing.Point(334, 24);
-            this.buttonMainSchedule.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonMainSchedule.Location = new System.Drawing.Point(668, 46);
+            this.buttonMainSchedule.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonMainSchedule.Name = "buttonMainSchedule";
-            this.buttonMainSchedule.Size = new System.Drawing.Size(95, 37);
+            this.buttonMainSchedule.Size = new System.Drawing.Size(190, 71);
             this.buttonMainSchedule.TabIndex = 2;
             this.buttonMainSchedule.Text = "schedule ";
             this.buttonMainSchedule.UseVisualStyleBackColor = true;
@@ -74,10 +74,10 @@
             // buttonMainComplaints
             // 
             this.buttonMainComplaints.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.buttonMainComplaints.Location = new System.Drawing.Point(475, 24);
-            this.buttonMainComplaints.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonMainComplaints.Location = new System.Drawing.Point(950, 46);
+            this.buttonMainComplaints.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonMainComplaints.Name = "buttonMainComplaints";
-            this.buttonMainComplaints.Size = new System.Drawing.Size(95, 37);
+            this.buttonMainComplaints.Size = new System.Drawing.Size(190, 71);
             this.buttonMainComplaints.TabIndex = 3;
             this.buttonMainComplaints.Text = "complaints";
             this.buttonMainComplaints.UseVisualStyleBackColor = true;
@@ -86,33 +86,34 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(47, 77);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(94, 148);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(57, 13);
+            this.label1.Size = new System.Drawing.Size(115, 25);
             this.label1.TabIndex = 5;
             this.label1.Text = "Reminders";
             // 
-            // flowLayoutPanel1
+            // listBoxReminders
             // 
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(50, 105);
-            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(520, 162);
-            this.flowLayoutPanel1.TabIndex = 6;
+            this.listBoxReminders.FormattingEnabled = true;
+            this.listBoxReminders.ItemHeight = 25;
+            this.listBoxReminders.Location = new System.Drawing.Point(100, 215);
+            this.listBoxReminders.Name = "listBoxReminders";
+            this.listBoxReminders.Size = new System.Drawing.Size(372, 179);
+            this.listBoxReminders.TabIndex = 6;
             // 
             // main
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(600, 366);
-            this.Controls.Add(this.flowLayoutPanel1);
+            this.ClientSize = new System.Drawing.Size(1200, 704);
+            this.Controls.Add(this.listBoxReminders);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.buttonMainComplaints);
             this.Controls.Add(this.buttonMainSchedule);
             this.Controls.Add(this.buttonMainRules);
             this.Controls.Add(this.buttonMainMain);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "main";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -127,7 +128,7 @@
         private System.Windows.Forms.Button buttonMainSchedule;
         private System.Windows.Forms.Button buttonMainComplaints;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.ListBox listBoxReminders;
     }
 }
 

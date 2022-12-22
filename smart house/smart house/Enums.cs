@@ -55,6 +55,10 @@ namespace smart_house
         [EnumMember]
         WateringPlants,
         [EnumMember]
+        Party,
+        [EnumMember]
+        Noice,
+        [EnumMember]
         Other
     }
 

@@ -41,15 +41,10 @@ namespace smart_house
         [DataMember]
         private User loggedInUser;
 
-        public User LoggedInUser
-        {
-            get { return loggedInUser; }
-        }
+        
 
-        public App(User loggedInUser)
+        public App()
         {
-            this.loggedInUser = loggedInUser;
-
             this.studentIDSeeder = 0;
             this.adminIDSeeder = 0;
             this.complaintIDSeeder = 0;
@@ -69,6 +64,11 @@ namespace smart_house
             get { return this.students; }
         }
 
+        public User LoggedInUser
+        {
+            get { return loggedInUser; }
+            set { loggedInUser = value; }
+        }
 
         public Student GetStudent(User user)
         {
@@ -79,7 +79,27 @@ namespace smart_house
                     return s;
                 } 
             }
+            
+
             return null;
+        }
+
+        public List<Complaint> GetComplaintsById(List<int> ids)
+        {
+            List<Complaint> complaintsFinalList = new List<Complaint>();
+
+            foreach(var complaint in complaints)
+            {
+                for (int i = 0; i <= ids.Count; i = i++)
+                {
+                    if (complaint.Id == ids[i])
+                    {
+                        complaintsFinalList.Add(complaint);
+                    }
+                }
+            }
+
+            return complaintsFinalList;
         }
 
         #region student management
@@ -113,6 +133,24 @@ namespace smart_house
             }
         }
 
+        public List<Student> GetStudentsById(List<int> ids)
+        {
+            List<Student> studentsFinalList = new List<Student>();
+
+            foreach (var student in students)
+            {
+                for (int i = 0; i <= ids.Count; i = i++)
+                {
+                    if (student.StudentId == ids[i])
+                    {
+                        studentsFinalList.Add(student);
+                    }
+                }
+            }
+
+            return studentsFinalList;
+        }
+
         #endregion
         #region admin management
 
@@ -142,6 +180,11 @@ namespace smart_house
 
         #endregion
         #region complaint management
+
+        public void AddComplaint(Complaint complaint)
+        {
+            complaints.Add(complaint);
+        }
 
         //public void AddComplaint(Student complainer, string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type)
         //{
