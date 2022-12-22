@@ -9,13 +9,11 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Linq;
 
 namespace smart_house
 {
     public partial class login : Form
     {
-        List<Student> studentList;
         List<User> userList;
         User loggedInUser;
         App app = new App();
@@ -26,7 +24,6 @@ namespace smart_house
 
             var PATHstudents = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
 
-            studentList = new List<Student>();
             userList = new List<User>();
 
             var lineStudents = File.ReadAllLines(PATHstudents);
@@ -36,11 +33,10 @@ namespace smart_house
                 IList<string> data = line.Split(new string[] { "," }, StringSplitOptions.RemoveEmptyEntries);
 
                 userList.Add(new User(data[1], data[2]));
-                studentList.Add(new Student(Convert.ToInt16(data[0]), userList[i - 1].Username, userList[i - 1].Password, data[3], data[4], data[5], data[6], data[7]));
+
+                app.AddStudent(new Student(userList[i - 1].Username, userList[i - 1].Password, data[3], data[4], data[5], data[6], data[7]));
             }
 
-
-            
 
             var PATHcomplaints = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");
             var linesComplaints = File.ReadAllLines(PATHcomplaints);
@@ -52,42 +48,38 @@ namespace smart_house
                 var line = linesComplaints[i];
                 IList<string> data = line.Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
 
+                List<string> peopleInvolvedIds = data[5].Split(',').ToList();
+
                 List<int> idsPeopleInvolved = new List<int>();
-                foreach(var id in data[5])
+                List<Student> peopleInvolved = new List<Student>();
+                foreach (var id in peopleInvolvedIds)
                 {
-                    idsPeopleInvolved.Add(Convert.ToInt16(id));
+                    Student studentById = app.GetStudentById(Convert.ToInt32(id));
+                    peopleInvolved.Add(studentById);
                 }
 
-                Enum.TryParse(data[1], out ComplaintType complaintType);
-                List<Student> peopleInvolved = app.GetStudentsById(idsPeopleInvolved);
-
-                testListBool[i-1] = data[6];
-                //MessageBox.Show(data[6]);
-                //string testString = "TRUE";
+                testListBool[i - 1] = data[6];
                 string boolLowercase = data[6].ToLower();
-                //string boolLowercase = "true";
 
-                app.AddComplaint(new Complaint(Convert.ToInt16(data[0]), data[2], data[3], peopleInvolved, Convert.ToBoolean(boolLowercase), complaintType));
+                Enum.TryParse(data[1], out ComplaintType complaintType);
+
+                MessageBox.Show(complaintType.ToString());
+
+                Student complaintCreator = app.GetStudentById(Convert.ToInt16(data[4]));
+
+                app.AddComplaint(new Complaint(data[2], data[3], peopleInvolved, Convert.ToBoolean(boolLowercase), complaintType, complaintCreator));
             }
-
-            //MessageBox.Show(string.Join(", ", testListBool));
-            
-
-
-
             
         }
         
 
         private void buttonLogin_Click(object sender, EventArgs e)
         {
-            string enteredName, enteredPassword, correctName, correctPassword;
+            string enteredName, enteredPassword;
             bool isNameCorrect, isPasswordCorrect;
-            
 
             enteredName = textBoxLoginName.Text;
             enteredPassword = textBoxLoginPassword.Text;
-
 
             isNameCorrect = false;
             isPasswordCorrect = false;
@@ -96,8 +88,6 @@ namespace smart_house
             {
                 if (string.Compare(enteredName, userList[i].Username) == 0 && string.Compare(enteredPassword, userList[i].Password) == 0)
                 {
-                    correctName = userList[i].Username;
-                    correctPassword = userList[i].Password;
                     loggedInUser = userList[i];
 
                     isNameCorrect = true;
@@ -108,12 +98,7 @@ namespace smart_house
             if (isNameCorrect == true && isPasswordCorrect == true)
             {
                 app.LoggedInUser = loggedInUser;
-                for(int i = 0; i < studentList.Count; i++)
-                {
-                    app.AddStudent(studentList[i]);
-                }
-
-
+               
                 main f1 = new main(app);
                 this.Hide();
                 f1.Show();

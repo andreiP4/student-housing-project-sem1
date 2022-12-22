@@ -19,6 +19,8 @@ namespace smart_house
         [EnumMember]
         Groceries,
         [EnumMember]
+        Party,
+        [EnumMember]
         Other
     }
     [DataContract]
@@ -54,10 +56,6 @@ namespace smart_house
         Dishes,
         [EnumMember]
         WateringPlants,
-        [EnumMember]
-        Party,
-        [EnumMember]
-        Noice,
         [EnumMember]
         Other
     }

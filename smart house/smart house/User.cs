@@ -7,6 +7,7 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace smart_house
 {
@@ -58,10 +59,12 @@ namespace smart_house
         private List<Complaint> complaintsCreated;
         [DataMember]
         private List<Complaint> complaintsReceived;
+        [DataMember]
+        private static int idSeeder = 1;
 
-        public Student(int studentID, string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber) : base(username, password)
+        public Student(string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber) : base(username, password)
         {
-            this.studentID = studentID;
+            this.studentID = idSeeder;
             this.firstName = firstName;
             this.lastName = lastName;
             this.phone = phone;
@@ -70,7 +73,10 @@ namespace smart_house
             this.complaintsCreated = new List<Complaint>();
             this.complaintsReceived = new List<Complaint>();
 
+            idSeeder++;
         }
+        
+
         public int StudentId { get { return this.studentID; } }
         public string FirstName { get { return firstName; } }
         public string LastName { get { return lastName; } }
@@ -88,11 +94,11 @@ namespace smart_house
             return this.studentID;
         }
 
-        public void AddComplaint(Complaint complaint)
+        public void AddCreatedComplaint(Complaint complaint)
         {
             complaintsCreated.Add(complaint);
         }
-        
+
         public void ReceiveComplaint(Complaint complaint)
         {
             complaintsReceived.Add(complaint);

@@ -22,10 +22,12 @@ namespace smart_house
         private bool anonymity;
         [DataMember]
         private ComplaintType type;
+        [DataMember]
+        private Student complaintCreator;
 
-        private static int idSeeder = 0;
+        private static int idSeeder = 1;
 
-        public Complaint(int complaintID, string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type)
+        public Complaint(string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type, Student complaintCreator)
         {
             this.id = idSeeder;
             this.date = date;
@@ -33,14 +35,26 @@ namespace smart_house
             this.peopleInvolved = peopleInvolved;
             this.anonymity = anonymity;
             this.type = type;
+            this.complaintCreator = complaintCreator;
 
             idSeeder++;
+
         }
-
-
         public int Id
         {
             get { return id; }
+        }
+        public Student ComplaintCreator
+        {
+            get { return complaintCreator; }
+        }
+        public List<Student> PeopleInvolved
+        {
+            get { return peopleInvolved; }
+        }
+        public ComplaintType Type
+        {
+            get { return type; }
         }
 
     }

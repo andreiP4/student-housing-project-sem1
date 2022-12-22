@@ -63,19 +63,18 @@ namespace smart_house
 
             bool anonymity = checkBoxAnonimity.Checked;
 
-            Complaint c = new Complaint(1, date, comment, peopleInvolved, anonymity, selectedComplaintType);
+            Complaint c = new Complaint(date, comment, peopleInvolved, anonymity, selectedComplaintType, app.GetStudent(app.LoggedInUser));
+            app.AddComplaint(c);
 
             var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");
-
-            
-
             StreamWriter sw = new StreamWriter(PATH, true);
 
-            app.GetStudent(app.LoggedInUser).AddComplaint(c);
-            foreach (Student s in peopleInvolved)
-            {
-                s.ReceiveComplaint(c);
-            }
+            //app.GetStudent(app.LoggedInUser).AddComplaint(c);
+
+            //foreach (Student s in peopleInvolved)
+            //{
+            //    s.ReceiveComplaint(c);
+            //}
 
             List<string> idsToJoinList = new List<string>();
 

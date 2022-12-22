@@ -27,7 +27,7 @@ namespace smart_house
             
             loggedInUser = app.LoggedInUser;
             loggedInStudent = app.GetStudent(loggedInUser);
-            
+
 
             //loggedInStudent.ReceiveComplaint();
 
@@ -38,7 +38,7 @@ namespace smart_house
             {
                 foreach (Complaint complaint in complaintsReceived)
                 {
-                    listBoxReminders.Items.Add(complaint);
+                    listBoxReminders.Items.Add(complaint.Type);
                 }
             }
             
