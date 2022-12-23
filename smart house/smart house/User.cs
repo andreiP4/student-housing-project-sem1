@@ -138,14 +138,14 @@ namespace smart_house
     public class Admin : User
     {
         [DataMember]
-        private string adminname;
-        [DataMember]
         private int adminID;
+        [DataMember]
+        private static int adminIDSeeder = 1;
 
-        public Admin(int adminID, string username, string password, string adminname) : base(username, password)
+        public Admin(string username, string password) : base(username, password)
         {
-            this.adminID = adminID;
-            this.adminname = adminname;
+            this.adminID = adminIDSeeder;
+            adminIDSeeder++;
         }
 
         public int GetAdminID()

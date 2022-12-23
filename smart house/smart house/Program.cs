@@ -18,12 +18,14 @@ namespace smart_house
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
+        private static App app = new App();
         [STAThread]
+
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new login());
+            Application.Run(new login(app));
         }
     }
 }

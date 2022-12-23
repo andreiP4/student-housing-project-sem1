@@ -18,37 +18,44 @@ namespace smart_house
     {
         User loggedInUser;
         App app = new App();
+        private bool programRan = false;
 
-        public login()
+        public login(App app)
         {
             InitializeComponent();
+            this.app = app;
 
-            //try
+
+
+            //if (programRan)
             //{
-            //    string filename = @"..\..\Data\data.xml";
-            //    FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
-            //    XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
-            //    List<Type> auxiliaryTypes = new List<Type>
-            //        {
-            //            typeof(User),
-            //            typeof(Student),
-            //            typeof(Admin),
-            //            typeof(Complaint),
-            //            typeof(Event),
-            //            typeof(Activity),
-            //            typeof(Task),
-            //            typeof(SpecialEvent),
-            //            typeof(ComplaintType),
-            //            typeof(ActivityType),
-            //            typeof(TaskType)
-            //        };
-            //    DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
-            //    app = (App)dcs.ReadObject(reader);
-            //    fs.Close();
+            //    try
+            //    {
+            //        string filename = @"..\..\Data\data.xml";
+            //        FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
+            //        XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+            //        List<Type> auxiliaryTypes = new List<Type>
+            //            {
+            //                typeof(User),
+            //                typeof(Student),
+            //                typeof(Admin),
+            //                typeof(Complaint),
+            //                typeof(Event),
+            //                typeof(Activity),
+            //                typeof(Task),
+            //                typeof(SpecialEvent),
+            //                typeof(ComplaintType),
+            //                typeof(ActivityType),
+            //                typeof(TaskType)
+            //            };
+            //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+            //        app = (App)dcs.ReadObject(reader);
+            //        fs.Close();
+            //    }
+            //    catch (Exception ex)
+            //    { MessageBox.Show(ex.ToString()); }
             //}
-            //catch (Exception ex)
-            //{ MessageBox.Show(ex.ToString()); }
-
+            //else programRan = true;
 
 
             var PATHstudents = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
@@ -61,7 +68,7 @@ namespace smart_house
 
                 app.AddUser(new User(data[1], data[2]));
 
-                app.AddStudent(new Student(data[1], data[2], data[3], data[4], data[5], data[6], data[7]));
+                app.AddStudent(data[1], data[2], data[3], data[4], data[5], data[6], data[7]);
             }
 
 
@@ -106,59 +113,66 @@ namespace smart_house
 
             isNameCorrect = false;
             isPasswordCorrect = false;
-
-            foreach(var user in app.Users)
+            if (enteredName == "mgr" && enteredPassword == "123")
             {
-                if (string.Compare(enteredName, user.Username) == 0 && string.Compare(enteredPassword, user.Password) == 0)
-                {
-                    loggedInUser = user;
-
-                    isNameCorrect = true;
-                    isPasswordCorrect = true;
-                }
-            }
-
-            if (isNameCorrect == true && isPasswordCorrect == true)
-            {
-                app.LoggedInUser = loggedInUser;
-               
-                main f1 = new main(app, this);
+                UserManager mgr = new UserManager(app, this);
                 this.Hide();
-                f1.ShowDialog();
+                mgr.ShowDialog();
             }
             else
             {
-                MessageBox.Show("The authentication details are incorrect.");
+                foreach (User user in app.Users)
+                {
+                    if (string.Compare(enteredName, user.Username) == 0 && string.Compare(enteredPassword, user.Password) == 0)
+                    {
+                        loggedInUser = user;
+
+                        isNameCorrect = true;
+                        isPasswordCorrect = true;
+                    }
+                }
+
+                if (isNameCorrect == true && isPasswordCorrect == true)
+                {
+                    app.LoggedInUser = loggedInUser;
+
+                    main f1 = new main(app, this);
+                    this.Hide();
+                    f1.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("The authentication details are incorrect.");
+                }
             }
         }
         public void login_FormClosing(object sender, EventArgs e)
         {
-            try
-            {
-                string filename = @"..\..\Data\data.xml";
-                FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Write);
-                List<Type> auxiliaryTypes = new List<Type>
-                    {
-                        typeof(User),
-                        typeof(Student),
-                        typeof(Admin),
-                        typeof(Complaint),
-                        typeof(Event),
-                        typeof(Activity),
-                        typeof(Task),
-                        typeof(SpecialEvent),
-                        typeof(ComplaintType),
-                        typeof(ActivityType),
-                        typeof(TaskType)
-                    };
-                DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
-                dcs.WriteObject(fs, app);
-                fs.Close();
-            }
-            catch (Exception ex)
-            { MessageBox.Show(ex.ToString()); }
-
-            MessageBox.Show("I'm here");
+            //try
+            //{
+            //    string filename = @"..\..\Data\data.xml";
+            //    FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Write);
+            //    List<Type> auxiliaryTypes = new List<Type>
+            //        {
+            //            typeof(User),
+            //            typeof(Student),
+            //            typeof(Admin),
+            //            typeof(Complaint),
+            //            typeof(Event),
+            //            typeof(Activity),
+            //            typeof(Task),
+            //            typeof(SpecialEvent),
+            //            typeof(ComplaintType),
+            //            typeof(ActivityType),
+            //            typeof(TaskType)
+            //        };
+            //    DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+            //    dcs.WriteObject(fs, app);
+            //    fs.Close();
+            //}
+            //catch (Exception ex)
+            //{ MessageBox.Show(ex.ToString()); }
+            //Application.Exit();
         }
     }
 }

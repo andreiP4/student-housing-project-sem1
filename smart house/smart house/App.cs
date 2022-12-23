@@ -124,13 +124,9 @@ namespace smart_house
 
         #region student management
 
-        //public void AddStudent(string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber)
-        //{
-        //    Student student = new Student(username, password, firstName, lastName, phone, addressID, roomNumber);
-        //    students.Add(student);
-        //}
-        public void AddStudent(Student student)
+        public void AddStudent(string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber)
         {
+            Student student = new Student(username, password, firstName, lastName, phone, addressID, roomNumber);
             students.Add(student);
         }
 
@@ -156,7 +152,7 @@ namespace smart_house
         {
             List<Student> studentsFinalList = new List<Student>();
 
-            foreach (var student in students)
+            foreach (Student student in students)
             {
                 if (student.StudentId == id)
                 {
@@ -172,11 +168,10 @@ namespace smart_house
         #endregion
         #region admin management
 
-        public void AddAdmin(string username, string password, string adminName)
+        public void AddAdmin(string username, string password)
         {
-            Admin admin = new Admin(adminIDSeeder, username, password, adminName);
+            Admin admin = new Admin(username, password);
             admins.Add(admin);
-            adminIDSeeder++;
         }
 
         public void RemoveAdmin(int adminID)
@@ -316,60 +311,5 @@ namespace smart_house
 
         #endregion
 
-        //public void SerializeData()
-        //{
-        //    try
-        //    {
-        //        string filename = @"..\..\Data\data.xml";
-        //        FileStream fs = new FileStream(filename, FileMode.OpenOrCreate, FileAccess.Write);
-        //        List<Type> auxiliaryTypes = new List<Type>
-        //            {
-        //                typeof(User),
-        //                typeof(Student),
-        //                typeof(Admin),
-        //                typeof(Complaint),
-        //                typeof(Event),
-        //                typeof(Activity),
-        //                typeof(Task),
-        //                typeof(SpecialEvent),
-        //                typeof(ComplaintType),
-        //                typeof(ActivityType),
-        //                typeof(TaskType)
-        //            };
-        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
-        //        dcs.WriteObject(fs, this);
-        //    }
-        //    catch (Exception ex)
-        //    { MessageBox.Show(ex.ToString()); }
-        //}
-
-        //public void DeserializeData()
-        //{
-        //    try
-        //    {
-        //        string filename = @"..\..\Data\data.xml";
-        //        FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
-        //        XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
-        //        List<Type> auxiliaryTypes = new List<Type>
-        //            {
-        //                typeof(User),
-        //                typeof(Student),
-        //                typeof(Admin),
-        //                typeof(Complaint),
-        //                typeof(Event),
-        //                typeof(Activity),
-        //                typeof(Task),
-        //                typeof(SpecialEvent),
-        //                typeof(ComplaintType),
-        //                typeof(ActivityType),
-        //                typeof(TaskType)
-        //            };
-        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
-        //         = (App)dcs.ReadObject(reader);
-        //    }
-        //    catch (Exception ex)
-        //    { MessageBox.Show(ex.ToString()); }
-        //}
-    //}
     }
 }
