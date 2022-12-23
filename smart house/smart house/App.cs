@@ -17,6 +17,8 @@ namespace smart_house
     public class App
     {
         [DataMember]
+        private List<User> users;
+        [DataMember]
         private List<Student> students;
         [DataMember]
         private List<Admin> admins;
@@ -53,12 +55,19 @@ namespace smart_house
             this.activityIDSeeder = 0;
             this.taskIDSeeder = 0;
             this.specialEventIDSeeder = 0;
+
+            this.users = new List<User>();
             this.students = new List<Student>();
             this.admins = new List<Admin>();
             this.complaints = new List<Complaint>();
             this.activities = new List<Activity>();
             this.tasks = new List<Task>();
             this.specialEvents = new List<SpecialEvent>();
+        }
+
+        public List<User> Users
+        {
+            get { return users; }
         }
 
         public List<Student> Students
@@ -103,6 +112,14 @@ namespace smart_house
             }
 
             return complaintsFinalList;
+        }
+
+
+        //user management
+
+        public void AddUser(User user)
+        {
+            users.Add(user);
         }
 
         #region student management

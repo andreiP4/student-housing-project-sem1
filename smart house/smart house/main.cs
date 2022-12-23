@@ -31,18 +31,15 @@ namespace smart_house
             loggedInStudent = app.GetStudent(loggedInUser);
 
 
-            //loggedInStudent.ReceiveComplaint();
-
-
             complaintsReceived = loggedInStudent.ComplaintsReceived;
 
-            //if (complaintsReceived.Count > 0)
-            //{
-            //    foreach (Complaint complaint in complaintsReceived)
-            //    {
-            //        listBoxReminders.Items.Add(complaint.Type);
-            //    }
-            //}
+            if (complaintsReceived.Count > 0)
+            {
+                foreach (Complaint complaint in complaintsReceived)
+                {
+                    listBoxReminders.Items.Add(complaint.Type);
+                }
+            }
 
         }
             
