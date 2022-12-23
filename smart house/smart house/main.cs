@@ -36,13 +36,14 @@ namespace smart_house
 
             complaintsReceived = loggedInStudent.ComplaintsReceived;
 
-            if (complaintsReceived.Count > 0)
-            {
-                foreach (Complaint complaint in complaintsReceived)
-                {
-                    listBoxReminders.Items.Add(complaint.Type);
-                }
-            }
+            //if (complaintsReceived.Count > 0)
+            //{
+            //    foreach (Complaint complaint in complaintsReceived)
+            //    {
+            //        listBoxReminders.Items.Add(complaint.Type);
+            //    }
+            //}
+
         }
             
             //MessageBox.Show(app.GetStudent(app.LoggedInUser).ComplaintsReceived.ToString());
