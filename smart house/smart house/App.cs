@@ -219,13 +219,17 @@ namespace smart_house
         #endregion
         #region activity management
 
-        //public void AddActivity(string name, string description, string date, string time, User creator, List<Student> participants, ActivityType type)
-        //{
-        //    Activity a = new Activity(activityIDSeeder, name, description, date, time, creator, participants, type);
-        //    activities.Add(a);
-        //    activityIDSeeder++;
-        //}
+        public void AddActivity(Activity activity, Student studentCreator)
+        {
+            activities.Add(activity);
 
+            studentCreator.AddCreatedActivity(activity);
+            foreach(var student in activity.Participants)
+            {
+                student.ReceiveActivity(activity);
+            }
+
+        }
         //public void RemoveActivity(int activityID)
         //{
         //    bool removed = false;
@@ -353,6 +357,6 @@ namespace smart_house
         //    catch (Exception ex)
         //    { MessageBox.Show(ex.ToString()); }
         //}
-    //}
+        //}
     }
 }

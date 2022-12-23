@@ -20,17 +20,16 @@ namespace smart_house
         private string date;
         [DataMember]
         private string time;
-        [DataMember]
-        private User creator;
 
-        public Event(int eventID, string name, string description, string date, string time, User creator)
+
+        public string Name { get { return name; } }
+
+        public Event(string name, string description, string date, string time)
         {
-            this.eventID = eventID;
             this.name = name;
             this.description = description;
             this.date = date;
             this.time = time;
-            this.creator = creator;
         }
 
         public int GetEventID()
@@ -45,11 +44,20 @@ namespace smart_house
         private List<Student> participants;
         [DataMember]
         private ActivityType type;
-        public Activity(int eventID, string name, string description, string date, string time, User creator, List<Student> participants, ActivityType type) : base(eventID, name, description, date, time, creator)
+        [DataMember]
+        private int activityId;
+        [DataMember]
+        private static int activityIdSeeder = 1;
+
+        public Activity(string name, string description, string date, string time, List<Student> participants, ActivityType type) : base(name, description, date, time)
         {
+            this.activityId = activityIdSeeder;
             this.participants = participants;
             this.type = type;
+            activityIdSeeder++;
         }
+
+        public List<Student> Participants { get { return participants; } }
         
         public int GetActivityID()
         {
@@ -63,7 +71,7 @@ namespace smart_house
         private User assignedUser;
         [DataMember]
         private TaskType type;
-        public Task(int eventID, string name, string description, string date, string time, User creator, User assignedUser, TaskType type) : base(eventID, name, description, date, time, creator)
+        public Task(int eventID, string name, string description, string date, string time, User assignedUser, TaskType type) : base(name, description, date, time)
         {
             this.assignedUser = assignedUser;
             this.type = type;
@@ -79,7 +87,7 @@ namespace smart_house
     {
         [DataMember]
         private string type;
-        public SpecialEvent(int eventID, string name, string description, string date, string time, User creator, string type) : base(eventID, name, description, date, time, creator)
+        public SpecialEvent(int eventID, string name, string description, string date, string time, string type) : base(name, description, date, time)
         {
             this.type = type;
         }

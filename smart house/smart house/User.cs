@@ -60,6 +60,10 @@ namespace smart_house
         [DataMember]
         private List<Complaint> complaintsReceived;
         [DataMember]
+        private List<Activity> activityReceived;
+        [DataMember]
+        private List<Activity> activityCreated;
+        [DataMember]
         private static int idSeeder = 1;
 
         public Student(string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber) : base(username, password)
@@ -72,6 +76,8 @@ namespace smart_house
             this.roomNumber = roomNumber;
             this.complaintsCreated = new List<Complaint>();
             this.complaintsReceived = new List<Complaint>();
+            this.activityCreated = new List<Activity>();
+            this.activityReceived = new List<Activity>();
 
             idSeeder++;
         }
@@ -98,11 +104,21 @@ namespace smart_house
         {
             complaintsCreated.Add(complaint);
         }
-
         public void ReceiveComplaint(Complaint complaint)
         {
             complaintsReceived.Add(complaint);
         }
+
+
+        public void AddCreatedActivity(Activity activity)
+        {
+            activityCreated.Add(activity);
+        }
+        public void ReceiveActivity(Activity activity)
+        {
+            activityReceived.Add(activity);
+        }
+
 
         //public void AddEvent()
         //{

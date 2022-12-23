@@ -52,5 +52,13 @@ namespace smart_house
         {
             login.Close();
         }
+
+        private void buttonScheduleAddActivity_Click(object sender, EventArgs e)
+        {
+            addActivity addActivityForm = new addActivity(app);
+            this.Hide();
+            addActivityForm.ShowDialog();
+            this.Close();
+        }
     }
 }
