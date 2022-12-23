@@ -100,6 +100,7 @@
             this.Controls.Add(this.buttonScheduleMain);
             this.Name = "schedule";
             this.Text = "schedule";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.schedule_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();
 

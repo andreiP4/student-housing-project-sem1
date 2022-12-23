@@ -13,29 +13,39 @@ namespace smart_house
     public partial class rules : Form
     {
         private App app;
-        public rules()
+        private login login;
+        public rules(App app, login login)
         {
             InitializeComponent();
+            this.app = app;
+            this.login = login;
         }
 
         private void buttonRulesMain_Click(object sender, EventArgs e)
         {
-            main f1 = new main(app);
+            main f1 = new main(app, login);
             this.Hide();
-            f1.Show();
+            f1.ShowDialog();
+            this.Close();
         }
 
         private void buttonRulesSchedule_Click(object sender, EventArgs e)
         {
-            schedule f3 = new schedule();
+            schedule f3 = new schedule(app, login);
             this.Hide();
-            f3.Show();
+            f3.ShowDialog();
+            this.Close();
         }
 
         private void buttonRulesComplaints_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints(app);
-            f4.Show();
+            complaints f4 = new complaints(app, login);
+            f4.ShowDialog();
+            this.Close();
+        }
+        public void rules_FormClosing(object sender, EventArgs e)
+        {
+            login.Close();
         }
     }
 }

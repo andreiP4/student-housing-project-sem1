@@ -109,11 +109,6 @@ namespace smart_house
 
         //}
 
-        //public void AddComplaint()
-        //{
-
-        //}
-
         //public void AcceptEvent()
         //{
 

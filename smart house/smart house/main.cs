@@ -14,17 +14,19 @@ namespace smart_house
     public partial class main : Form
     {
         private App app;
+        private login login;
         private User loggedInUser;
         private Student loggedInStudent;
-        List<Complaint> complaintsReceived;
-        public main(App app)
+        List<Complaint> complaintsReceived = new List<Complaint>();
+        public main(App app, login login)
         {
             InitializeComponent();
             this.app = app;
+            this.login = login;
 
             var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
 
-            
+
             loggedInUser = app.LoggedInUser;
             loggedInStudent = app.GetStudent(loggedInUser);
 
@@ -41,29 +43,37 @@ namespace smart_house
                     listBoxReminders.Items.Add(complaint.Type);
                 }
             }
+        }
             
             //MessageBox.Show(app.GetStudent(app.LoggedInUser).ComplaintsReceived.ToString());
-        }
+       
 
         private void buttonMainRules_Click(object sender, EventArgs e)
         {
-            rules f2 = new rules();
+            rules f2 = new rules(app, login);
             this.Hide();
-            f2.Show();
+            f2.ShowDialog();
+            this.Close();
         }
 
         private void buttonMainSchedule_Click(object sender, EventArgs e)
         {
-            schedule f3 = new schedule();
+            schedule f3 = new schedule(app, login);
             this.Hide();
-            f3.Show();
+            f3.ShowDialog();
+            this.Close();
         }
 
         private void buttonMainComplaints_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints(app);
+            complaints f4 = new complaints(app, login);
             this.Hide();
-            f4.Show();
+            f4.ShowDialog();
+            this.Close();
+        }
+        public void main_FormClosing(object sender, EventArgs e)
+        {
+            login.Close();
         }
     }
 }

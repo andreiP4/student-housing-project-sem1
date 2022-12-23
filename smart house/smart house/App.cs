@@ -8,6 +8,8 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 using System.Xml.Linq;
 using System.Runtime.Serialization;
 using System.Runtime.Remoting.Messaging;
+using System.IO;
+using System.Xml;
 
 namespace smart_house
 {
@@ -214,8 +216,8 @@ namespace smart_house
         //    }
         //}
 
-        //#endregion
-        //#region activity management
+        #endregion
+        #region activity management
 
         //public void AddActivity(string name, string description, string date, string time, User creator, List<Student> participants, ActivityType type)
         //{
@@ -241,8 +243,8 @@ namespace smart_house
         //    }
         //}
 
-        //#endregion
-        //#region task management
+        #endregion
+        #region task management
 
         //public void AddTask(string name, string description, string date, string time, User creator, User assignedUser, TaskType type)
         //{
@@ -268,8 +270,8 @@ namespace smart_house
         //    }
         //}
 
-        //#endregion
-        //#region specialEvent management
+        #endregion
+        #region specialEvent management
 
         //public void AddSpecialEvent(string name, string description, string date, string time, User creator, string type)
         //{
@@ -296,5 +298,61 @@ namespace smart_house
         //}
 
         #endregion
+
+        //public void SerializeData()
+        //{
+        //    try
+        //    {
+        //        string filename = @"..\..\Data\data.xml";
+        //        FileStream fs = new FileStream(filename, FileMode.OpenOrCreate, FileAccess.Write);
+        //        List<Type> auxiliaryTypes = new List<Type>
+        //            {
+        //                typeof(User),
+        //                typeof(Student),
+        //                typeof(Admin),
+        //                typeof(Complaint),
+        //                typeof(Event),
+        //                typeof(Activity),
+        //                typeof(Task),
+        //                typeof(SpecialEvent),
+        //                typeof(ComplaintType),
+        //                typeof(ActivityType),
+        //                typeof(TaskType)
+        //            };
+        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+        //        dcs.WriteObject(fs, this);
+        //    }
+        //    catch (Exception ex)
+        //    { MessageBox.Show(ex.ToString()); }
+        //}
+
+        //public void DeserializeData()
+        //{
+        //    try
+        //    {
+        //        string filename = @"..\..\Data\data.xml";
+        //        FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
+        //        XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+        //        List<Type> auxiliaryTypes = new List<Type>
+        //            {
+        //                typeof(User),
+        //                typeof(Student),
+        //                typeof(Admin),
+        //                typeof(Complaint),
+        //                typeof(Event),
+        //                typeof(Activity),
+        //                typeof(Task),
+        //                typeof(SpecialEvent),
+        //                typeof(ComplaintType),
+        //                typeof(ActivityType),
+        //                typeof(TaskType)
+        //            };
+        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+        //         = (App)dcs.ReadObject(reader);
+        //    }
+        //    catch (Exception ex)
+        //    { MessageBox.Show(ex.ToString()); }
+        //}
+    //}
     }
 }

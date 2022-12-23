@@ -1,10 +1,1 @@
-ComplaintId;Name;Date;Description;CreatorID;PeopleInvlolved;Anonymity
-1;Party;5/10/2022;Somebody hosted a party, couldn't sleep;4;1,2,3;TRUE
-2;Cleaning;12/10/2022;Didn't clean the kitchen;1;2;FALSE
-3;Garbage;15/10/2022;Forgot to take out trash;2;3;TRUE
-4;Noise;20/10/2022;Turned on skrillex, idiot;1;4;TRUE
-5;Party;21/10/2022;Hosted a party before Monday;3;4;FALSE
-6;Groceries;17/10/2022;Didn't pay for groceries: 23 euros;3;2;TRUE
-7;Noise;13/11/2022;Loud noises, stop it;1;2,3;FALSE
-8;Cleaning;12/11/2022;The hall near the flat looks terrible;1;4;TRUE
-9;Party;15/11/2022;Couldn't study because of the party;4;2,3;TRUE
+ComplaintID,Name,Date,Description,CreatorID,PeopleInvolvedID,Anonymity

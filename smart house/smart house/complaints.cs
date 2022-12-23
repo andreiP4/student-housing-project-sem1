@@ -13,47 +13,56 @@ namespace smart_house
     public partial class complaints : Form
     {
         private App app;
-        public complaints(App app)
+        private login login;
+        public complaints(App app, login login)
         {
             InitializeComponent();
             this.app = app;
+            this.login = login;
         }
 
         private void buttonComplaintsMain_Click(object sender, EventArgs e)
         {
-            main f1 = new main(app);
+            main f1 = new main(app, login);
             this.Hide();
-            f1.Show();
+            f1.ShowDialog();
+            this.Close();
         }
 
         private void buttonComplaintsRules_Click(object sender, EventArgs e)
         {
-            rules f2 = new rules();
+            rules f2 = new rules(app, login);
             this.Hide();
-            f2.Show();
+            f2.ShowDialog();
+            this.Close();
         }
 
         private void buttonComplaintsSchedule_Click(object sender, EventArgs e)
         {
-            schedule f3 = new schedule();
+            schedule f3 = new schedule(app, login);
             this.Hide();
-            f3.Show();
+            f3.ShowDialog();
+            this.Close();
         }
 
         private void regComp_Click(object sender, EventArgs e)
         {
-            regular f5= new regular(app);
+            regular f5= new regular(app, login);
             this.Hide();
-            f5.Show();
+            f5.ShowDialog();
+            this.Close();
         }
 
         private void adminComp_Click(object sender, EventArgs e)
         {
-            adminComp f6= new adminComp();  
+            adminComp f6= new adminComp(app, login);  
             this.Hide();
-            f6.Show();
+            f6.ShowDialog();
+            this.Close();
         }
-
-       
+        public void complaints_FormClosing(object sender, EventArgs e)
+        {
+            login.Close();
+        }
     }
 }

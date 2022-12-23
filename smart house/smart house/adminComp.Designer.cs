@@ -155,6 +155,7 @@
             this.Controls.Add(this.label1);
             this.Name = "adminComp";
             this.Text = "adminComp";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.adminComp_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();
 

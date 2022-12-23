@@ -5,10 +5,12 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml;
 
 namespace smart_house
 {
@@ -21,6 +23,34 @@ namespace smart_house
         public login()
         {
             InitializeComponent();
+
+            try
+            {
+                string filename = @"..\..\Data\data.xml";
+                FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
+                XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+                List<Type> auxiliaryTypes = new List<Type>
+                    {
+                        typeof(User),
+                        typeof(Student),
+                        typeof(Admin),
+                        typeof(Complaint),
+                        typeof(Event),
+                        typeof(Activity),
+                        typeof(Task),
+                        typeof(SpecialEvent),
+                        typeof(ComplaintType),
+                        typeof(ActivityType),
+                        typeof(TaskType)
+                    };
+                DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+                app = (App)dcs.ReadObject(reader);
+                fs.Close();
+            }
+            catch (Exception ex)
+            { MessageBox.Show(ex.ToString()); }
+
+
 
             var PATHstudents = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
 
@@ -71,7 +101,6 @@ namespace smart_house
             }
             
         }
-        
 
         private void buttonLogin_Click(object sender, EventArgs e)
         {
@@ -99,17 +128,41 @@ namespace smart_house
             {
                 app.LoggedInUser = loggedInUser;
                
-                main f1 = new main(app);
+                main f1 = new main(app, this);
                 this.Hide();
-                f1.Show();
+                f1.ShowDialog();
             }
             else
             {
                 MessageBox.Show("The authentication details are incorrect.");
             }
-
-            
-
+        }
+        public void login_FormClosing(object sender, EventArgs e)
+        {
+            try
+            {
+                string filename = @"..\..\Data\data.xml";
+                FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Write);
+                List<Type> auxiliaryTypes = new List<Type>
+                    {
+                        typeof(User),
+                        typeof(Student),
+                        typeof(Admin),
+                        typeof(Complaint),
+                        typeof(Event),
+                        typeof(Activity),
+                        typeof(Task),
+                        typeof(SpecialEvent),
+                        typeof(ComplaintType),
+                        typeof(ActivityType),
+                        typeof(TaskType)
+                    };
+                DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+                dcs.WriteObject(fs, app);
+                fs.Close();
+            }
+            catch (Exception ex)
+            { MessageBox.Show(ex.ToString()); }
         }
     }
 }
