@@ -8,6 +8,3 @@ ComplaintId;Name;Date;Description;CreatorID;PeopleInvlolved;Anonymity
 7;Noice;13/11/2022;"Loud noises, stop it";1;2,3;FALSE
 8;Cleaning;12/11/2022;The hall near the flat looks terrible;1;4;TRUE
 9;Party;15/11/2022;Couldn't study because of the party;4;2,3;TRUE
-1;Noise;a;a;1;2,1,2;False
-1;Cleaning;a;a;1;2;False
-1;Groceries;a;a;1;5;False

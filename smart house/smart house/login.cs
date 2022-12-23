@@ -172,7 +172,6 @@ namespace smart_house
             //}
             //catch (Exception ex)
             //{ MessageBox.Show(ex.ToString()); }
-            //Application.Exit();
         }
     }
 }

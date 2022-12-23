@@ -47,6 +47,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="addActivity.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="addActivity.Designer.cs">
+      <DependentUpon>addActivity.cs</DependentUpon>
+    </Compile>
     <Compile Include="adminComp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -96,6 +102,9 @@
       <DependentUpon>schedule.cs</DependentUpon>
     </Compile>
     <Compile Include="User.cs" />
+    <EmbeddedResource Include="addActivity.resx">
+      <DependentUpon>addActivity.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="UserManager.cs">
       <SubType>Form</SubType>
     </Compile>

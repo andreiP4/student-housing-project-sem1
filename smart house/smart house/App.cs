@@ -231,13 +231,17 @@ namespace smart_house
         #endregion
         #region activity management
 
-        //public void AddActivity(string name, string description, string date, string time, User creator, List<Student> participants, ActivityType type)
-        //{
-        //    Activity a = new Activity(activityIDSeeder, name, description, date, time, creator, participants, type);
-        //    activities.Add(a);
-        //    activityIDSeeder++;
-        //}
+        public void AddActivity(Activity activity, Student studentCreator)
+        {
+            activities.Add(activity);
 
+            studentCreator.AddCreatedActivity(activity);
+            foreach(var student in activity.Participants)
+            {
+                student.ReceiveActivity(activity);
+            }
+
+        }
         //public void RemoveActivity(int activityID)
         //{
         //    bool removed = false;
@@ -311,5 +315,60 @@ namespace smart_house
 
         #endregion
 
+        //public void SerializeData()
+        //{
+        //    try
+        //    {
+        //        string filename = @"..\..\Data\data.xml";
+        //        FileStream fs = new FileStream(filename, FileMode.OpenOrCreate, FileAccess.Write);
+        //        List<Type> auxiliaryTypes = new List<Type>
+        //            {
+        //                typeof(User),
+        //                typeof(Student),
+        //                typeof(Admin),
+        //                typeof(Complaint),
+        //                typeof(Event),
+        //                typeof(Activity),
+        //                typeof(Task),
+        //                typeof(SpecialEvent),
+        //                typeof(ComplaintType),
+        //                typeof(ActivityType),
+        //                typeof(TaskType)
+        //            };
+        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+        //        dcs.WriteObject(fs, this);
+        //    }
+        //    catch (Exception ex)
+        //    { MessageBox.Show(ex.ToString()); }
+        //}
+
+        //public void DeserializeData()
+        //{
+        //    try
+        //    {
+        //        string filename = @"..\..\Data\data.xml";
+        //        FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
+        //        XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+        //        List<Type> auxiliaryTypes = new List<Type>
+        //            {
+        //                typeof(User),
+        //                typeof(Student),
+        //                typeof(Admin),
+        //                typeof(Complaint),
+        //                typeof(Event),
+        //                typeof(Activity),
+        //                typeof(Task),
+        //                typeof(SpecialEvent),
+        //                typeof(ComplaintType),
+        //                typeof(ActivityType),
+        //                typeof(TaskType)
+        //            };
+        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+        //         = (App)dcs.ReadObject(reader);
+        //    }
+        //    catch (Exception ex)
+        //    { MessageBox.Show(ex.ToString()); }
+        //}
+    //}
     }
 }
