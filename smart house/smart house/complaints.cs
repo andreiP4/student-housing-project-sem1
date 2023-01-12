@@ -14,11 +14,25 @@ namespace smart_house
     {
         private App app;
         private login login;
+        List<Complaint> complaintsReceived;
         public complaints(App app, login login)
         {
             InitializeComponent();
             this.app = app;
             this.login = login;
+
+            User loggedInUser = app.LoggedInUser;
+            Student loggedInStudent = app.GetStudent(loggedInUser);
+
+            complaintsReceived = loggedInStudent.ComplaintsReceived;
+
+            if (complaintsReceived.Count > 0)
+            {
+                foreach (Complaint complaint in complaintsReceived)
+                {
+                    listBoxComplaints.Items.Add(complaint.Type);
+                }
+            }
         }
 
         private void buttonComplaintsMain_Click(object sender, EventArgs e)
@@ -63,6 +77,16 @@ namespace smart_house
         public void complaints_FormClosing(object sender, EventArgs e)
         {
             login.Close();
+        }
+
+        private void listBoxComplaints_Click(object sender, EventArgs e)
+        {
+            Complaint selectedComplaint = complaintsReceived[listBoxComplaints.SelectedIndex];
+
+            labelName.Text = selectedComplaint.Type.ToString();
+            labelDate.Text = selectedComplaint.Date;
+            //labelCreator.Text = selectedComplaint.
+
         }
     }
 }

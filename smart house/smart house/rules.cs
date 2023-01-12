@@ -19,6 +19,11 @@ namespace smart_house
             InitializeComponent();
             this.app = app;
             this.login = login;
+
+            foreach(Student student in app.Students)
+            {
+                listBoxStudents.Items.Add(student.FirstName + " " + student.LastName);
+            }
         }
 
         private void buttonRulesMain_Click(object sender, EventArgs e)
@@ -46,6 +51,16 @@ namespace smart_house
         public void rules_FormClosing(object sender, EventArgs e)
         {
             login.Close();
+        }
+
+        private void listBoxStudents_DoubleClick(object sender, EventArgs e)
+        {
+            Student student = app.Students[listBoxStudents.SelectedIndex];
+
+            studentDetailsForm form = new studentDetailsForm(student);
+            form.Show();
+
+            
         }
     }
 }

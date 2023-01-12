@@ -117,4 +117,21 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="label3.Text" xml:space="preserve">
+    <value>· Unannounced parties are not allowed. If you were to host a party, 
+you need to schedule it in the Housing Application.
+· The garbage should be taken out within 3 days of somebody noticing it. 
+If the rule is not followed, the tenants are free to report it.
+· The Housing Application uses a smart house system, any attempt to override 
+the system will be see the termination of your rental agreement immediately.
+· Residents must keep their TV's &amp; Radios at an acceptable level as not to 
+disturb other residents. Music is to be played at background levels only
+ and not played between the hours of 11pm and 7am.
+· Parties are prohibited on Sunday evenings and throughout the exam week.
+· Residents must not interfere with the reasonable peace, comfort, privacy 
+of other tenants. 
+· All repairs and maintenance required within your room, or the common 
+areas must be reported to admin as soon as noticed. 
+</value>
+  </data>
 </root>

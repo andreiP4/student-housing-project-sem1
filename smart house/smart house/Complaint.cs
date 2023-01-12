@@ -40,22 +40,10 @@ namespace smart_house
             idSeeder++;
 
         }
-        public int Id
-        {
-            get { return id; }
-        }
-        public Student ComplaintCreator
-        {
-            get { return complaintCreator; }
-        }
-        public List<Student> PeopleInvolved
-        {
-            get { return peopleInvolved; }
-        }
-        public ComplaintType Type
-        {
-            get { return type; }
-        }
-
+        public int Id{get { return id; }  }
+        public Student ComplaintCreator{get { return complaintCreator; }  }
+        public List<Student> PeopleInvolved {  get { return peopleInvolved; }    }
+        public ComplaintType Type  {  get { return type; } }
+        public string Date { get { return date; } }
     }
 }

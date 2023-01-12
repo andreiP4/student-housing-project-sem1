@@ -88,7 +88,9 @@ namespace smart_house
         public string LastName { get { return lastName; } }
         public List<Complaint> ComplaintsCreated { get { return this.complaintsCreated;  } }
         public List<Complaint> ComplaintsReceived { get { return this.complaintsReceived;  } }
-
+        public string Phone { get { return phone; } }
+        public string AddressId { get { return addressID;  } }
+        public string RoomNumber { get { return roomNumber; } }
 
         public void UpdatePhone(string newPhone)
         {
