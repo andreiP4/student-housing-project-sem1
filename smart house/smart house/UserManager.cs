@@ -50,7 +50,7 @@ namespace smart_house
 
         private void buttonBackToLogin_Click(object sender, EventArgs e)
         {
-            login f = new login(app);
+            login f = new login(app,true);
             this.Hide();
             f.ShowDialog();
             this.Close();

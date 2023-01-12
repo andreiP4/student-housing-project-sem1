@@ -18,13 +18,14 @@ namespace smart_house
     {
         User loggedInUser;
         App app = new App();
+        
         private bool programRan = false;
-
-        public login(App app)
+        private bool openedManager;
+        public login(App app, bool openedManager)
         {
             InitializeComponent();
             this.app = app;
-
+            this.openedManager = openedManager;
 
 
             //if (programRan)
@@ -57,50 +58,51 @@ namespace smart_house
             //}
             //else programRan = true;
 
+            if (!openedManager)
+            { 
+                var PATHstudents = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
 
-            var PATHstudents = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
-
-            var lineStudents = File.ReadAllLines(PATHstudents);
-            for (var i = 1; i < lineStudents.Length; i += 1)
-            {
-                var line = lineStudents[i];
-                IList<string> data = line.Split(new string[] { "," }, StringSplitOptions.RemoveEmptyEntries);
-
-                app.AddUser(new User(data[1], data[2]));
-
-                app.AddStudent(data[1], data[2], data[3], data[4], data[5], data[6], data[7]);
-            }
-
-
-            var PATHcomplaints = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");
-            var linesComplaints = File.ReadAllLines(PATHcomplaints);
-
-            string[] testListBool = new string[linesComplaints.Length];
-
-            for (var i = 1; i < linesComplaints.Length; i += 1)
-            {
-                var line = linesComplaints[i];
-                IList<string> data = line.Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
-
-                List<string> peopleInvolvedIds = data[5].Split(',').ToList();
-
-                List<Student> peopleInvolved = new List<Student>();
-                foreach (var id in peopleInvolvedIds)
+                var lineStudents = File.ReadAllLines(PATHstudents);
+                for (var i = 1; i < lineStudents.Length; i += 1)
                 {
-                    Student studentById = app.GetStudentById(Convert.ToInt32(id));
-                    peopleInvolved.Add(studentById);
+                    var line = lineStudents[i];
+                    IList<string> data = line.Split(new string[] { "," }, StringSplitOptions.RemoveEmptyEntries);
+
+                    app.AddUser(new User(data[1], data[2]));
+
+                    app.AddStudent(data[1], data[2], data[3], data[4], data[5], data[6], data[7]);
                 }
 
-                testListBool[i - 1] = data[6];
-                string boolLowercase = data[6].ToLower();
 
-                Enum.TryParse(data[1], out ComplaintType complaintType);
+                var PATHcomplaints = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");
+                var linesComplaints = File.ReadAllLines(PATHcomplaints);
 
-                Student complaintCreator = app.GetStudentById(Convert.ToInt16(data[4]));
+                string[] testListBool = new string[linesComplaints.Length];
 
-                app.AddComplaint(new Complaint(data[2], data[3], peopleInvolved, Convert.ToBoolean(boolLowercase), complaintType, complaintCreator));
+                for (var i = 1; i < linesComplaints.Length; i += 1)
+                {
+                    var line = linesComplaints[i];
+                    IList<string> data = line.Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
+
+                    List<string> peopleInvolvedIds = data[5].Split(',').ToList();
+
+                    List<Student> peopleInvolved = new List<Student>();
+                    foreach (var id in peopleInvolvedIds)
+                    {
+                        Student studentById = app.GetStudentById(Convert.ToInt32(id));
+                        peopleInvolved.Add(studentById);
+                    }
+
+                    testListBool[i - 1] = data[6];
+                    string boolLowercase = data[6].ToLower();
+
+                    Enum.TryParse(data[1], out ComplaintType complaintType);
+
+                    Student complaintCreator = app.GetStudentById(Convert.ToInt16(data[4]));
+
+                    app.AddComplaint(new Complaint(data[2], data[3], peopleInvolved, Convert.ToBoolean(boolLowercase), complaintType, complaintCreator));
+                }
             }
-
         }
 
         private void buttonLogin_Click(object sender, EventArgs e)
@@ -115,9 +117,11 @@ namespace smart_house
             isPasswordCorrect = false;
             if (enteredName == "mgr" && enteredPassword == "123")
             {
+                openedManager = true;
                 UserManager mgr = new UserManager(app, this);
                 this.Hide();
                 mgr.ShowDialog();
+                this.Close();
             }
             else
             {

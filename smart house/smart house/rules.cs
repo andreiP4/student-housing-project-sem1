@@ -51,7 +51,7 @@ namespace smart_house
         }
         public void rules_FormClosing(object sender, EventArgs e)
         {
-            login.Close();
+            this.login.Close();
         }
 
         private void listBoxStudents_DoubleClick(object sender, EventArgs e)
