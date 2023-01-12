@@ -25,7 +25,8 @@ namespace smart_house
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new login(app));
+            bool openedManager = false;
+            Application.Run(new login(app, openedManager));
         }
     }
 }

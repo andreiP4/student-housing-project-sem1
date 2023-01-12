@@ -182,5 +182,14 @@
   <ItemGroup>
     <None Include="Resources\housing1.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\housing2.jpeg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\housing3.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
