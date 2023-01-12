@@ -45,6 +45,7 @@ namespace smart_house
         private void buttonRulesComplaints_Click(object sender, EventArgs e)
         {
             complaints f4 = new complaints(app, login);
+            this.Hide();
             f4.ShowDialog();
             this.Close();
         }

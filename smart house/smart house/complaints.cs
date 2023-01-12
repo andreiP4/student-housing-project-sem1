@@ -85,7 +85,15 @@ namespace smart_house
 
             labelName.Text = selectedComplaint.Type.ToString();
             labelDate.Text = selectedComplaint.Date;
-            //labelCreator.Text = selectedComplaint.
+            if(selectedComplaint.Anonymity == false)
+            {
+                labelCreator.Text = selectedComplaint.ComplaintCreator.FirstName + " " + selectedComplaint.ComplaintCreator.LastName;
+            }
+            else
+            {
+                labelCreator.Text = "The creator chose to stay anonymous";
+            }
+            textBox1.Text = selectedComplaint.Comment;
 
         }
     }
