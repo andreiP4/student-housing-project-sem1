@@ -12,11 +12,11 @@ namespace smart_house
 {
     public partial class addActivity : Form
     {
-        App app;
+        App1 app;
         login login;
         List<Student> participants = new List<Student>();
         List<Student> students;
-        public addActivity(App app, login login)
+        public addActivity(App1 app, login login)
         {
             InitializeComponent();
             this.app = app;

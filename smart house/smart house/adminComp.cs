@@ -12,9 +12,9 @@ namespace smart_house
 {
     public partial class adminComp : Form
     {
-        private App app;
+        private App1 app;
         private login login;
-        public adminComp(App app, login login)
+        public adminComp(App1 app, login login)
         {
             InitializeComponent();
             this.app = app;

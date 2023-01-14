@@ -47,6 +47,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Activity.cs" />
     <Compile Include="addActivity.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -59,6 +60,7 @@
     <Compile Include="addTaskForm.Designer.cs">
       <DependentUpon>addTaskForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Admin.cs" />
     <Compile Include="adminComp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -66,7 +68,9 @@
       <DependentUpon>adminComp.cs</DependentUpon>
     </Compile>
     <Compile Include="App.cs" />
+    <Compile Include="App1.cs" />
     <Compile Include="Complaint.cs" />
+    <Compile Include="Complaint1.cs" />
     <Compile Include="complaints.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,7 +78,8 @@
       <DependentUpon>complaints.cs</DependentUpon>
     </Compile>
     <Compile Include="Enums.cs" />
-    <Compile Include="Event.cs" />
+    <Compile Include="Event1.cs" />
+    <Compile Include="FIleManager.cs" />
     <Compile Include="login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -107,21 +112,24 @@
     <Compile Include="schedule.Designer.cs">
       <DependentUpon>schedule.cs</DependentUpon>
     </Compile>
+    <Compile Include="SpecialEvent.cs" />
+    <Compile Include="Student.cs" />
     <Compile Include="studentDetailsForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="studentDetailsForm.Designer.cs">
       <DependentUpon>studentDetailsForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="User.cs" />
+    <Compile Include="Task.cs" />
+    <Compile Include="User1.cs" />
     <EmbeddedResource Include="addActivity.resx">
       <DependentUpon>addActivity.cs</DependentUpon>
     </EmbeddedResource>
-    <Compile Include="UserManager.cs">
+    <Compile Include="UserManagerForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UserManager.Designer.cs">
-      <DependentUpon>UserManager.cs</DependentUpon>
+    <Compile Include="UserManagerForm.Designer.cs">
+      <DependentUpon>UserManagerForm.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="addTaskForm.resx">
       <DependentUpon>addTaskForm.cs</DependentUpon>
@@ -160,8 +168,8 @@
     <EmbeddedResource Include="studentDetailsForm.resx">
       <DependentUpon>studentDetailsForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserManager.resx">
-      <DependentUpon>UserManager.cs</DependentUpon>
+    <EmbeddedResource Include="UserManagerForm.resx">
+      <DependentUpon>UserManagerForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

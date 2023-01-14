@@ -16,12 +16,12 @@ namespace smart_house
 {
     public partial class login : Form
     {
-        User loggedInUser;
-        App app = new App();
+        User1 loggedInUser;
+        App1 app = new App1();
         
         private bool programRan = false;
         private bool openedManager;
-        public login(App app, bool openedManager)
+        public login(App1 app, bool openedManager)
         {
             InitializeComponent();
             this.app = app;
@@ -37,11 +37,11 @@ namespace smart_house
                     XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
                     List<Type> auxiliaryTypes = new List<Type>
                         {
-                            typeof(User),
+                            typeof(User1),
                             typeof(Student),
                             typeof(Admin),
-                            typeof(Complaint),
-                            typeof(Event),
+                            typeof(Complaint1),
+                            typeof(Event1),
                             typeof(Activity),
                             typeof(Task),
                             typeof(SpecialEvent),
@@ -49,8 +49,8 @@ namespace smart_house
                             typeof(ActivityType),
                             typeof(TaskType)
                         };
-                    DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
-                    app = (App)dcs.ReadObject(reader);
+                    DataContractSerializer dcs = new DataContractSerializer(typeof(App1), auxiliaryTypes);
+                    app = (App1)dcs.ReadObject(reader);
                     fs.Close();
                 }
                 catch (Exception ex)
@@ -68,7 +68,7 @@ namespace smart_house
                     var line = lineStudents[i];
                     IList<string> data = line.Split(new string[] { "," }, StringSplitOptions.RemoveEmptyEntries);
 
-                    app.AddUser(new User(data[1], data[2]));
+                    app.AddUser(new User1(data[1], data[2]));
 
                     app.AddStudent(data[1], data[2], data[3], data[4], data[5], data[6], data[7]);
                 }
@@ -100,7 +100,7 @@ namespace smart_house
 
                     Student complaintCreator = app.GetStudentById(Convert.ToInt16(data[4]));
 
-                    app.AddComplaint(new Complaint(data[2], data[3], peopleInvolved, Convert.ToBoolean(boolLowercase), complaintType, complaintCreator));
+                    app.AddComplaint(new Complaint1(data[2], data[3], peopleInvolved, Convert.ToBoolean(boolLowercase), complaintType, complaintCreator));
                 }
             }
         }
@@ -118,14 +118,14 @@ namespace smart_house
             if (enteredName == "mgr" && enteredPassword == "123")
             {
                 openedManager = true;
-                UserManager mgr = new UserManager(app, this);
+                UserManagerForm mgr = new UserManagerForm(app, this);
                 this.Hide();
                 mgr.ShowDialog();
                 this.Close();
             }
             else
             {
-                foreach (User user in app.Users)
+                foreach (User1 user in app.Users)
                 {
                     if (string.Compare(enteredName, user.Username) == 0 && string.Compare(enteredPassword, user.Password) == 0)
                     {
@@ -161,11 +161,11 @@ namespace smart_house
                 FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Write);
                 List<Type> auxiliaryTypes = new List<Type>
                     {
-                        typeof(User),
+                        typeof(User1),
                         typeof(Student),
                         typeof(Admin),
-                        typeof(Complaint),
-                        typeof(Event),
+                        typeof(Complaint1),
+                        typeof(Event1),
                         typeof(Activity),
                         typeof(Task),
                         typeof(SpecialEvent),
@@ -173,7 +173,7 @@ namespace smart_house
                         typeof(ActivityType),
                         typeof(TaskType)
                     };
-                DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+                DataContractSerializer dcs = new DataContractSerializer(typeof(App1), auxiliaryTypes);
                 dcs.WriteObject(fs, app);
                 fs.Close();
             }

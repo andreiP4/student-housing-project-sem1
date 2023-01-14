@@ -18,7 +18,7 @@ namespace smart_house
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
-        private static App app = new App();
+        private static App1 app = new App1();
         [STAThread]
 
         static void Main()

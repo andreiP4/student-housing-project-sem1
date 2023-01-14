@@ -13,11 +13,11 @@ namespace smart_house
 {
     public partial class regular : Form
     {
-        private App app;
+        private App1 app;
         private login login;
         List<Student> students = new List<Student>();
         List<Student> peopleInvolved = new List<Student>();
-        public regular(App app, login login)
+        public regular(App1 app, login login)
         {
             InitializeComponent();
             //this.comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
@@ -66,7 +66,7 @@ namespace smart_house
 
             bool anonymity = checkBoxAnonimity.Checked;
 
-            Complaint c = new Complaint(date, comment, peopleInvolved, anonymity, selectedComplaintType, app.GetStudent(app.LoggedInUser));
+            Complaint1 c = new Complaint1(date, comment, peopleInvolved, anonymity, selectedComplaintType, app.GetStudent(app.LoggedInUser));
             app.AddComplaint(c);
 
             var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");

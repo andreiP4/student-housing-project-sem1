@@ -12,9 +12,9 @@ namespace smart_house
 {
     public partial class addTaskForm : Form
     {
-        App app;
+        App1 app;
         login login;
-        public addTaskForm(App app, login login)
+        public addTaskForm(App1 app, login login)
         {
             InitializeComponent();
             this.app = app;

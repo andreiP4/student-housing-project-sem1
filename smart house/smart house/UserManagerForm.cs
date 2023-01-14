@@ -10,11 +10,11 @@ using System.Windows.Forms;
 
 namespace smart_house
 {
-    public partial class UserManager : Form
+    public partial class UserManagerForm : Form
     {
-        private App app;
+        private App1 app;
         private login login;
-        public UserManager(App app, login login)
+        public UserManagerForm(App1 app, login login)
         {
             InitializeComponent();
             this.app = app;
@@ -37,14 +37,14 @@ namespace smart_house
         private void buttonAddStudent_Click(object sender, EventArgs e)
         {
             app.AddStudent(this.textBoxStudentUsername.Text, this.textBoxStudentPassword.Text, this.textBoxStudentFirstName.Text, this.textBoxStudentLastName.Text, this.textBoxStudentPhone.Text, this.textBoxStudentAddressID.Text, this.textBoxStudentRoomNumber.Text);
-            app.AddUser(new User(this.textBoxStudentUsername.Text, this.textBoxStudentPassword.Text));
+            app.AddUser(new User1(this.textBoxStudentUsername.Text, this.textBoxStudentPassword.Text));
             ClearFields();
         }
 
         private void buttonAddAdmin_Click(object sender, EventArgs e)
         {
             app.AddAdmin(this.textBoxAdminUsername.Text, this.textBoxAdminPassword.Text);
-            app.AddUser(new User(this.textBoxAdminUsername.Text, this.textBoxAdminPassword.Text));
+            app.AddUser(new User1(this.textBoxAdminUsername.Text, this.textBoxAdminPassword.Text));
             ClearFields();
         }
 

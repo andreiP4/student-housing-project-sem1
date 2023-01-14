@@ -12,16 +12,16 @@ namespace smart_house
 {
     public partial class complaints : Form
     {
-        private App app;
+        private App1 app;
         private login login;
-        List<Complaint> complaintsReceived = new List<Complaint>();
-        public complaints(App app, login login)
+        List<Complaint1> complaintsReceived = new List<Complaint1>();
+        public complaints(App1 app, login login)
         {
             InitializeComponent();
             this.app = app;
             this.login = login;
 
-            User loggedInUser = app.LoggedInUser;
+            User1 loggedInUser = app.LoggedInUser;
             Student loggedInStudent = app.GetStudent(loggedInUser);
 
             
@@ -41,7 +41,7 @@ namespace smart_house
 
             if (complaintsReceived.Count > 0)
             {
-                foreach (Complaint complaint in complaintsReceived)
+                foreach (Complaint1 complaint in complaintsReceived)
                 {
                     listBoxComplaints.Items.Add(complaint.Type);
                 }
@@ -94,7 +94,7 @@ namespace smart_house
 
         private void listBoxComplaints_Click(object sender, EventArgs e)
         {
-            Complaint selectedComplaint = complaintsReceived[listBoxComplaints.SelectedIndex];
+            Complaint1 selectedComplaint = complaintsReceived[listBoxComplaints.SelectedIndex];
 
             labelName.Text = selectedComplaint.Type.ToString();
             labelDate.Text = selectedComplaint.Date;

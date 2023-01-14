@@ -13,12 +13,12 @@ namespace smart_house
 {
     public partial class main : Form
     {
-        private App app;
+        private App1 app;
         private login login;
-        private User loggedInUser;
+        private User1 loggedInUser;
         private Student loggedInStudent;
-        List<Complaint> complaintsReceived = new List<Complaint>();
-        public main(App app, login login)
+        List<Complaint1> complaintsReceived = new List<Complaint1>();
+        public main(App1 app, login login)
         {
             InitializeComponent();
             this.app = app;

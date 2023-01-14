@@ -10,42 +10,66 @@ namespace smart_house
     [DataContract]
     public class Complaint
     {
-        [DataMember]
-        private int id;
-        [DataMember]
-        public string date;
-        [DataMember]
-        public string comment;
-        [DataMember]
-        private List<Student> peopleInvolved;
-        [DataMember]
-        private bool anonymity;
-        [DataMember]
-        private ComplaintType type;
-        [DataMember]
-        private Student complaintCreator;
+        [DataMember] private static int complaintIDSeeder = 1;
+        [DataMember] private int complaintID;
+        [DataMember] private string comment;
+        [DataMember] private string date;
+        [DataMember] private bool anonymity;
+        [DataMember] private bool toAdmin;
+        [DataMember] private ComplaintType type;
+        [DataMember] private Student creator;
+        [DataMember] private List<Student> peopleInvolved = new List<Student>();
 
-        private static int idSeeder = 1;
-
-        public Complaint(string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type, Student complaintCreator)
+        public Complaint()
         {
-            this.id = idSeeder;
-            this.date = date;
-            this.comment = comment;
-            this.peopleInvolved = peopleInvolved;
-            this.anonymity = anonymity;
-            this.type = type;
-            this.complaintCreator = complaintCreator;
-
-            idSeeder++;
-
         }
-        public int Id { get { return id; } }
-        public Student ComplaintCreator { get { return complaintCreator; } }
-        public List<Student> PeopleInvolved { get { return peopleInvolved; } }
-        public ComplaintType Type { get { return type; } }
-        public string Date { get { return date; } }
-        public bool Anonymity { get { return anonymity; } }
-        public string Comment { get { return comment; } }
+
+        public int ComplaintID
+        {
+            get => complaintID;
+            set => complaintID = value;
+        }
+
+        public string Comment
+        { 
+            get => comment; 
+            set => comment = value;
+        }
+
+        public string Date
+        {
+            get => date;
+            set => date = value;
+        }
+
+        public bool Anonimity
+        {
+            get => anonymity; 
+            set => anonymity = value;
+        }
+
+        public bool ToAdmin
+        {
+            get => toAdmin;
+            set => toAdmin = value;
+        }
+
+        public ComplaintType Type
+        {
+            get => type;
+            set => type = value;
+        }
+
+        public Student Creator
+        {
+            get => creator; 
+            set => creator = value;
+        }
+
+        public List<Student> PeopleInvolved
+        {
+            get => peopleInvolved;
+            set => peopleInvolved = value;
+        }
     }
 }
