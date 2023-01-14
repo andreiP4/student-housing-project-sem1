@@ -262,12 +262,11 @@ namespace smart_house
         #endregion
         #region task management
 
-        //public void AddTask(string name, string description, string date, string time, User creator, User assignedUser, TaskType type)
-        //{
-        //    Task t = new Task(taskIDSeeder, name, description, date, time, creator, assignedUser, type);
-        //    tasks.Add(t);
-        //    taskIDSeeder++;
-        //}
+        public void AddTask(string name, string description, string date, string time, Student assignedStudent, TaskType type, Student creator)
+        {
+            Task t = new Task(name, description, date, time, assignedStudent, type, creator);
+            tasks.Add(t);
+        }
 
         //public void RemoveTask(int taskID)
         //{
@@ -369,6 +368,6 @@ namespace smart_house
         //    catch (Exception ex)
         //    { MessageBox.Show(ex.ToString()); }
         //}
-    //}
+        //}
     }
 }

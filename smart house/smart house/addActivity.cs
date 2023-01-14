@@ -13,12 +13,14 @@ namespace smart_house
     public partial class addActivity : Form
     {
         App app;
+        login login;
         List<Student> participants = new List<Student>();
         List<Student> students;
-        public addActivity(App app)
+        public addActivity(App app, login login)
         {
             InitializeComponent();
             this.app = app;
+            this.login = login;
 
             students = app.Students;
 
@@ -32,6 +34,7 @@ namespace smart_house
                 comboBoxActivityType.Items.Add(activitytype);
             }
 
+            
         }
         private void comboBoxParticipants_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -56,6 +59,12 @@ namespace smart_house
 
         }
 
-        
+        private void buttonBack_Click(object sender, EventArgs e)
+        {
+            schedule form = new schedule(app, login);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
     }
 }

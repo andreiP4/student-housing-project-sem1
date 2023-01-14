@@ -53,6 +53,12 @@
     <Compile Include="addActivity.Designer.cs">
       <DependentUpon>addActivity.cs</DependentUpon>
     </Compile>
+    <Compile Include="addTaskForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="addTaskForm.Designer.cs">
+      <DependentUpon>addTaskForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="adminComp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -117,6 +123,9 @@
     <Compile Include="UserManager.Designer.cs">
       <DependentUpon>UserManager.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="addTaskForm.resx">
+      <DependentUpon>addTaskForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="adminComp.resx">
       <DependentUpon>adminComp.cs</DependentUpon>
     </EmbeddedResource>

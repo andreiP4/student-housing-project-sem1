@@ -113,6 +113,7 @@
             this.buttonAddTask.TabIndex = 14;
             this.buttonAddTask.Text = "Add task";
             this.buttonAddTask.UseVisualStyleBackColor = true;
+            this.buttonAddTask.Click += new System.EventHandler(this.buttonAddTask_Click);
             // 
             // schedule
             // 

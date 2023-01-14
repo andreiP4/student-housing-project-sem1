@@ -68,19 +68,30 @@ namespace smart_house
     public class Task : Event
     {
         [DataMember]
-        private User assignedUser;
+        private int id;
+        [DataMember]
+        private Student assignedStudent;
         [DataMember]
         private TaskType type;
-        public Task(int eventID, string name, string description, string date, string time, User assignedUser, TaskType type) : base(name, description, date, time)
+        [DataMember]
+        private Student creator;
+
+        // May be an issue below because I'm not putting [DataMember] with a static field:
+        private static int idSeeder = 1;
+
+        public Task(string name, string description, string date, string time, Student assignedStudent, TaskType type, Student creator) : base(name, description, date, time)
         {
-            this.assignedUser = assignedUser;
+            this.assignedStudent = assignedStudent;
             this.type = type;
+            this.id = idSeeder;
+            idSeeder++;
+            this.creator = creator;
         }
 
-        public int GetTaskID()
-        {
-            return GetEventID();
-        }
+        //public int GetTaskID()
+        //{
+        //    return GetEventID();
+        //}
     }
     [DataContract]
     public class SpecialEvent : Event
