@@ -82,6 +82,11 @@ namespace smart_house
             set { loggedInUser = value; }
         }
 
+        public List<Complaint> Complaints
+        {
+            get => complaints;
+        }
+
         public Student GetStudent(User user)
         {
             foreach (Student s in students)
@@ -197,11 +202,11 @@ namespace smart_house
         public void AddComplaint(Complaint complaint)
         {
             complaints.Add(complaint);
-            complaint.ComplaintCreator.AddCreatedComplaint(complaint);
-            foreach(var student in complaint.PeopleInvolved)
-            {
-                student.ReceiveComplaint(complaint);
-            }
+            //complaint.ComplaintCreator.AddCreatedComplaint(complaint);
+            //foreach(var student in complaint.PeopleInvolved)
+            //{
+            //    student.ReceiveComplaint(complaint);
+            //}
         }
 
         //public void AddComplaint(Student complainer, string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type)
@@ -235,11 +240,11 @@ namespace smart_house
         {
             activities.Add(activity);
 
-            studentCreator.AddCreatedActivity(activity);
-            foreach(var student in activity.Participants)
-            {
-                student.ReceiveActivity(activity);
-            }
+            //studentCreator.AddCreatedActivity(activity);
+            //foreach(var student in activity.Participants)
+            //{
+            //    student.ReceiveActivity(activity);
+            //}
 
         }
         //public void RemoveActivity(int activityID)

@@ -55,14 +55,14 @@ namespace smart_house
         private string roomNumber;
         [DataMember]
         private int studentID;
-        [DataMember]
-        private List<Complaint> complaintsCreated;
-        [DataMember]
-        private List<Complaint> complaintsReceived;
-        [DataMember]
-        private List<Activity> activityReceived;
-        [DataMember]
-        private List<Activity> activityCreated;
+        //[DataMember]
+        //private List<Complaint> complaintsCreated;
+        //[DataMember]
+        //private List<Complaint> complaintsReceived;
+        //[DataMember]
+        //private List<Activity> activityReceived;
+        //[DataMember]
+        //private List<Activity> activityCreated;
         [DataMember]
         private static int idSeeder = 1;
 
@@ -74,10 +74,10 @@ namespace smart_house
             this.phone = phone;
             this.addressID = addressID;
             this.roomNumber = roomNumber;
-            this.complaintsCreated = new List<Complaint>();
-            this.complaintsReceived = new List<Complaint>();
-            this.activityCreated = new List<Activity>();
-            this.activityReceived = new List<Activity>();
+            //this.complaintsCreated = new List<Complaint>();
+            //this.complaintsReceived = new List<Complaint>();
+            //this.activityCreated = new List<Activity>();
+            //this.activityReceived = new List<Activity>();
 
             idSeeder++;
         }
@@ -86,8 +86,8 @@ namespace smart_house
         public int StudentId { get { return this.studentID; } }
         public string FirstName { get { return firstName; } }
         public string LastName { get { return lastName; } }
-        public List<Complaint> ComplaintsCreated { get { return this.complaintsCreated;  } }
-        public List<Complaint> ComplaintsReceived { get { return this.complaintsReceived;  } }
+        //public List<Complaint> ComplaintsCreated { get { return this.complaintsCreated;  } }
+        //public List<Complaint> ComplaintsReceived { get { return this.complaintsReceived;  } }
         public string Phone { get { return phone; } }
         public string AddressId { get { return addressID;  } }
         public string RoomNumber { get { return roomNumber; } }
@@ -102,24 +102,24 @@ namespace smart_house
             return this.studentID;
         }
 
-        public void AddCreatedComplaint(Complaint complaint)
-        {
-            complaintsCreated.Add(complaint);
-        }
-        public void ReceiveComplaint(Complaint complaint)
-        {
-            complaintsReceived.Add(complaint);
-        }
+        //public void AddCreatedComplaint(Complaint complaint)
+        //{
+        //    complaintsCreated.Add(complaint);
+        //}
+        //public void ReceiveComplaint(Complaint complaint)
+        //{
+        //    complaintsReceived.Add(complaint);
+        //}
 
 
-        public void AddCreatedActivity(Activity activity)
-        {
-            activityCreated.Add(activity);
-        }
-        public void ReceiveActivity(Activity activity)
-        {
-            activityReceived.Add(activity);
-        }
+        //public void AddCreatedActivity(Activity activity)
+        //{
+        //    activityCreated.Add(activity);
+        //}
+        //public void ReceiveActivity(Activity activity)
+        //{
+        //    activityReceived.Add(activity);
+        //}
 
 
         //public void AddEvent()

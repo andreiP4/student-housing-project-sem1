@@ -30,16 +30,18 @@ namespace smart_house
             loggedInUser = app.LoggedInUser;
             loggedInStudent = app.GetStudent(loggedInUser);
 
-
-            complaintsReceived = loggedInStudent.ComplaintsReceived;
-
-            if (complaintsReceived.Count > 0)
+            foreach (var complaint in app.Complaints)
             {
-                foreach (Complaint complaint in complaintsReceived)
+                foreach (var person in complaint.PeopleInvolved)
                 {
-                    listBoxReminders.Items.Add(complaint.Type);
+                    if (person == loggedInStudent)
+                    {
+                        complaintsReceived.Add(complaint);
+                    }
                 }
             }
+
+
 
         }
             

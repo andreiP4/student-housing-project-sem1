@@ -14,7 +14,7 @@ namespace smart_house
     {
         private App app;
         private login login;
-        List<Complaint> complaintsReceived;
+        List<Complaint> complaintsReceived = new List<Complaint>();
         public complaints(App app, login login)
         {
             InitializeComponent();
@@ -24,7 +24,20 @@ namespace smart_house
             User loggedInUser = app.LoggedInUser;
             Student loggedInStudent = app.GetStudent(loggedInUser);
 
-            complaintsReceived = loggedInStudent.ComplaintsReceived;
+            
+
+
+            foreach(var complaint in app.Complaints)
+            {
+                foreach(var person in complaint.PeopleInvolved)
+                {
+                    if(person == loggedInStudent)
+                    {
+                        complaintsReceived.Add(complaint);
+                    }
+                }
+            }
+
 
             if (complaintsReceived.Count > 0)
             {
