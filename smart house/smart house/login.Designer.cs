@@ -63,7 +63,7 @@
             // 
             this.textBoxLoginName.BackColor = System.Drawing.SystemColors.Window;
             this.textBoxLoginName.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxLoginName.Location = new System.Drawing.Point(498, 225);
+            this.textBoxLoginName.Location = new System.Drawing.Point(498, 218);
             this.textBoxLoginName.Name = "textBoxLoginName";
             this.textBoxLoginName.Size = new System.Drawing.Size(355, 41);
             this.textBoxLoginName.TabIndex = 2;
@@ -72,7 +72,7 @@
             // 
             this.textBoxLoginPassword.BackColor = System.Drawing.SystemColors.Window;
             this.textBoxLoginPassword.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxLoginPassword.Location = new System.Drawing.Point(498, 327);
+            this.textBoxLoginPassword.Location = new System.Drawing.Point(498, 318);
             this.textBoxLoginPassword.Name = "textBoxLoginPassword";
             this.textBoxLoginPassword.PasswordChar = '*';
             this.textBoxLoginPassword.Size = new System.Drawing.Size(355, 41);
@@ -83,6 +83,7 @@
             this.buttonLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(85)))), ((int)(((byte)(110)))));
             this.buttonLogin.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.buttonLogin.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.buttonLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonLogin.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonLogin.ForeColor = System.Drawing.Color.White;
             this.buttonLogin.Location = new System.Drawing.Point(456, 411);
