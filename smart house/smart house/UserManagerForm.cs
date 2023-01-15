@@ -12,25 +12,36 @@ namespace smart_house
 {
     public partial class UserManagerForm : Form
     {
-        private App app;
-        private login login;
+        private App _app;
+        private login _login;
         public UserManagerForm(App app, login login)
         {
             InitializeComponent();
-            this.app = app;
-            this.login = login;
+            _app = app;
+            _login = login;
+            foreach (Student s in _app.Students)
+            {
+                comboBoxRemoveStudent.Items.Add(s.Username);
+            }
+
+            foreach (Admin a in _app.Admins)
+            {
+                comboBoxRemoveAdmin.Items.Add(a.Username);
+            }
         }
         public void ClearFields()
         {
-            this.textBoxAdminPassword.Text = String.Empty;
-            this.textBoxAdminUsername.Text = String.Empty;
-            this.textBoxStudentAddressID.Text = String.Empty;
-            this.textBoxStudentFirstName.Text = String.Empty;
-            this.textBoxStudentLastName.Text = String.Empty;
-            this.textBoxStudentPassword.Text = String.Empty;
-            this.textBoxStudentPhone.Text = String.Empty;
-            this.textBoxStudentRoomNumber.Text = String.Empty;
-            this.textBoxStudentUsername.Text = String.Empty;
+            textBoxAdminPassword.Text = String.Empty;
+            textBoxAdminUsername.Text = String.Empty;
+            textBoxStudentAddressID.Text = String.Empty;
+            textBoxStudentFirstName.Text = String.Empty;
+            textBoxStudentLastName.Text = String.Empty;
+            textBoxStudentPassword.Text = String.Empty;
+            textBoxStudentPhone.Text = String.Empty;
+            textBoxStudentRoomNumber.Text = String.Empty;
+            textBoxStudentUsername.Text = String.Empty;
+            comboBoxRemoveStudent.SelectedIndex = -1;
+            comboBoxRemoveAdmin.SelectedIndex = -1;
 
         }
 
@@ -46,7 +57,7 @@ namespace smart_house
             s.AddressID = Convert.ToInt32(textBoxStudentAddressID.Text);
             s.RoomNumber = Convert.ToInt32(textBoxStudentRoomNumber.Text);
             s.Phone = textBoxStudentPhone.Text;
-            app.AddStudent(s);
+            _app.AddStudent(s);
             ClearFields();
         }
 
@@ -57,17 +68,39 @@ namespace smart_house
             a.AdminIDSeeder++;
             a.Username = textBoxAdminUsername.Text;
             a.Password = textBoxAdminPassword.Text;
-            app.AddAdmin(a);
+            _app.AddAdmin(a);
             ClearFields();
         }
 
         private void buttonBackToLogin_Click(object sender, EventArgs e)
         {
-            //login f = new login(app,true);
             this.Hide();
-            login.ShowDialog();
-            //f.ShowDialog();
+            _login.ShowDialog();
             this.Close();
+        }
+
+        private void buttonRemoveStudent_Click(object sender, EventArgs e)
+        {
+            foreach (Student s in _app.Students)
+            {
+                if (s.Username == comboBoxRemoveStudent.SelectedItem.ToString())
+                {
+                    _app.RemoveStudent(s);
+                    ClearFields();
+                }
+            }
+        }
+
+        private void buttonRemoveAdmin_Click(object sender, EventArgs e)
+        {
+            foreach (Admin a in _app.Admins)
+            {
+                if (a.Username == comboBoxRemoveStudent.SelectedItem.ToString())
+                {
+                    _app.RemoveAdmin(a);
+                    ClearFields();
+                }
+            }
         }
     }
 }

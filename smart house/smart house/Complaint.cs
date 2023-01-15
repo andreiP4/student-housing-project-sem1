@@ -42,7 +42,7 @@ namespace smart_house
             set => date = value;
         }
 
-        public bool Anonimity
+        public bool Anonymity
         {
             get => anonymity; 
             set => anonymity = value;
