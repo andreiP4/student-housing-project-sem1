@@ -13,11 +13,11 @@ namespace smart_house
 {
     public partial class regular : Form
     {
-        private App1 app;
+        private App app;
         private login login;
         List<Student> students = new List<Student>();
         List<Student> peopleInvolved = new List<Student>();
-        public regular(App1 app, login login)
+        public regular(App app, login login)
         {
             InitializeComponent();
             //this.comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
@@ -66,8 +66,8 @@ namespace smart_house
 
             bool anonymity = checkBoxAnonimity.Checked;
 
-            Complaint1 c = new Complaint1(date, comment, peopleInvolved, anonymity, selectedComplaintType, app.GetStudent(app.LoggedInUser));
-            app.AddComplaint(c);
+            //Complaint1 c = new Complaint1(date, comment, peopleInvolved, anonymity, selectedComplaintType, app.GetStudent(app.LoggedInUser));
+            //app.AddComplaint(c);
 
             var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");
             StreamWriter sw = new StreamWriter(PATH, true);
@@ -81,16 +81,16 @@ namespace smart_house
 
             List<string> idsToJoinList = new List<string>();
 
-            foreach(Student student in peopleInvolved)
-            {
-                idsToJoinList.Add(student.GetStudentID().ToString());
-            }
-            string idsPeopleInvolved = string.Join(",", idsToJoinList.ToArray());
+            //foreach(Student student in peopleInvolved)
+            //{
+            //    idsToJoinList.Add(student.GetStudentID().ToString());
+            //}
+            //string idsPeopleInvolved = string.Join(",", idsToJoinList.ToArray());
 
-            string[] csvDataArray = { "1", selectedComplaintType.ToString(), date, comment, app.GetStudent(app.LoggedInUser).GetStudentID().ToString(), idsPeopleInvolved, anonymity.ToString()};
+            //string[] csvDataArray = { "1", selectedComplaintType.ToString(), date, comment, app.GetStudent(app.LoggedInUser).GetStudentID().ToString(), idsPeopleInvolved, anonymity.ToString()};
 
-            string csvDataString = string.Join(";", csvDataArray);
-            sw.WriteLine(csvDataString);
+            //string csvDataString = string.Join(";", csvDataArray);
+            //sw.WriteLine(csvDataString);
             sw.Close();
 
 

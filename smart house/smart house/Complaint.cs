@@ -71,5 +71,10 @@ namespace smart_house
             get => peopleInvolved;
             set => peopleInvolved = value;
         }
+
+        public string GetInfo()
+        {
+            return type.ToString() + " on " + date.ToString();
+        }
     }
 }

@@ -12,11 +12,11 @@ namespace smart_house
 {
     public partial class addActivity : Form
     {
-        App1 app;
+        App app;
         login login;
         List<Student> participants = new List<Student>();
         List<Student> students;
-        public addActivity(App1 app, login login)
+        public addActivity(App app, login login)
         {
             InitializeComponent();
             this.app = app;
@@ -52,10 +52,10 @@ namespace smart_house
 
             Enum.TryParse(comboBoxActivityType.SelectedItem.ToString(), out ActivityType selectedActivityType);
 
-            Activity activity = new Activity(name, description, date, time, participants, selectedActivityType);
-            app.AddActivity(activity, app.GetStudent(app.LoggedInUser));
+            //Activity activity = new Activity(name, description, date, time, participants, selectedActivityType);
+            //app.AddActivity(activity, app.GetStudent(app.LoggedInUser));
 
-            MessageBox.Show(activity.Name);
+            //MessageBox.Show(activity.Name);
 
         }
 

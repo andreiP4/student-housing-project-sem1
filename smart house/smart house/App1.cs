@@ -1,378 +1,382 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
-using System.Xml.Linq;
-using System.Runtime.Serialization;
-using System.Runtime.Remoting.Messaging;
-using System.IO;
-using System.Xml;
+﻿//using System;
+//using System.Collections.Generic;
+//using System.Linq;
+//using System.Text;
+//using System.Threading.Tasks;
+//using System.Windows.Forms;
+//using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
+//using System.Xml.Linq;
+//using System.Runtime.Serialization;
+//using System.Runtime.Remoting.Messaging;
+//using System.IO;
+//using System.Xml;
 
-namespace smart_house
-{
-    [DataContract]
-    public class App1
-    {
-        [DataMember]
-        private List<User1> users;
-        [DataMember]
-        private List<Student> students;
-        [DataMember]
-        private List<Admin> admins;
-        [DataMember]
-        private List<Complaint1> complaints;
-        [DataMember]
-        private List<Activity> activities;
-        [DataMember]
-        private List<Task> tasks;
-        [DataMember]
-        private List<SpecialEvent> specialEvents;
-        [DataMember]
-        private int studentIDSeeder;
-        [DataMember]
-        private int adminIDSeeder;
-        [DataMember]
-        private int complaintIDSeeder;
-        [DataMember]
-        private int activityIDSeeder;
-        [DataMember]
-        private int taskIDSeeder;
-        [DataMember]
-        private int specialEventIDSeeder;
-        [DataMember]
-        private User1 loggedInUser;
-
-        
-
-        public App1()
-        {
-            this.studentIDSeeder = 0;
-            this.adminIDSeeder = 0;
-            this.complaintIDSeeder = 0;
-            this.activityIDSeeder = 0;
-            this.taskIDSeeder = 0;
-            this.specialEventIDSeeder = 0;
-
-            this.users = new List<User1>();
-            this.students = new List<Student>();
-            this.admins = new List<Admin>();
-            this.complaints = new List<Complaint1>();
-            this.activities = new List<Activity>();
-            this.tasks = new List<Task>();
-            this.specialEvents = new List<SpecialEvent>();
-        }
-
-        public List<User1> Users
-        {
-            get => users; }
-        }
-
-        public List<Student> Students
-        {
-            get => this.students; }
-            set { this.students = value; }
-        }
-
-        public User1 LoggedInUser
-        {
-            get => loggedInUser; }
-            set { loggedInUser = value; }
-        }
-
-        public List<Complaint1> Complaints
-        {
-            get => complaints;
-        }
-
-        public Student GetStudent(User1 user)
-        {
-            foreach (Student s in students)
-            {
-                if (s.Username == user.Username)
-                {
-                    return s;
-                } 
-            }
-            
-
-            return null;
-        }
-
-        public List<Complaint1> GetComplaintsById(List<int> ids)
-        {
-            List<Complaint1> complaintsFinalList = new List<Complaint1>();
-
-            foreach(var complaint in complaints)
-            {
-                for (int i = 0; i <= ids.Count; i = i++)
-                {
-                    if (complaint.Id == ids[i])
-                    {
-                        complaintsFinalList.Add(complaint);
-                    }
-                }
-            }
-
-            return complaintsFinalList;
-        }
+//namespace smart_house
+//{
+//    [DataContract]
+//    public class App1
+//    {
+//        [DataMember]
+//        private List<User1> users;
+//        [DataMember]
+//        private List<Student> students;
+//        [DataMember]
+//        private List<Admin> admins;
+//        [DataMember]
+//        private List<Complaint1> complaints;
+//        [DataMember]
+//        private List<Activity> activities;
+//        [DataMember]
+//        private List<Task> tasks;
+//        [DataMember]
+//        private List<SpecialEvent> specialEvents;
+//        [DataMember]
+//        private int studentIDSeeder;
+//        [DataMember]
+//        private int adminIDSeeder;
+//        [DataMember]
+//        private int complaintIDSeeder;
+//        [DataMember]
+//        private int activityIDSeeder;
+//        [DataMember]
+//        private int taskIDSeeder;
+//        [DataMember]
+//        private int specialEventIDSeeder;
+//        [DataMember]
+//        private User1 loggedInUser;
 
 
-        //user management
 
-        public void AddUser(User1 user)
-        {
-            users.Add(user);
-        }
+//        public App1()
+//        {
+//            this.studentIDSeeder = 0;
+//            this.adminIDSeeder = 0;
+//            this.complaintIDSeeder = 0;
+//            this.activityIDSeeder = 0;
+//            this.taskIDSeeder = 0;
+//            this.specialEventIDSeeder = 0;
 
-        #region student management
+//            this.users = new List<User1>();
+//            this.students = new List<Student>();
+//            this.admins = new List<Admin>();
+//            this.complaints = new List<Complaint1>();
+//            this.activities = new List<Activity>();
+//            this.tasks = new List<Task>();
+//            this.specialEvents = new List<SpecialEvent>();
+//        }
 
-        public void AddStudent(string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber)
-        {
-            Student student = new Student(username, password, firstName, lastName, phone, addressID, roomNumber);
-            students.Add(student);
-        }
+//        public List<User1> Users
+//        {
+//            get => users;
+//        }
+//    }
 
-        public void RemoveStudent(int studentID)
-        {
-            bool removed = false;
-            foreach (Student s in students)
-            {
-                if (s.GetStudentID() == studentID)
-                {
-                    students.Remove(s);
-                    removed = true;
-                }
-            }
-            if (!removed)
-            {
-                MessageBox.Show("Student not found!");
-            }
-        }
+//    public List<Student> Students
+//    {
+//        get => this.students;
+//    }
+//    set { this.students = value; }
+//}
 
-        
-        public Student GetStudentById(int id)
-        {
-            List<Student> studentsFinalList = new List<Student>();
+//public User1 LoggedInUser
+//{
+//    get => loggedInUser;
+//}
+//set
+//{ loggedInUser = value; }
+//        }
 
-            foreach (Student student in students)
-            {
-                if (student.StudentId == id)
-                {
-                    studentsFinalList.Add(student);
-                }
-            }
+//        public List<Complaint1> Complaints
+//{
+//    get => complaints;
+//}
 
-            Student finalStudent = studentsFinalList[0];
+//public Student GetStudent(User1 user)
+//{
+//    foreach (Student s in students)
+//    {
+//        if (s.Username == user.Username)
+//        {
+//            return s;
+//        }
+//    }
 
-            return finalStudent;
-            
-        }
-        #endregion
-        #region admin management
 
-        public void AddAdmin(string username, string password)
-        {
-            Admin admin = new Admin(username, password);
-            admins.Add(admin);
-        }
+//    return null;
+//}
 
-        public void RemoveAdmin(int adminID)
-        {
-            bool removed = false;
-            foreach (Admin a in admins)
-            {
-                if (a.GetAdminID() == adminID)
-                {
-                    admins.Remove(a);
-                    removed = true;
-                }
-            }
-            if (!removed)
-            {
-                MessageBox.Show("Admin not found!");
-            }
-        }
+//public List<Complaint1> GetComplaintsById(List<int> ids)
+//{
+//    List<Complaint1> complaintsFinalList = new List<Complaint1>();
 
-        #endregion
-        #region complaint management
+//    foreach (var complaint in complaints)
+//    {
+//        for (int i = 0; i <= ids.Count; i = i++)
+//        {
+//            if (complaint.Id == ids[i])
+//            {
+//                complaintsFinalList.Add(complaint);
+//            }
+//        }
+//    }
 
-        public void AddComplaint(Complaint1 complaint)
-        {
-            complaints.Add(complaint);
-            //complaint.ComplaintCreator.AddCreatedComplaint(complaint);
-            //foreach(var student in complaint.PeopleInvolved)
-            //{
-            //    student.ReceiveComplaint(complaint);
-            //}
-        }
+//    return complaintsFinalList;
+//}
 
-        //public void AddComplaint(Student complainer, string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type)
-        //{
-        //    Complaint c = new Complaint(complaintIDSeeder, complainer, date, comment, peopleInvolved, anonymity, type);
-        //    complaints.Add(c);
-        //    complaintIDSeeder++;
-        //}
 
-        //public void RemoveComplaint(int complaintID)
-        //{
-        //    bool removed = false;
-        //    foreach (Complaint c in complaints)
-        //    {
-        //        if (c.GetComplaintID() == complaintID)
-        //        {
-        //            complaints.Remove(c);
-        //            removed = true;
-        //        }
-        //    }
-        //    if (!removed)
-        //    {
-        //        MessageBox.Show("Complaint not found!");
-        //    }
-        //}
+//user management
 
-        #endregion
-        #region activity management
+//        public void AddUser(User1 user)
+//{
+//    users.Add(user);
+//}
 
-        public void AddActivity(Activity activity, Student studentCreator)
-        {
-            activities.Add(activity);
+//#region student management
 
-            //studentCreator.AddCreatedActivity(activity);
-            //foreach(var student in activity.Participants)
-            //{
-            //    student.ReceiveActivity(activity);
-            //}
+//public void AddStudent(string username, string password, string firstName, string lastName, string phone, string addressID, string roomNumber)
+//{
+//    Student student = new Student(username, password, firstName, lastName, phone, addressID, roomNumber);
+//    students.Add(student);
+//}
 
-        }
-        //public void RemoveActivity(int activityID)
-        //{
-        //    bool removed = false;
-        //    foreach (Activity a in activities)
-        //    {
-        //        if (a.GetActivityID() == activityID)
-        //        {
-        //            activities.Remove(a);
-        //            removed = true;
-        //        }
-        //    }
-        //    if (!removed)
-        //    {
-        //        MessageBox.Show("Activity not found!");
-        //    }
-        //}
+//public void RemoveStudent(int studentID)
+//{
+//    bool removed = false;
+//    foreach (Student s in students)
+//    {
+//        if (s.GetStudentID() == studentID)
+//        {
+//            students.Remove(s);
+//            removed = true;
+//        }
+//    }
+//    if (!removed)
+//    {
+//        MessageBox.Show("Student not found!");
+//    }
+//}
 
-        #endregion
-        #region task management
 
-        public void AddTask(string name, string description, string date, string time, Student assignedStudent, TaskType type, Student creator)
-        {
-            Task t = new Task(name, description, date, time, assignedStudent, type, creator);
-            tasks.Add(t);
-        }
+//public Student GetStudentById(int id)
+//{
+//    List<Student> studentsFinalList = new List<Student>();
 
-        //public void RemoveTask(int taskID)
-        //{
-        //    bool removed = false;
-        //    foreach (Task t in tasks)
-        //    {
-        //        if (t.GetTaskID() == taskID)
-        //        {
-        //            tasks.Remove(t);
-        //            removed = true;
-        //        }
-        //    }
-        //    if (!removed)
-        //    {
-        //        MessageBox.Show("Task not found!");
-        //    }
-        //}
+//    foreach (Student student in students)
+//    {
+//        if (student.StudentId == id)
+//        {
+//            studentsFinalList.Add(student);
+//        }
+//    }
 
-        #endregion
-        #region specialEvent management
+//    Student finalStudent = studentsFinalList[0];
 
-        //public void AddSpecialEvent(string name, string description, string date, string time, User creator, string type)
-        //{
-        //    SpecialEvent s = new SpecialEvent(specialEventIDSeeder, name, description, date, time, creator, type);
-        //    specialEvents.Add(s);
-        //    specialEventIDSeeder++;
-        //}
+//    return finalStudent;
 
-        //public void RemoveSpecialEvent(int specialEventID)
-        //{
-        //    bool removed = false;
-        //    foreach (SpecialEvent s in specialEvents)
-        //    {
-        //        if (s.GetSpecialEventID() == specialEventID)
-        //        {
-        //            specialEvents.Remove(s);
-        //            removed = true;
-        //        }
-        //    }
-        //    if (!removed)
-        //    {
-        //        MessageBox.Show("Special event not found!");
-        //    }
-        //}
+//}
+//#endregion
+//#region admin management
 
-        #endregion
+//public void AddAdmin(string username, string password)
+//{
+//    Admin admin = new Admin(username, password);
+//    admins.Add(admin);
+//}
 
-        //public void SerializeData()
-        //{
-        //    try
-        //    {
-        //        string filename = @"..\..\Data\data.xml";
-        //        FileStream fs = new FileStream(filename, FileMode.OpenOrCreate, FileAccess.Write);
-        //        List<Type> auxiliaryTypes = new List<Type>
-        //            {
-        //                typeof(User),
-        //                typeof(Student),
-        //                typeof(Admin),
-        //                typeof(Complaint),
-        //                typeof(Event),
-        //                typeof(Activity),
-        //                typeof(Task),
-        //                typeof(SpecialEvent),
-        //                typeof(ComplaintType),
-        //                typeof(ActivityType),
-        //                typeof(TaskType)
-        //            };
-        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
-        //        dcs.WriteObject(fs, this);
-        //    }
-        //    catch (Exception ex)
-        //    { MessageBox.Show(ex.ToString()); }
-        //}
+//public void RemoveAdmin(int adminID)
+//{
+//    bool removed = false;
+//    foreach (Admin a in admins)
+//    {
+//        if (a.GetAdminID() == adminID)
+//        {
+//            admins.Remove(a);
+//            removed = true;
+//        }
+//    }
+//    if (!removed)
+//    {
+//        MessageBox.Show("Admin not found!");
+//    }
+//}
 
-        //public void DeserializeData()
-        //{
-        //    try
-        //    {
-        //        string filename = @"..\..\Data\data.xml";
-        //        FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
-        //        XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
-        //        List<Type> auxiliaryTypes = new List<Type>
-        //            {
-        //                typeof(User),
-        //                typeof(Student),
-        //                typeof(Admin),
-        //                typeof(Complaint),
-        //                typeof(Event),
-        //                typeof(Activity),
-        //                typeof(Task),
-        //                typeof(SpecialEvent),
-        //                typeof(ComplaintType),
-        //                typeof(ActivityType),
-        //                typeof(TaskType)
-        //            };
-        //        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
-        //         = (App)dcs.ReadObject(reader);
-        //    }
-        //    catch (Exception ex)
-        //    { MessageBox.Show(ex.ToString()); }
-        //}
-        //}
-    }
-}
+//#endregion
+//#region complaint management
+
+//public void AddComplaint(Complaint1 complaint)
+//{
+//    complaints.Add(complaint);
+//    complaint.ComplaintCreator.AddCreatedComplaint(complaint);
+//    foreach (var student in complaint.PeopleInvolved)
+//    {
+//        student.ReceiveComplaint(complaint);
+//    }
+//}
+
+//public void AddComplaint(Student complainer, string date, string comment, List<Student> peopleInvolved, bool anonymity, ComplaintType type)
+//{
+//    Complaint c = new Complaint(complaintIDSeeder, complainer, date, comment, peopleInvolved, anonymity, type);
+//    complaints.Add(c);
+//    complaintIDSeeder++;
+//}
+
+//public void RemoveComplaint(int complaintID)
+//{
+//    bool removed = false;
+//    foreach (Complaint c in complaints)
+//    {
+//        if (c.GetComplaintID() == complaintID)
+//        {
+//            complaints.Remove(c);
+//            removed = true;
+//        }
+//    }
+//    if (!removed)
+//    {
+//        MessageBox.Show("Complaint not found!");
+//    }
+//}
+
+//#endregion
+//#region activity management
+
+//public void AddActivity(Activity activity, Student studentCreator)
+//{
+//    activities.Add(activity);
+
+//    studentCreator.AddCreatedActivity(activity);
+//    foreach (var student in activity.Participants)
+//    {
+//        student.ReceiveActivity(activity);
+//    }
+
+//}
+//public void RemoveActivity(int activityID)
+//{
+//    bool removed = false;
+//    foreach (Activity a in activities)
+//    {
+//        if (a.GetActivityID() == activityID)
+//        {
+//            activities.Remove(a);
+//            removed = true;
+//        }
+//    }
+//    if (!removed)
+//    {
+//        MessageBox.Show("Activity not found!");
+//    }
+//}
+
+//#endregion
+//#region task management
+
+//public void AddTask(string name, string description, string date, string time, Student assignedStudent, TaskType type, Student creator)
+//{
+//    Task t = new Task(name, description, date, time, assignedStudent, type, creator);
+//    tasks.Add(t);
+//}
+
+//public void RemoveTask(int taskID)
+//{
+//    bool removed = false;
+//    foreach (Task t in tasks)
+//    {
+//        if (t.GetTaskID() == taskID)
+//        {
+//            tasks.Remove(t);
+//            removed = true;
+//        }
+//    }
+//    if (!removed)
+//    {
+//        MessageBox.Show("Task not found!");
+//    }
+//}
+
+//#endregion
+//#region specialEvent management
+
+//public void AddSpecialEvent(string name, string description, string date, string time, User creator, string type)
+//{
+//    SpecialEvent s = new SpecialEvent(specialEventIDSeeder, name, description, date, time, creator, type);
+//    specialEvents.Add(s);
+//    specialEventIDSeeder++;
+//}
+
+//public void RemoveSpecialEvent(int specialEventID)
+//{
+//    bool removed = false;
+//    foreach (SpecialEvent s in specialEvents)
+//    {
+//        if (s.GetSpecialEventID() == specialEventID)
+//        {
+//            specialEvents.Remove(s);
+//            removed = true;
+//        }
+//    }
+//    if (!removed)
+//    {
+//        MessageBox.Show("Special event not found!");
+//    }
+//}
+
+//#endregion
+
+//public void SerializeData()
+//{
+//    try
+//    {
+//        string filename = @"..\..\Data\data.xml";
+//        FileStream fs = new FileStream(filename, FileMode.OpenOrCreate, FileAccess.Write);
+//        List<Type> auxiliaryTypes = new List<Type>
+//                    {
+//                        typeof(User),
+//                        typeof(Student),
+//                        typeof(Admin),
+//                        typeof(Complaint),
+//                        typeof(Event),
+//                        typeof(Activity),
+//                        typeof(Task),
+//                        typeof(SpecialEvent),
+//                        typeof(ComplaintType),
+//                        typeof(ActivityType),
+//                        typeof(TaskType)
+//                    };
+//        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+//        dcs.WriteObject(fs, this);
+//    }
+//    catch (Exception ex)
+//    { MessageBox.Show(ex.ToString()); }
+//}
+
+//public void DeserializeData()
+//{
+//    try
+//    {
+//        string filename = @"..\..\Data\data.xml";
+//        FileStream fs = new FileStream(filename, FileMode.Open, FileAccess.Read);
+//        XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+//        List<Type> auxiliaryTypes = new List<Type>
+//                    {
+//                        typeof(User),
+//                        typeof(Student),
+//                        typeof(Admin),
+//                        typeof(Complaint),
+//                        typeof(Event),
+//                        typeof(Activity),
+//                        typeof(Task),
+//                        typeof(SpecialEvent),
+//                        typeof(ComplaintType),
+//                        typeof(ActivityType),
+//                        typeof(TaskType)
+//                    };
+//        DataContractSerializer dcs = new DataContractSerializer(typeof(App), auxiliaryTypes);
+//                 = (App)dcs.ReadObject(reader);
+//    }
+//    catch (Exception ex)
+//    { MessageBox.Show(ex.ToString()); }
+//}
+//        }
+//    }
+//}

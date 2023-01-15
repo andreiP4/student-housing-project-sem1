@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO;
+using System.Windows.Forms;
 using System.Xml;
 
 namespace smart_house
@@ -17,11 +18,12 @@ namespace smart_house
         {
             try
             {
-                App savedData = new App();
+                App app = new App();
 
                 using (FileStream fs = new FileStream(filepath, FileMode.Open, FileAccess.Read))
                 {
-                    XmlDictionaryReader reader = XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+                    XmlDictionaryReader reader =
+                        XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
                     Type typeToSerialize = typeof(App);
 
                     List<Type> auxiliaryTypes = new List<Type>()
@@ -39,18 +41,20 @@ namespace smart_house
 
                     DataContractSerializer dcs = new DataContractSerializer(typeToSerialize, auxiliaryTypes);
 
-                    savedData = (App)dcs.ReadObject(reader);
+                    app = (App)dcs.ReadObject(reader);
 
-                    return savedData;
+                    return app;
                 }
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.Message);
+                MessageBox.Show(ex.ToString());
             }
+
+            return new App();
         }
 
-        public void WriteData(App data)
+        public void WriteData(App app)
         {
             try
             {
@@ -74,12 +78,12 @@ namespace smart_house
                     };
 
                     DataContractSerializer dcs = new DataContractSerializer(typeToSerialize);
-                    dcs.WriteObject(fs, data);
+                    dcs.WriteObject(fs, app);
                 }
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.Message);
+                MessageBox.Show(ex.ToString());
             }
         }
     }

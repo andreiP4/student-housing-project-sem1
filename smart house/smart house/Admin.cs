@@ -37,5 +37,10 @@ namespace smart_house
             set => adminID = value;
         }
 
+        public int AdminIDSeeder
+        {
+            get => adminIDSeeder;
+            set => adminIDSeeder = value;
+        }
     }
 }

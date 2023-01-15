@@ -10,7 +10,7 @@ namespace smart_house
     [DataContract]
     public class Student
     {
-        [DataMember] private static int idSeeder = 1;
+        [DataMember] private static int studentIDSeeder = 1;
         [DataMember] private string username;
         [DataMember] private string password;
         [DataMember] private int studentID;
@@ -70,6 +70,12 @@ namespace smart_house
         {
             get => roomNumber;
             set => roomNumber = value;
+        }
+
+        public int StudentIDSeeder
+        {
+            get => studentIDSeeder;
+            set => studentIDSeeder = value;
         }
 
     }

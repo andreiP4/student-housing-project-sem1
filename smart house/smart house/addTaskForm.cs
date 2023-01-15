@@ -12,9 +12,9 @@ namespace smart_house
 {
     public partial class addTaskForm : Form
     {
-        App1 app;
+        App app;
         login login;
-        public addTaskForm(App1 app, login login)
+        public addTaskForm(App app, login login)
         {
             InitializeComponent();
             this.app = app;
@@ -40,9 +40,9 @@ namespace smart_house
 
             Enum.TryParse(comboBoxTaskType.SelectedItem.ToString(), out TaskType selectedTaskType);
             Student assignedStudent = app.Students[comboBoxAssignedStudent.SelectedIndex];
-            Student creator = app.GetStudent(app.LoggedInUser);
+            //Student creator = app.GetStudent(app.LoggedInUser);
             
-            app.AddTask(name, description, date, time, assignedStudent, selectedTaskType, creator);
+            //app.AddTask(name, description, date, time, assignedStudent, selectedTaskType, creator);
 
 
         }

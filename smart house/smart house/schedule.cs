@@ -12,9 +12,9 @@ namespace smart_house
 {
     public partial class schedule : Form
     {
-        private App1 app;
+        private App app;
         private login login;
-        public schedule(App1 app, login login)
+        public schedule(App app, login login)
         {
             InitializeComponent();
             this.app = app;

@@ -12,9 +12,9 @@ namespace smart_house
 {
     public partial class rules : Form
     {
-        private App1 app;
+        private App app;
         private login login;
-        public rules(App1 app, login login)
+        public rules(App app, login login)
         {
             InitializeComponent();
             this.app = app;

@@ -21,8 +21,8 @@ namespace smart_house
             label6.Text = student.FirstName;
             label7.Text = student.LastName;
             label8.Text = student.Phone;
-            label9.Text = student.AddressId;
-            label10.Text = student.RoomNumber;
+            label9.Text = student.AddressID.ToString();
+            label10.Text = student.RoomNumber.ToString();
 
         }
     }

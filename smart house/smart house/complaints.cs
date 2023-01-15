@@ -12,40 +12,40 @@ namespace smart_house
 {
     public partial class complaints : Form
     {
-        private App1 app;
+        private App app;
         private login login;
-        List<Complaint1> complaintsReceived = new List<Complaint1>();
-        public complaints(App1 app, login login)
+        List<Complaint> complaintsReceived = new List<Complaint>();
+        public complaints(App app, login login)
         {
             InitializeComponent();
             this.app = app;
             this.login = login;
 
-            User1 loggedInUser = app.LoggedInUser;
-            Student loggedInStudent = app.GetStudent(loggedInUser);
+            //User1 loggedInUser = app.LoggedInUser;
+            //Student loggedInStudent = app.GetStudent(loggedInUser);
 
             
 
 
-            foreach(var complaint in app.Complaints)
-            {
-                foreach(var person in complaint.PeopleInvolved)
-                {
-                    if(person == loggedInStudent)
-                    {
-                        complaintsReceived.Add(complaint);
-                    }
-                }
-            }
+            //foreach(var complaint in app.Complaints)
+            //{
+            //    foreach(var person in complaint.PeopleInvolved)
+            //    {
+            //        if(person == loggedInStudent)
+            //        {
+            //            complaintsReceived.Add(complaint);
+            //        }
+            //    }
+            //}
 
 
-            if (complaintsReceived.Count > 0)
-            {
-                foreach (Complaint1 complaint in complaintsReceived)
-                {
-                    listBoxComplaints.Items.Add(complaint.Type);
-                }
-            }
+            //if (complaintsReceived.Count > 0)
+            //{
+            //    foreach (Complaint1 complaint in complaintsReceived)
+            //    {
+            //        listBoxComplaints.Items.Add(complaint.Type);
+            //    }
+            //}
         }
 
         private void buttonComplaintsMain_Click(object sender, EventArgs e)
@@ -94,19 +94,19 @@ namespace smart_house
 
         private void listBoxComplaints_Click(object sender, EventArgs e)
         {
-            Complaint1 selectedComplaint = complaintsReceived[listBoxComplaints.SelectedIndex];
+        //    Complaint1 selectedComplaint = complaintsReceived[listBoxComplaints.SelectedIndex];
 
-            labelName.Text = selectedComplaint.Type.ToString();
-            labelDate.Text = selectedComplaint.Date;
-            if(selectedComplaint.Anonymity == false)
-            {
-                labelCreator.Text = selectedComplaint.ComplaintCreator.FirstName + " " + selectedComplaint.ComplaintCreator.LastName;
-            }
-            else
-            {
-                labelCreator.Text = "The creator chose to stay anonymous";
-            }
-            textBox1.Text = selectedComplaint.Comment;
+        //    labelName.Text = selectedComplaint.Type.ToString();
+        //    labelDate.Text = selectedComplaint.Date;
+        //    if(selectedComplaint.Anonymity == false)
+        //    {
+        //        labelCreator.Text = selectedComplaint.ComplaintCreator.FirstName + " " + selectedComplaint.ComplaintCreator.LastName;
+        //    }
+        //    else
+        //    {
+        //        labelCreator.Text = "The creator chose to stay anonymous";
+        //    }
+        //    textBox1.Text = selectedComplaint.Comment;
 
         }
     }

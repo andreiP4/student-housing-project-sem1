@@ -38,6 +38,12 @@ namespace smart_house
             students.Remove(s);
         }
 
+        public List<Student> Students
+        {
+            get => students;
+            set => students = value;
+        }
+
         #endregion
 
         #region Admin Functions
@@ -50,6 +56,12 @@ namespace smart_house
         public void RemoveAdmin(Admin a)
         {
             admins.Remove(a);
+        }
+
+        public List<Admin> Admins
+        {
+            get => admins;
+            set => admins = value;
         }
 
         #endregion
@@ -66,6 +78,12 @@ namespace smart_house
             complaints.Remove(c);
         }
 
+        public List<Complaint> Complaints
+        {
+            get => complaints;
+            set => complaints = value;
+        }
+
         #endregion
 
         #region Activity Functions
@@ -78,6 +96,12 @@ namespace smart_house
         public void RemoveActivity(Activity a)
         {
             activities.Remove(a);
+        }
+
+        public List<Activity> Activities
+        {
+            get => activities;
+            set => activities = value;
         }
 
         #endregion
@@ -94,6 +118,12 @@ namespace smart_house
             tasks.Remove(t);
         }
 
+        public List<Task> Tasks
+        {
+            get => tasks;
+            set => tasks = value;
+        }
+
         #endregion
 
         #region Special Event Functions
@@ -106,6 +136,12 @@ namespace smart_house
         public void RemoveSpecialEvent(SpecialEvent s)
         {
             specialEvents.Remove(s);
+        }
+
+        public List<SpecialEvent> SpecialEvents
+        {
+            get => specialEvents;
+            set => specialEvents = value;
         }
 
         #endregion

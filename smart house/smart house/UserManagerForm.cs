@@ -12,9 +12,9 @@ namespace smart_house
 {
     public partial class UserManagerForm : Form
     {
-        private App1 app;
+        private App app;
         private login login;
-        public UserManagerForm(App1 app, login login)
+        public UserManagerForm(App app, login login)
         {
             InitializeComponent();
             this.app = app;
@@ -36,23 +36,37 @@ namespace smart_house
 
         private void buttonAddStudent_Click(object sender, EventArgs e)
         {
-            app.AddStudent(this.textBoxStudentUsername.Text, this.textBoxStudentPassword.Text, this.textBoxStudentFirstName.Text, this.textBoxStudentLastName.Text, this.textBoxStudentPhone.Text, this.textBoxStudentAddressID.Text, this.textBoxStudentRoomNumber.Text);
-            app.AddUser(new User1(this.textBoxStudentUsername.Text, this.textBoxStudentPassword.Text));
+            Student s = new Student();
+            s.StudentID = s.StudentIDSeeder;
+            s.StudentIDSeeder++;
+            s.Username = textBoxStudentUsername.Text;
+            s.Password = textBoxStudentPassword.Text;
+            s.FirstName = textBoxStudentFirstName.Text;
+            s.LastName = textBoxStudentLastName.Text;
+            s.AddressID = Convert.ToInt32(textBoxStudentAddressID.Text);
+            s.RoomNumber = Convert.ToInt32(textBoxStudentRoomNumber.Text);
+            s.Phone = textBoxStudentPhone.Text;
+            app.AddStudent(s);
             ClearFields();
         }
 
         private void buttonAddAdmin_Click(object sender, EventArgs e)
         {
-            app.AddAdmin(this.textBoxAdminUsername.Text, this.textBoxAdminPassword.Text);
-            app.AddUser(new User1(this.textBoxAdminUsername.Text, this.textBoxAdminPassword.Text));
+            Admin a = new Admin();
+            a.AdminID = a.AdminIDSeeder;
+            a.AdminIDSeeder++;
+            a.Username = textBoxAdminUsername.Text;
+            a.Password = textBoxAdminPassword.Text;
+            app.AddAdmin(a);
             ClearFields();
         }
 
         private void buttonBackToLogin_Click(object sender, EventArgs e)
         {
-            login f = new login(app,true);
+            //login f = new login(app,true);
             this.Hide();
-            f.ShowDialog();
+            login.ShowDialog();
+            //f.ShowDialog();
             this.Close();
         }
     }
