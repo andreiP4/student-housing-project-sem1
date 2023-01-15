@@ -42,11 +42,24 @@ namespace smart_house
             }
 
 
+            if (complaintsReceived.Count > 0)
+            {
+                for (int i = 0; i < complaintsReceived.Count; i++)
+                {
+                    Panel panel = new Panel();
+                    panel.Name = "panel";
+                    Label label = new Label();
+                    label.Text = complaintsReceived[i].Type.ToString();
+                    panel.Size = new Size(90, 150);
+                    panel.Controls.Add(label);
+                    panel.BackColor = Color.LightGray;
+                    panel.Visible = true;
+                    flowLayoutPanelRemiders.Controls.Add(panel);
+                }
+            }
 
         }
-            
-            //MessageBox.Show(app.GetStudent(app.LoggedInUser).ComplaintsReceived.ToString());
-       
+
 
         private void buttonMainRules_Click(object sender, EventArgs e)
         {
