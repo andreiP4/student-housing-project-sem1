@@ -30,7 +30,7 @@ namespace smart_house
             {
                 foreach (Student s in c.PeopleInvolved)
                 {
-                    if (s.StudentID == user.StudentID)
+                    if (s.StudentID == user.StudentID && c.ToAdmin == false)
                     {
                         complaintList.Add(c);
                     }

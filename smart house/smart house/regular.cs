@@ -24,6 +24,7 @@ namespace smart_house
             InitializeComponent();
             comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
             comboProblem.SelectedIndex = -1;
+            comboPerson.SelectedIndex = -1;
             _app = app;
             _login = login;
 

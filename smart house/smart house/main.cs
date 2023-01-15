@@ -28,14 +28,15 @@ namespace smart_house
             foreach (Complaint c in _app.Complaints)
             {
                 foreach (Student s in c.PeopleInvolved)
-                if (user.StudentID == s.StudentID)
                 {
-                    listBoxReminders.Items.Add(c.GetInfo());
+                    if (user.StudentID == s.StudentID && c.ToAdmin == false)
+                    {
+                        listBoxReminders.Items.Add(c.GetInfo());
+                    }
                 }
             }
         }
             
-            //MessageBox.Show(app.GetStudent(app.LoggedInUser).ComplaintsReceived.ToString());
        
 
         private void buttonMainRules_Click(object sender, EventArgs e)
