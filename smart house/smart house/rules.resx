@@ -117,7 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="label3.Text" xml:space="preserve">
+  <data name="labelHouseRules.Text" xml:space="preserve">
     <value>· Unannounced parties are not allowed. If you were to host a party, you need to schedule it in the Housing Application.
 · The garbage should be taken out within 3 days of somebody noticing it. If the rule is not followed, the tenants are free to report it.
 · The Housing Application uses a smart house system, any attempt to override the system will lead to the termination of your rental agreement immediately.

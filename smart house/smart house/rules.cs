@@ -20,6 +20,8 @@ namespace smart_house
             this.app = app;
             this.login = login;
 
+            labelHouseRules.Text = app.HouseRules;
+
             foreach(Student student in app.Students)
             {
                 listBoxStudents.Items.Add(student.FirstName + " " + student.LastName);
@@ -60,8 +62,6 @@ namespace smart_house
 
             studentDetailsForm form = new studentDetailsForm(student);
             form.Show();
-
-            
         }
     }
 }

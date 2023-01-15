@@ -25,23 +25,14 @@ namespace smart_house
 
             user = _login.LoggedInStudent;
 
-            var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Student.csv");
-
-            
-
             foreach (Complaint c in _app.Complaints)
             {
                 foreach (Student s in c.PeopleInvolved)
+                if (user.StudentID == s.StudentID)
                 {
-                    if (s == user)
-                    {
-                        listBoxReminders.Items.Add(c.GetInfo());
-                    }
+                    listBoxReminders.Items.Add(c.GetInfo());
                 }
             }
-
-
-
         }
             
             //MessageBox.Show(app.GetStudent(app.LoggedInUser).ComplaintsReceived.ToString());

@@ -12,45 +12,43 @@ namespace smart_house
 {
     public partial class complaints : Form
     {
-        private App app;
-        private login login;
-        List<Complaint> complaintsReceived = new List<Complaint>();
+        private App _app;
+        private login _login;
+        private List<Complaint> complaintList = new List<Complaint>();
+        private Student user;
         public complaints(App app, login login)
         {
             InitializeComponent();
-            this.app = app;
-            this.login = login;
 
-            //User1 loggedInUser = app.LoggedInUser;
-            //Student loggedInStudent = app.GetStudent(loggedInUser);
+            _app = app;
+            _login = login;
 
-            
+            user = _login.LoggedInStudent;
 
 
-            //foreach(var complaint in app.Complaints)
-            //{
-            //    foreach(var person in complaint.PeopleInvolved)
-            //    {
-            //        if(person == loggedInStudent)
-            //        {
-            //            complaintsReceived.Add(complaint);
-            //        }
-            //    }
-            //}
+            foreach (Complaint c in _app.Complaints)
+            {
+                foreach (Student s in c.PeopleInvolved)
+                {
+                    if (s.StudentID == user.StudentID)
+                    {
+                        complaintList.Add(c);
+                    }
+                }
+            }
 
-
-            //if (complaintsReceived.Count > 0)
-            //{
-            //    foreach (Complaint1 complaint in complaintsReceived)
-            //    {
-            //        listBoxComplaints.Items.Add(complaint.Type);
-            //    }
-            //}
+            if (complaintList.Count > 0)
+            {
+                foreach (Complaint c in complaintList)
+                {
+                    listBoxComplaints.Items.Add(c.GetInfo());
+                }
+            }
         }
 
         private void buttonComplaintsMain_Click(object sender, EventArgs e)
         {
-            main f1 = new main(app, login);
+            main f1 = new main(_app, _login);
             this.Hide();
             f1.ShowDialog();
             this.Close();
@@ -58,7 +56,7 @@ namespace smart_house
 
         private void buttonComplaintsRules_Click(object sender, EventArgs e)
         {
-            rules f2 = new rules(app, login);
+            rules f2 = new rules(_app, _login);
             this.Hide();
             f2.ShowDialog();
             this.Close();
@@ -66,7 +64,7 @@ namespace smart_house
 
         private void buttonComplaintsSchedule_Click(object sender, EventArgs e)
         {
-            schedule f3 = new schedule(app, login);
+            schedule f3 = new schedule(_app, _login);
             this.Hide();
             f3.ShowDialog();
             this.Close();
@@ -74,7 +72,7 @@ namespace smart_house
 
         private void regComp_Click(object sender, EventArgs e)
         {
-            regular f5= new regular(app, login);
+            regular f5= new regular(_app, _login);
             this.Hide();
             f5.ShowDialog();
             this.Close();
@@ -82,31 +80,31 @@ namespace smart_house
 
         private void adminComp_Click(object sender, EventArgs e)
         {
-            adminComp f6= new adminComp(app, login);  
+            adminComp f6= new adminComp(_app, _login);  
             this.Hide();
             f6.ShowDialog();
             this.Close();
         }
         public void complaints_FormClosing(object sender, EventArgs e)
         {
-            login.Close();
+            _login.Close();
         }
 
         private void listBoxComplaints_Click(object sender, EventArgs e)
         {
-        //    Complaint1 selectedComplaint = complaintsReceived[listBoxComplaints.SelectedIndex];
+            Complaint selectedComplaint = complaintList[listBoxComplaints.SelectedIndex];
 
-        //    labelName.Text = selectedComplaint.Type.ToString();
-        //    labelDate.Text = selectedComplaint.Date;
-        //    if(selectedComplaint.Anonymity == false)
-        //    {
-        //        labelCreator.Text = selectedComplaint.ComplaintCreator.FirstName + " " + selectedComplaint.ComplaintCreator.LastName;
-        //    }
-        //    else
-        //    {
-        //        labelCreator.Text = "The creator chose to stay anonymous";
-        //    }
-        //    textBox1.Text = selectedComplaint.Comment;
+            labelName.Text = selectedComplaint.Type.ToString();
+            labelDate.Text = selectedComplaint.Date;
+            if (selectedComplaint.Anonymity == false)
+            {
+                labelCreator.Text = selectedComplaint.Creator.FirstName + " " + selectedComplaint.Creator.LastName;
+            }
+            else
+            {
+                labelCreator.Text = "The creator chose to stay anonymous";
+            }
+            textBox1.Text = selectedComplaint.Comment;
 
         }
     }

@@ -30,6 +30,12 @@ namespace smart_house
             set => complaintID = value;
         }
 
+        public int ComplaintIDSeeder
+        {
+            get => complaintIDSeeder;
+            set => complaintIDSeeder = value;
+        }
+
         public string Comment
         { 
             get => comment; 

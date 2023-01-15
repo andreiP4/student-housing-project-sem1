@@ -35,7 +35,7 @@
             this.buttonRulesRules = new System.Windows.Forms.Button();
             this.buttonRulesMain = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
+            this.labelHouseRules = new System.Windows.Forms.Label();
             this.listBoxStudents = new System.Windows.Forms.ListBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
@@ -112,16 +112,16 @@
             this.label2.TabIndex = 8;
             this.label2.Text = "House members";
             // 
-            // label3
+            // labelHouseRules
             // 
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label3.Location = new System.Drawing.Point(25, 112);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(375, 182);
-            this.label3.TabIndex = 9;
-            this.label3.Text = resources.GetString("label3.Text");
+            this.labelHouseRules.BackColor = System.Drawing.Color.Transparent;
+            this.labelHouseRules.ForeColor = System.Drawing.SystemColors.InfoText;
+            this.labelHouseRules.Location = new System.Drawing.Point(25, 112);
+            this.labelHouseRules.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.labelHouseRules.Name = "labelHouseRules";
+            this.labelHouseRules.Size = new System.Drawing.Size(375, 182);
+            this.labelHouseRules.TabIndex = 9;
+            this.labelHouseRules.Text = resources.GetString("labelHouseRules.Text");
             // 
             // listBoxStudents
             // 
@@ -136,7 +136,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.Window;
-            this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.labelHouseRules);
             this.panel1.Controls.Add(this.buttonRulesMain);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.listBoxStudents);
@@ -175,7 +175,7 @@
         private System.Windows.Forms.Button buttonRulesRules;
         private System.Windows.Forms.Button buttonRulesMain;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label labelHouseRules;
         private System.Windows.Forms.ListBox listBoxStudents;
         private System.Windows.Forms.Panel panel1;
     }

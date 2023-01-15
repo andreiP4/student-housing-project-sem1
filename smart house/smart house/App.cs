@@ -10,6 +10,8 @@ namespace smart_house
     [DataContract]
     public class App
     {
+        [DataMember] 
+        private string houseRules;
         [DataMember]
         private List<Student> students = new List<Student>();
         [DataMember]
@@ -25,6 +27,12 @@ namespace smart_house
 
         public App()
         {
+        }
+
+        public string HouseRules
+        {
+            get => houseRules;
+            set => houseRules = value;
         }
 
         #region Student Functions

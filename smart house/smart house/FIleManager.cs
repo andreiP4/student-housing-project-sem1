@@ -16,41 +16,44 @@ namespace smart_house
 
         public App LoadData()
         {
-            try
+            var info = new FileInfo(filepath);
+            if (info.Length > 0)
             {
-                App app = new App();
-
-                using (FileStream fs = new FileStream(filepath, FileMode.Open, FileAccess.Read))
+                try
                 {
-                    XmlDictionaryReader reader =
-                        XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
-                    Type typeToSerialize = typeof(App);
+                    App app = new App();
 
-                    List<Type> auxiliaryTypes = new List<Type>()
+                    using (FileStream fs = new FileStream(filepath, FileMode.Open, FileAccess.Read))
                     {
-                        typeof(Student),
-                        typeof(Admin),
-                        typeof(Complaint),
-                        typeof(Activity),
-                        typeof(Task),
-                        typeof(SpecialEvent),
-                        typeof(ComplaintType),
-                        typeof(ActivityType),
-                        typeof(TaskType)
-                    };
+                        XmlDictionaryReader reader =
+                            XmlDictionaryReader.CreateTextReader(fs, new XmlDictionaryReaderQuotas());
+                        Type typeToSerialize = typeof(App);
 
-                    DataContractSerializer dcs = new DataContractSerializer(typeToSerialize, auxiliaryTypes);
+                        List<Type> auxiliaryTypes = new List<Type>()
+                        {
+                            typeof(Student),
+                            typeof(Admin),
+                            typeof(Complaint),
+                            typeof(Activity),
+                            typeof(Task),
+                            typeof(SpecialEvent),
+                            typeof(ComplaintType),
+                            typeof(ActivityType),
+                            typeof(TaskType)
+                        };
 
-                    app = (App)dcs.ReadObject(reader);
+                        DataContractSerializer dcs = new DataContractSerializer(typeToSerialize, auxiliaryTypes);
 
-                    return app;
+                        app = (App)dcs.ReadObject(reader);
+
+                        return app;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.ToString());
                 }
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
-
             return new App();
         }
 

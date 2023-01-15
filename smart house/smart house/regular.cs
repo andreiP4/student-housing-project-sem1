@@ -13,39 +13,37 @@ namespace smart_house
 {
     public partial class regular : Form
     {
-        private App app;
-        private login login;
+        private App _app;
+        private login _login;
+        private Student user;
         List<Student> students = new List<Student>();
         List<Student> peopleInvolved = new List<Student>();
+
         public regular(App app, login login)
         {
             InitializeComponent();
-            //this.comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
-            //this.comboProblem.SelectedIndex = -1;
-            this.app = app;
-            this.login = login;
+            comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
+            comboProblem.SelectedIndex = -1;
+            _app = app;
+            _login = login;
 
-            students = app.Students;
-            foreach (var person in students)
+            user = _login.LoggedInStudent;
+            foreach (Student s in _app.Students)
             {
-                comboPerson.Items.Add(person.FirstName + " " + person.LastName);
+                if (s != user)
+                    students.Add(s);
             }
 
-            foreach (var compaintType in Enum.GetValues(typeof(ComplaintType)))
+            foreach (Student s in students)
             {
-                comboProblem.Items.Add(compaintType);
+                comboPerson.Items.Add(s.FirstName + " " + s.LastName);
             }
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
 
         }
-
 
         private void back_Click(object sender, EventArgs e)
         {
-            complaints f4= new complaints(app, login);
+            complaints f4 = new complaints(_app, _login);
             this.Hide();
             f4.ShowDialog();
             this.Close();
@@ -54,7 +52,8 @@ namespace smart_house
         private void comboPerson_SelectedIndexChanged(object sender, EventArgs e)
         {
             int index = comboPerson.SelectedIndex;
-            peopleInvolved.Add(students[index]);
+            if (index != -1)
+                peopleInvolved.Add(students[index]);
         }
 
         private void enter_Click(object sender, EventArgs e)
@@ -63,45 +62,28 @@ namespace smart_house
 
             string date = DateTextBox.Text;
             string comment = CommTextBox.Text;
-
             bool anonymity = checkBoxAnonimity.Checked;
+            
+            Complaint c = new Complaint();
+            c.ComplaintID = c.ComplaintIDSeeder;
+            c.ComplaintIDSeeder++;
+            c.Comment = comment;
+            c.Date = date;
+            c.Anonymity = anonymity;
+            c.ToAdmin = false;
+            c.Type = selectedComplaintType;
+            c.Creator = user;
+            c.PeopleInvolved = peopleInvolved;
+            _app.AddComplaint(c);
 
-            //Complaint1 c = new Complaint1(date, comment, peopleInvolved, anonymity, selectedComplaintType, app.GetStudent(app.LoggedInUser));
-            //app.AddComplaint(c);
-
-            var PATH = Path.Combine(Directory.GetCurrentDirectory(), "Complaints.csv");
-            StreamWriter sw = new StreamWriter(PATH, true);
-
-            //app.GetStudent(app.LoggedInUser).AddComplaint(c);
-
-            //foreach (Student s in peopleInvolved)
-            //{
-            //    s.ReceiveComplaint(c);
-            //}
-
-            List<string> idsToJoinList = new List<string>();
-
-            //foreach(Student student in peopleInvolved)
-            //{
-            //    idsToJoinList.Add(student.GetStudentID().ToString());
-            //}
-            //string idsPeopleInvolved = string.Join(",", idsToJoinList.ToArray());
-
-            //string[] csvDataArray = { "1", selectedComplaintType.ToString(), date, comment, app.GetStudent(app.LoggedInUser).GetStudentID().ToString(), idsPeopleInvolved, anonymity.ToString()};
-
-            //string csvDataString = string.Join(";", csvDataArray);
-            //sw.WriteLine(csvDataString);
-            sw.Close();
-
-
-            main f1 = new main(app, login);
+            main f1 = new main(_app, _login);
             this.Hide();
             f1.ShowDialog();
             this.Close();
         }
         public void regularComplaint_FormClosing(object sender, EventArgs e)
         {
-            login.Close();
+            _login.Close();
         }
     }
 }

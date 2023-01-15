@@ -42,6 +42,18 @@ namespace smart_house
             textBoxStudentUsername.Text = String.Empty;
             comboBoxRemoveStudent.SelectedIndex = -1;
             comboBoxRemoveAdmin.SelectedIndex = -1;
+            comboBoxRemoveStudent.Items.Clear();
+            comboBoxRemoveAdmin.Items.Clear();
+
+            foreach (Student s in _app.Students)
+            {
+                comboBoxRemoveStudent.Items.Add(s.Username);
+            }
+
+            foreach (Admin a in _app.Admins)
+            {
+                comboBoxRemoveAdmin.Items.Add(a.Username);
+            }
 
         }
 
@@ -86,7 +98,9 @@ namespace smart_house
                 if (s.Username == comboBoxRemoveStudent.SelectedItem.ToString())
                 {
                     _app.RemoveStudent(s);
+                    comboBoxRemoveStudent.Items.Remove(comboBoxRemoveStudent.SelectedItem);
                     ClearFields();
+                    break;
                 }
             }
         }
@@ -98,7 +112,9 @@ namespace smart_house
                 if (a.Username == comboBoxRemoveStudent.SelectedItem.ToString())
                 {
                     _app.RemoveAdmin(a);
+                    comboBoxRemoveAdmin.Items.Remove(comboBoxRemoveAdmin.SelectedItem);
                     ClearFields();
+                    break;
                 }
             }
         }
