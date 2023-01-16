@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -80,7 +81,18 @@ namespace smart_house
 
         public string GetInfo()
         {
-            return type.ToString() + " on " + date.ToString();
+            string info = Type.ToString() + "\n" + Date + "\n";
+            foreach (Student s in peopleInvolved)
+            {
+                info = info + s.FirstName + " " + s.LastName + "\n";
+            }
+
+            if (Anonymity)
+                info = info + "The creator chose to stay anonymous" + "\n";
+            else info = info + Creator.FirstName + " " + Creator.LastName + "\n";
+
+            info = info + Comment;
+            return info;
         }
     }
 }

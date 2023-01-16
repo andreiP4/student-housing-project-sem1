@@ -79,7 +79,7 @@ namespace smart_house
             foreach (Activity a in activitiesReceived)
             {
                 Panel panel = new Panel();
-                panel.Name = a.Date.ToString();
+                panel.Name = a.Date;
                 Label label = new Label();
                 label.Text = a.Type.ToString();
                 panel.Size = new Size(90, 130);
@@ -92,7 +92,7 @@ namespace smart_house
             foreach (Task t in tasksReceived)
             {
                 Panel panel = new Panel();
-                panel.Name = t.Date.ToString();
+                panel.Name = t.Date;
                 Label label = new Label();
                 label.Text = t.Type.ToString();
                 panel.Size = new Size(90, 130);
@@ -105,7 +105,7 @@ namespace smart_house
             foreach (SpecialEvent se in specialEventsReceived)
             {
                 Panel panel = new Panel();
-                panel.Name = se.Date.ToString();
+                panel.Name = se.Date;
                 Label label = new Label();
                 label.Text = se.Type;
                 panel.Size = new Size(90, 130);

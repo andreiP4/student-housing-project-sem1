@@ -14,7 +14,7 @@ namespace smart_house
         [DataMember] private int taskID;
         [DataMember] private string name;
         [DataMember] private string description;
-        [DataMember] private DateTime date;
+        [DataMember] private string date;
         [DataMember] private TaskType type;
         [DataMember] private Student assignedStudent;
 
@@ -40,7 +40,7 @@ namespace smart_house
             set => description = value;
         }
 
-        public DateTime Date
+        public string Date
         {
             get => date;
             set => date = value;
@@ -56,6 +56,12 @@ namespace smart_house
         {
             get => assignedStudent;
             set => assignedStudent = value;
+        }
+
+        public string GetInfo()
+        {
+            string info = Name + "\n" + Description + "\n" + Date + "\n" + Type.ToString() + "\n" + AssignedStudent.FirstName + " " + AssignedStudent.LastName;
+            return info;
         }
     }
 }
