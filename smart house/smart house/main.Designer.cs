@@ -125,9 +125,9 @@
             // 
             this.flowLayoutPanelRemiders.AutoScroll = true;
             this.flowLayoutPanelRemiders.FlowDirection = System.Windows.Forms.FlowDirection.BottomUp;
-            this.flowLayoutPanelRemiders.Location = new System.Drawing.Point(66, 226);
+            this.flowLayoutPanelRemiders.Location = new System.Drawing.Point(66, 206);
             this.flowLayoutPanelRemiders.Name = "flowLayoutPanelRemiders";
-            this.flowLayoutPanelRemiders.Size = new System.Drawing.Size(970, 305);
+            this.flowLayoutPanelRemiders.Size = new System.Drawing.Size(970, 325);
             this.flowLayoutPanelRemiders.TabIndex = 7;
             // 
             // main

@@ -47,15 +47,16 @@ namespace smart_house
         {
             string name = textBoxName.Text;
             string description = textBoxDescription.Text;
-            string date = textBoxDate.Text;
-            string time = textBoxTime.Text;
+            string date = dateTimePicker1.Text;
 
             Enum.TryParse(comboBoxActivityType.SelectedItem.ToString(), out ActivityType selectedActivityType);
 
-            //Activity activity = new Activity(name, description, date, time, participants, selectedActivityType);
-            //app.AddActivity(activity, app.GetStudent(app.LoggedInUser));
-
-            //MessageBox.Show(activity.Name);
+            Activity activity = new Activity(name, description, date, participants, selectedActivityType);
+            app.AddActivity(activity);
+            schedule form = new schedule(app, login);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
 
         }
 

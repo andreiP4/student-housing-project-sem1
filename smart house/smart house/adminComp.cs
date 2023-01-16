@@ -53,7 +53,7 @@ namespace smart_house
         {
             Enum.TryParse(AdminComboProblem.SelectedItem.ToString(), out ComplaintType selectedComplaintType);
 
-            string date = DateTextBoxAdmin.Text;
+            string date = dateTimePicker1.Text;
             string comment = CommTextBoxAdmin.Text;
 
             Complaint c = new Complaint();

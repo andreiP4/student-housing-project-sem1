@@ -4,6 +4,8 @@ using System.Runtime.Serialization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
+using System.Xml.Linq;
 
 namespace smart_house
 {
@@ -20,8 +22,19 @@ namespace smart_house
 
         public Task()
         {
+            taskID = taskIDSeeder;
+            taskIDSeeder++;
         }
-
+        public Task(string name, string description, string date, Student assignedStudent, TaskType type)
+        {
+            this.name = name;
+            this.description = description;
+            this.date = date;
+            this.assignedStudent = assignedStudent;
+            this.type = type;
+            this.taskID = taskIDSeeder;
+            taskIDSeeder++;
+        }
         public int TaskID
         {
             get => taskID;

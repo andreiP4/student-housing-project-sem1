@@ -166,6 +166,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(38, 203);
+            this.label3.MaximumSize = new System.Drawing.Size(771, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(771, 350);
             this.label3.TabIndex = 12;

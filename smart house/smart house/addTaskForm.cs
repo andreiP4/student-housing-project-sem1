@@ -35,16 +35,16 @@ namespace smart_house
         {
             string name = textBoxName.Text;
             string description = textBoxDescription.Text;
-            string date = textBoxDate.Text;
-            string time = textBoxTime.Text;
+            string date = dateTimePicker1.Text;
 
             Enum.TryParse(comboBoxTaskType.SelectedItem.ToString(), out TaskType selectedTaskType);
             Student assignedStudent = app.Students[comboBoxAssignedStudent.SelectedIndex];
-            //Student creator = app.GetStudent(app.LoggedInUser);
             
-            //app.AddTask(name, description, date, time, assignedStudent, selectedTaskType, creator);
-
-
+            app.AddTask(new Task(name, description, date, assignedStudent, selectedTaskType));
+            schedule form = new schedule(app, login);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
         }
 
         private void buttonBack_Click(object sender, EventArgs e)

@@ -42,6 +42,9 @@ namespace smart_house
                 }
             }
 
+
+            
+
             foreach (Activity a in _app.Activities)
             {
                 foreach (Student s in a.Participants)
@@ -62,13 +65,16 @@ namespace smart_house
                 specialEventsReceived.Add(se);
             }
 
-        
+
+
             foreach (Complaint c in complaintsReceived)
             {
                 Panel panel = new Panel();
                 panel.Name = c.Date;
                 Label label = new Label();
-                label.Text = c.Type.ToString();
+                label.AutoSize = true;
+                label.MaximumSize = new Size(90, 130);
+                label.Text = c.GetInfo();
                 panel.Size = new Size(90, 130);
                 panel.Controls.Add(label);
                 panel.BackColor = Color.LightGray;
@@ -81,7 +87,9 @@ namespace smart_house
                 Panel panel = new Panel();
                 panel.Name = a.Date;
                 Label label = new Label();
-                label.Text = a.Type.ToString();
+                label.AutoSize = true;
+                label.MaximumSize = new Size(90, 130);
+                label.Text = a.GetInfo();
                 panel.Size = new Size(90, 130);
                 panel.Controls.Add(label);
                 panel.BackColor = Color.LightGray;
@@ -94,7 +102,9 @@ namespace smart_house
                 Panel panel = new Panel();
                 panel.Name = t.Date;
                 Label label = new Label();
-                label.Text = t.Type.ToString();
+                label.AutoSize = true;
+                label.MaximumSize = new Size(90, 130);
+                label.Text = t.GetInfo();
                 panel.Size = new Size(90, 130);
                 panel.Controls.Add(label);
                 panel.BackColor = Color.LightGray;
@@ -107,7 +117,9 @@ namespace smart_house
                 Panel panel = new Panel();
                 panel.Name = se.Date;
                 Label label = new Label();
-                label.Text = se.Type;
+                label.AutoSize = true;
+                label.MaximumSize = new Size(90, 130);
+                label.Text = se.GetInfo();
                 panel.Size = new Size(90, 130);
                 panel.Controls.Add(label);
                 panel.BackColor = Color.LightGray;
@@ -115,21 +127,22 @@ namespace smart_house
                 panels.Add(panel);
             }
 
-            for (int i = 0; i < panels.Count - 1; i++)
-                for (int j = i + 1; j < panels.Count; j++)
-                {
-                    DateTime date1;
-                    DateTime date2;
-                    date1 = DateTime.Parse(panels[i].Name);
-                    date2 = DateTime.Parse(panels[j].Name);
-                    if (date1 > date2)
+            if (panels.Count > 1)
+                for (int i = 0; i < panels.Count - 1; i++)
+                    for (int j = i + 1; j < panels.Count; j++)
                     {
-                        Panel p = new Panel();
-                        p = panels[i];
-                        panels[i] = panels[j];
-                        panels[j] = p;
+                        DateTime date1;
+                        DateTime date2;
+                        date1 = DateTime.Parse(panels[i].Name);
+                        date2 = DateTime.Parse(panels[j].Name);
+                        if (date1 > date2)
+                        {
+                            Panel p = new Panel();
+                            p = panels[i];
+                            panels[i] = panels[j];
+                            panels[j] = p;
+                        }
                     }
-                }
 
             foreach (Panel p in panels)
             {

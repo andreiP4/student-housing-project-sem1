@@ -31,7 +31,7 @@ namespace smart_house
                     if (s.StudentID == login.LoggedInStudent.StudentID)
                     {
                         activitiesReceived.Add(a);
-                        listBoxSchedule.Items.Add(a.Name);
+                        listBoxActivities.Items.Add(a.Name);
                     }
                 }
             }
@@ -41,7 +41,7 @@ namespace smart_house
                 if (t.AssignedStudent.StudentID == login.LoggedInStudent.StudentID)
                 {
                     tasksReceived.Add(t);
-                    listBoxSchedule.Items.Add(t.Name);
+                    listBoxTasks.Items.Add(t.Name);
                 }
                     
             }
@@ -49,7 +49,7 @@ namespace smart_house
             foreach (SpecialEvent se in app.SpecialEvents)
             {
                 specialEventsReceived.Add(se);
-                listBoxSchedule.Items.Add(se.Name);
+                listBoxSpecEvents.Items.Add(se.Name);
             }
         }
 
@@ -103,7 +103,76 @@ namespace smart_house
 
         private void listBoxSchedule_Click(object sender, EventArgs e)
         {
+            //Task task = tasksReceived[listBoxTasks.SelectedIndex];
+            //labelName.Text
+            //labelType.Text
+            //labelDate.Text
+            //labelPeople.Text
+            //textBoxDescription.Text
+        }
+
+        private void listBoxActivities_Click(object sender, EventArgs e)
+        {
+            //Activity activity = activitiesReceived[listBoxActivities.SelectedIndex];
+            //labelName.Text
+            //labelType.Text
+            //labelDate.Text
+            //labelPeople.Text
+            //textBoxDescription.Text
+        }
+
+        private void listBoxSpecEvents_Click(object sender, EventArgs e)
+        {
+        //    SpecialEvent specEvent = specialEventsReceived[listBoxSpecEvents.SelectedIndex];
+        //    labelName.Text
+        //    labelType.Text
+        //    labelDate.Text
+        //    labelPeople.Text
+        //    textBoxDescription.Text
+        }
+
+
+        private void listBoxTasks_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Task task = tasksReceived[listBoxTasks.SelectedIndex];
+            labelName.Text = task.Name;
+            labelType.Text = task.Type.ToString();
+            labelDate.Text = task.Date;
+            textBoxDescription.Text = task.Description;
+            labelPeople.Text = task.AssignedStudent.FirstName + " " + task.AssignedStudent.LastName;
+        }
+
+        private void listBoxSpecEvents_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            SpecialEvent specEvent = specialEventsReceived[listBoxSpecEvents.SelectedIndex];
+            labelName.Text = specEvent.Name;
+            labelType.Text = specEvent.Type;
+            labelDate.Text = specEvent.Date;
+            labelPeople.Text = "(none)";
+            textBoxDescription.Text = specEvent.Description;
+        }
+
+        private void listBoxActivities_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Activity activity = activitiesReceived[listBoxActivities.SelectedIndex];
+            labelPeople.Text = string.Empty;
+            labelName.Text = activity.Name;
+            labelType.Text = activity.Type.ToString();
+            labelDate.Text = activity.Date;
+            textBoxDescription.Text = activity.Description;
+
+            string[] strArr = new string[activity.Participants.Count];
+
+            for(int i = 0; i < activity.Participants.Count; i++)
+            {
+                strArr[i] = activity.Participants[i].FirstName + " " + activity.Participants[i].LastName;
+            }
+
+            string finalParticipants = string.Join(", ", strArr);
+ 
+            labelPeople.Text = finalParticipants;
             
+
         }
     }
 }

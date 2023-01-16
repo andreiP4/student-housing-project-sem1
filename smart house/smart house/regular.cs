@@ -61,7 +61,7 @@ namespace smart_house
         {
             Enum.TryParse(comboProblem.SelectedItem.ToString(), out ComplaintType selectedComplaintType);
 
-            string date = DateTextBox.Text;
+            string date = dateTimePicker1.Text;
             string comment = CommTextBox.Text;
             bool anonymity = checkBoxAnonimity.Checked;
             

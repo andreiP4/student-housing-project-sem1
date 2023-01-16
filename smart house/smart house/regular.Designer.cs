@@ -37,9 +37,9 @@
             this.enter = new System.Windows.Forms.Button();
             this.comboPerson = new System.Windows.Forms.ComboBox();
             this.comboProblem = new System.Windows.Forms.ComboBox();
-            this.DateTextBox = new System.Windows.Forms.TextBox();
             this.CommTextBox = new System.Windows.Forms.TextBox();
             this.checkBoxAnonimity = new System.Windows.Forms.CheckBox();
+            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
             this.SuspendLayout();
             // 
             // label1
@@ -96,7 +96,7 @@
             // back
             // 
             this.back.Location = new System.Drawing.Point(818, 554);
-            this.back.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.back.Margin = new System.Windows.Forms.Padding(4);
             this.back.Name = "back";
             this.back.Size = new System.Drawing.Size(112, 88);
             this.back.TabIndex = 5;
@@ -107,7 +107,7 @@
             // enter
             // 
             this.enter.Location = new System.Drawing.Point(1006, 554);
-            this.enter.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.enter.Margin = new System.Windows.Forms.Padding(4);
             this.enter.Name = "enter";
             this.enter.Size = new System.Drawing.Size(112, 87);
             this.enter.TabIndex = 6;
@@ -120,7 +120,7 @@
             this.comboPerson.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboPerson.FormattingEnabled = true;
             this.comboPerson.Location = new System.Drawing.Point(258, 123);
-            this.comboPerson.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comboPerson.Margin = new System.Windows.Forms.Padding(4);
             this.comboPerson.Name = "comboPerson";
             this.comboPerson.Size = new System.Drawing.Size(180, 33);
             this.comboPerson.TabIndex = 7;
@@ -131,23 +131,15 @@
             this.comboProblem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboProblem.FormattingEnabled = true;
             this.comboProblem.Location = new System.Drawing.Point(258, 204);
-            this.comboProblem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.comboProblem.Margin = new System.Windows.Forms.Padding(4);
             this.comboProblem.Name = "comboProblem";
             this.comboProblem.Size = new System.Drawing.Size(180, 33);
             this.comboProblem.TabIndex = 8;
             // 
-            // DateTextBox
-            // 
-            this.DateTextBox.Location = new System.Drawing.Point(258, 275);
-            this.DateTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.DateTextBox.Name = "DateTextBox";
-            this.DateTextBox.Size = new System.Drawing.Size(148, 31);
-            this.DateTextBox.TabIndex = 9;
-            // 
             // CommTextBox
             // 
             this.CommTextBox.Location = new System.Drawing.Point(258, 337);
-            this.CommTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.CommTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.CommTextBox.Name = "CommTextBox";
             this.CommTextBox.Size = new System.Drawing.Size(148, 31);
             this.CommTextBox.TabIndex = 10;
@@ -156,21 +148,28 @@
             // 
             this.checkBoxAnonimity.AutoSize = true;
             this.checkBoxAnonimity.Location = new System.Drawing.Point(98, 431);
-            this.checkBoxAnonimity.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.checkBoxAnonimity.Margin = new System.Windows.Forms.Padding(6);
             this.checkBoxAnonimity.Name = "checkBoxAnonimity";
             this.checkBoxAnonimity.Size = new System.Drawing.Size(214, 29);
             this.checkBoxAnonimity.TabIndex = 11;
             this.checkBoxAnonimity.Text = "Make anonymous";
             this.checkBoxAnonimity.UseVisualStyleBackColor = true;
             // 
+            // dateTimePicker1
+            // 
+            this.dateTimePicker1.Location = new System.Drawing.Point(171, 268);
+            this.dateTimePicker1.Name = "dateTimePicker1";
+            this.dateTimePicker1.Size = new System.Drawing.Size(200, 31);
+            this.dateTimePicker1.TabIndex = 12;
+            // 
             // regular
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1200, 704);
+            this.Controls.Add(this.dateTimePicker1);
             this.Controls.Add(this.checkBoxAnonimity);
             this.Controls.Add(this.CommTextBox);
-            this.Controls.Add(this.DateTextBox);
             this.Controls.Add(this.comboProblem);
             this.Controls.Add(this.comboPerson);
             this.Controls.Add(this.enter);
@@ -180,7 +179,7 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "regular";
             this.Text = "regular";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.regularComplaint_FormClosing);
@@ -200,8 +199,8 @@
         private System.Windows.Forms.Button enter;
         private System.Windows.Forms.ComboBox comboPerson;
         private System.Windows.Forms.ComboBox comboProblem;
-        private System.Windows.Forms.TextBox DateTextBox;
         private System.Windows.Forms.TextBox CommTextBox;
         private System.Windows.Forms.CheckBox checkBoxAnonimity;
+        private System.Windows.Forms.DateTimePicker dateTimePicker1;
     }
 }
