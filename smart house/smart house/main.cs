@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -16,13 +17,17 @@ namespace smart_house
         private App _app;
         private login _login;
         private Student user;
-        
+        private List<Complaint> complaintsReceived = new List<Complaint>();
+        private List<Activity> activitiesReceived = new List<Activity>();
+        private List<Task> tasksReceived = new List<Task>();
+        private List<SpecialEvent> specialEventsReceived = new List<SpecialEvent>();
+        private List<Panel> panels = new List<Panel>();
+
         public main(App app, login login)
         {
             InitializeComponent();
             _app = app;
             _login = login;
-            List<Complaint> complaintsReceived = new List<Complaint>();
 
             user = _login.LoggedInStudent;
 
@@ -37,23 +42,99 @@ namespace smart_house
                 }
             }
 
-
-            if (complaintsReceived.Count > 0)
+            foreach (Activity a in _app.Activities)
             {
-                for (int i = 0; i < complaintsReceived.Count; i++)
+                foreach (Student s in a.Participants)
                 {
-                    Panel panel = new Panel();
-                    panel.Name = "panel";
-                    Label label = new Label();
-                    label.Text = complaintsReceived[i].Type.ToString();
-                    panel.Size = new Size(90, 150);
-                    panel.Controls.Add(label);
-                    panel.BackColor = Color.LightGray;
-                    panel.Visible = true;
-                    flowLayoutPanelRemiders.Controls.Add(panel);
+                    if (s.StudentID == user.StudentID)
+                        activitiesReceived.Add(a);
                 }
             }
 
+            foreach (Task t in _app.Tasks)
+            {
+                if (t.AssignedStudent.StudentID == user.StudentID)
+                    tasksReceived.Add(t);
+            }
+
+            foreach (SpecialEvent se in _app.SpecialEvents)
+            {
+                specialEventsReceived.Add(se);
+            }
+
+        
+            foreach (Complaint c in complaintsReceived)
+            {
+                Panel panel = new Panel();
+                panel.Name = c.Date;
+                Label label = new Label();
+                label.Text = c.Type.ToString();
+                panel.Size = new Size(90, 130);
+                panel.Controls.Add(label);
+                panel.BackColor = Color.LightGray;
+                panel.Visible = true;
+                panels.Add(panel);
+            }
+
+            foreach (Activity a in activitiesReceived)
+            {
+                Panel panel = new Panel();
+                panel.Name = a.Date.ToString();
+                Label label = new Label();
+                label.Text = a.Type.ToString();
+                panel.Size = new Size(90, 130);
+                panel.Controls.Add(label);
+                panel.BackColor = Color.LightGray;
+                panel.Visible = true;
+                panels.Add(panel);
+            }
+
+            foreach (Task t in tasksReceived)
+            {
+                Panel panel = new Panel();
+                panel.Name = t.Date.ToString();
+                Label label = new Label();
+                label.Text = t.Type.ToString();
+                panel.Size = new Size(90, 130);
+                panel.Controls.Add(label);
+                panel.BackColor = Color.LightGray;
+                panel.Visible = true;
+                panels.Add(panel);
+            }
+
+            foreach (SpecialEvent se in specialEventsReceived)
+            {
+                Panel panel = new Panel();
+                panel.Name = se.Date.ToString();
+                Label label = new Label();
+                label.Text = se.Type;
+                panel.Size = new Size(90, 130);
+                panel.Controls.Add(label);
+                panel.BackColor = Color.LightGray;
+                panel.Visible = true;
+                panels.Add(panel);
+            }
+
+            for (int i = 0; i < panels.Count - 1; i++)
+                for (int j = i + 1; j < panels.Count; j++)
+                {
+                    DateTime date1;
+                    DateTime date2;
+                    date1 = DateTime.Parse(panels[i].Name);
+                    date2 = DateTime.Parse(panels[j].Name);
+                    if (date1 > date2)
+                    {
+                        Panel p = new Panel();
+                        p = panels[i];
+                        panels[i] = panels[j];
+                        panels[j] = p;
+                    }
+                }
+
+            foreach (Panel p in panels)
+            {
+                flowLayoutPanelRemiders.Controls.Add(p);
+            }
         }
 
 
