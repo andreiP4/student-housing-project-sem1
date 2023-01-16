@@ -52,11 +52,11 @@
             this.labelAdminUsername = new System.Windows.Forms.Label();
             this.buttonBackToLogin = new System.Windows.Forms.Button();
             this.groupBoxRemoveStudent = new System.Windows.Forms.GroupBox();
-            this.groupBoxRemoveAdmin = new System.Windows.Forms.GroupBox();
-            this.comboBoxRemoveStudent = new System.Windows.Forms.ComboBox();
-            this.comboBoxRemoveAdmin = new System.Windows.Forms.ComboBox();
             this.buttonRemoveStudent = new System.Windows.Forms.Button();
+            this.comboBoxRemoveStudent = new System.Windows.Forms.ComboBox();
+            this.groupBoxRemoveAdmin = new System.Windows.Forms.GroupBox();
             this.buttonRemoveAdmin = new System.Windows.Forms.Button();
+            this.comboBoxRemoveAdmin = new System.Windows.Forms.ComboBox();
             this.groupBoxAddStudent.SuspendLayout();
             this.groupBoxAddAdmin.SuspendLayout();
             this.groupBoxRemoveStudent.SuspendLayout();
@@ -81,9 +81,9 @@
             this.groupBoxAddStudent.Controls.Add(this.labelStudentPassword);
             this.groupBoxAddStudent.Controls.Add(this.labelStudentUsername);
             this.groupBoxAddStudent.Location = new System.Drawing.Point(9, 10);
-            this.groupBoxAddStudent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBoxAddStudent.Margin = new System.Windows.Forms.Padding(2);
             this.groupBoxAddStudent.Name = "groupBoxAddStudent";
-            this.groupBoxAddStudent.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBoxAddStudent.Padding = new System.Windows.Forms.Padding(2);
             this.groupBoxAddStudent.Size = new System.Drawing.Size(286, 276);
             this.groupBoxAddStudent.TabIndex = 0;
             this.groupBoxAddStudent.TabStop = false;
@@ -92,7 +92,7 @@
             // buttonAddStudent
             // 
             this.buttonAddStudent.Location = new System.Drawing.Point(81, 231);
-            this.buttonAddStudent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonAddStudent.Margin = new System.Windows.Forms.Padding(2);
             this.buttonAddStudent.Name = "buttonAddStudent";
             this.buttonAddStudent.Size = new System.Drawing.Size(122, 37);
             this.buttonAddStudent.TabIndex = 14;
@@ -103,7 +103,7 @@
             // textBoxStudentRoomNumber
             // 
             this.textBoxStudentRoomNumber.Location = new System.Drawing.Point(81, 207);
-            this.textBoxStudentRoomNumber.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxStudentRoomNumber.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxStudentRoomNumber.Name = "textBoxStudentRoomNumber";
             this.textBoxStudentRoomNumber.Size = new System.Drawing.Size(201, 20);
             this.textBoxStudentRoomNumber.TabIndex = 13;
@@ -111,7 +111,7 @@
             // textBoxStudentAddressID
             // 
             this.textBoxStudentAddressID.Location = new System.Drawing.Point(81, 178);
-            this.textBoxStudentAddressID.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxStudentAddressID.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxStudentAddressID.Name = "textBoxStudentAddressID";
             this.textBoxStudentAddressID.Size = new System.Drawing.Size(201, 20);
             this.textBoxStudentAddressID.TabIndex = 12;
@@ -119,7 +119,7 @@
             // textBoxStudentPhone
             // 
             this.textBoxStudentPhone.Location = new System.Drawing.Point(81, 149);
-            this.textBoxStudentPhone.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxStudentPhone.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxStudentPhone.Name = "textBoxStudentPhone";
             this.textBoxStudentPhone.Size = new System.Drawing.Size(201, 20);
             this.textBoxStudentPhone.TabIndex = 11;
@@ -127,7 +127,7 @@
             // textBoxStudentLastName
             // 
             this.textBoxStudentLastName.Location = new System.Drawing.Point(81, 121);
-            this.textBoxStudentLastName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxStudentLastName.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxStudentLastName.Name = "textBoxStudentLastName";
             this.textBoxStudentLastName.Size = new System.Drawing.Size(201, 20);
             this.textBoxStudentLastName.TabIndex = 10;
@@ -135,7 +135,7 @@
             // textBoxStudentFirstName
             // 
             this.textBoxStudentFirstName.Location = new System.Drawing.Point(81, 94);
-            this.textBoxStudentFirstName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxStudentFirstName.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxStudentFirstName.Name = "textBoxStudentFirstName";
             this.textBoxStudentFirstName.Size = new System.Drawing.Size(201, 20);
             this.textBoxStudentFirstName.TabIndex = 9;
@@ -143,7 +143,7 @@
             // textBoxStudentPassword
             // 
             this.textBoxStudentPassword.Location = new System.Drawing.Point(81, 65);
-            this.textBoxStudentPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxStudentPassword.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxStudentPassword.Name = "textBoxStudentPassword";
             this.textBoxStudentPassword.Size = new System.Drawing.Size(201, 20);
             this.textBoxStudentPassword.TabIndex = 8;
@@ -151,7 +151,7 @@
             // textBoxStudentUsername
             // 
             this.textBoxStudentUsername.Location = new System.Drawing.Point(81, 37);
-            this.textBoxStudentUsername.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxStudentUsername.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxStudentUsername.Name = "textBoxStudentUsername";
             this.textBoxStudentUsername.Size = new System.Drawing.Size(201, 20);
             this.textBoxStudentUsername.TabIndex = 7;
@@ -234,9 +234,9 @@
             this.groupBoxAddAdmin.Controls.Add(this.labelAdminPassword);
             this.groupBoxAddAdmin.Controls.Add(this.labelAdminUsername);
             this.groupBoxAddAdmin.Location = new System.Drawing.Point(299, 10);
-            this.groupBoxAddAdmin.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBoxAddAdmin.Margin = new System.Windows.Forms.Padding(2);
             this.groupBoxAddAdmin.Name = "groupBoxAddAdmin";
-            this.groupBoxAddAdmin.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBoxAddAdmin.Padding = new System.Windows.Forms.Padding(2);
             this.groupBoxAddAdmin.Size = new System.Drawing.Size(292, 137);
             this.groupBoxAddAdmin.TabIndex = 1;
             this.groupBoxAddAdmin.TabStop = false;
@@ -245,7 +245,7 @@
             // buttonAddAdmin
             // 
             this.buttonAddAdmin.Location = new System.Drawing.Point(87, 87);
-            this.buttonAddAdmin.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonAddAdmin.Margin = new System.Windows.Forms.Padding(2);
             this.buttonAddAdmin.Name = "buttonAddAdmin";
             this.buttonAddAdmin.Size = new System.Drawing.Size(122, 37);
             this.buttonAddAdmin.TabIndex = 15;
@@ -256,7 +256,7 @@
             // textBoxAdminPassword
             // 
             this.textBoxAdminPassword.Location = new System.Drawing.Point(87, 63);
-            this.textBoxAdminPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxAdminPassword.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxAdminPassword.Name = "textBoxAdminPassword";
             this.textBoxAdminPassword.Size = new System.Drawing.Size(201, 20);
             this.textBoxAdminPassword.TabIndex = 12;
@@ -264,7 +264,7 @@
             // textBoxAdminUsername
             // 
             this.textBoxAdminUsername.Location = new System.Drawing.Point(87, 34);
-            this.textBoxAdminUsername.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxAdminUsername.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxAdminUsername.Name = "textBoxAdminUsername";
             this.textBoxAdminUsername.Size = new System.Drawing.Size(201, 20);
             this.textBoxAdminUsername.TabIndex = 11;
@@ -292,7 +292,7 @@
             // buttonBackToLogin
             // 
             this.buttonBackToLogin.Location = new System.Drawing.Point(256, 300);
-            this.buttonBackToLogin.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonBackToLogin.Margin = new System.Windows.Forms.Padding(2);
             this.buttonBackToLogin.Name = "buttonBackToLogin";
             this.buttonBackToLogin.Size = new System.Drawing.Size(104, 33);
             this.buttonBackToLogin.TabIndex = 2;
@@ -311,33 +311,6 @@
             this.groupBoxRemoveStudent.TabStop = false;
             this.groupBoxRemoveStudent.Text = "Remove a student";
             // 
-            // groupBoxRemoveAdmin
-            // 
-            this.groupBoxRemoveAdmin.Controls.Add(this.buttonRemoveAdmin);
-            this.groupBoxRemoveAdmin.Controls.Add(this.comboBoxRemoveAdmin);
-            this.groupBoxRemoveAdmin.Location = new System.Drawing.Point(451, 153);
-            this.groupBoxRemoveAdmin.Name = "groupBoxRemoveAdmin";
-            this.groupBoxRemoveAdmin.Size = new System.Drawing.Size(140, 133);
-            this.groupBoxRemoveAdmin.TabIndex = 4;
-            this.groupBoxRemoveAdmin.TabStop = false;
-            this.groupBoxRemoveAdmin.Text = "Remove an admin";
-            // 
-            // comboBoxRemoveStudent
-            // 
-            this.comboBoxRemoveStudent.FormattingEnabled = true;
-            this.comboBoxRemoveStudent.Location = new System.Drawing.Point(6, 35);
-            this.comboBoxRemoveStudent.Name = "comboBoxRemoveStudent";
-            this.comboBoxRemoveStudent.Size = new System.Drawing.Size(128, 21);
-            this.comboBoxRemoveStudent.TabIndex = 0;
-            // 
-            // comboBoxRemoveAdmin
-            // 
-            this.comboBoxRemoveAdmin.FormattingEnabled = true;
-            this.comboBoxRemoveAdmin.Location = new System.Drawing.Point(6, 35);
-            this.comboBoxRemoveAdmin.Name = "comboBoxRemoveAdmin";
-            this.comboBoxRemoveAdmin.Size = new System.Drawing.Size(128, 21);
-            this.comboBoxRemoveAdmin.TabIndex = 1;
-            // 
             // buttonRemoveStudent
             // 
             this.buttonRemoveStudent.Location = new System.Drawing.Point(6, 88);
@@ -348,6 +321,25 @@
             this.buttonRemoveStudent.Text = "Remove student";
             this.buttonRemoveStudent.UseVisualStyleBackColor = true;
             this.buttonRemoveStudent.Click += new System.EventHandler(this.buttonRemoveStudent_Click);
+            // 
+            // comboBoxRemoveStudent
+            // 
+            this.comboBoxRemoveStudent.FormattingEnabled = true;
+            this.comboBoxRemoveStudent.Location = new System.Drawing.Point(6, 35);
+            this.comboBoxRemoveStudent.Name = "comboBoxRemoveStudent";
+            this.comboBoxRemoveStudent.Size = new System.Drawing.Size(128, 21);
+            this.comboBoxRemoveStudent.TabIndex = 0;
+            // 
+            // groupBoxRemoveAdmin
+            // 
+            this.groupBoxRemoveAdmin.Controls.Add(this.buttonRemoveAdmin);
+            this.groupBoxRemoveAdmin.Controls.Add(this.comboBoxRemoveAdmin);
+            this.groupBoxRemoveAdmin.Location = new System.Drawing.Point(451, 153);
+            this.groupBoxRemoveAdmin.Name = "groupBoxRemoveAdmin";
+            this.groupBoxRemoveAdmin.Size = new System.Drawing.Size(140, 133);
+            this.groupBoxRemoveAdmin.TabIndex = 4;
+            this.groupBoxRemoveAdmin.TabStop = false;
+            this.groupBoxRemoveAdmin.Text = "Remove an admin";
             // 
             // buttonRemoveAdmin
             // 
@@ -360,17 +352,25 @@
             this.buttonRemoveAdmin.UseVisualStyleBackColor = true;
             this.buttonRemoveAdmin.Click += new System.EventHandler(this.buttonRemoveAdmin_Click);
             // 
+            // comboBoxRemoveAdmin
+            // 
+            this.comboBoxRemoveAdmin.FormattingEnabled = true;
+            this.comboBoxRemoveAdmin.Location = new System.Drawing.Point(6, 35);
+            this.comboBoxRemoveAdmin.Name = "comboBoxRemoveAdmin";
+            this.comboBoxRemoveAdmin.Size = new System.Drawing.Size(128, 21);
+            this.comboBoxRemoveAdmin.TabIndex = 1;
+            // 
             // UserManagerForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(600, 366);
+            this.ClientSize = new System.Drawing.Size(600, 346);
             this.Controls.Add(this.groupBoxRemoveAdmin);
             this.Controls.Add(this.groupBoxRemoveStudent);
             this.Controls.Add(this.buttonBackToLogin);
             this.Controls.Add(this.groupBoxAddAdmin);
             this.Controls.Add(this.groupBoxAddStudent);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "UserManagerForm";
             this.Text = "UserManager";
             this.groupBoxAddStudent.ResumeLayout(false);

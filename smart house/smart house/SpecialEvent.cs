@@ -10,8 +10,6 @@ namespace smart_house
     [DataContract]
     public class SpecialEvent
     {
-        [DataMember] private static int specialEventIDSeeder = 1;
-        [DataMember] private int specialEventID;
         [DataMember] private string name;
         [DataMember] private string description;
         [DataMember] private string date;
@@ -19,12 +17,6 @@ namespace smart_house
 
         public SpecialEvent()
         {
-        }
-
-        public int SpecialEventID
-        {
-            get => specialEventID;
-            set => specialEventID = value;
         }
 
         public string Name
@@ -53,7 +45,7 @@ namespace smart_house
 
         public string GetInfo()
         {
-            return name + " ( " + type + " ) " + "- " + description + " on " + date;
+            return "Name: " + Name + "\nDescription: " + Description + "\nType: " + Type + "\nDate: " + Date;
 
         }
     }

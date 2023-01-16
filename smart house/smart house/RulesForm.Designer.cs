@@ -1,6 +1,6 @@
 ﻿namespace smart_house
 {
-    partial class rules
+    partial class RulesForm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rules));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RulesForm));
             this.label1 = new System.Windows.Forms.Label();
             this.buttonRulesComplaints = new System.Windows.Forms.Button();
             this.buttonRulesSchedule = new System.Windows.Forms.Button();

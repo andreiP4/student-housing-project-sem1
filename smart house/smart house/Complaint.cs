@@ -11,8 +11,6 @@ namespace smart_house
     [DataContract]
     public class Complaint
     {
-        [DataMember] private static int complaintIDSeeder = 1;
-        [DataMember] private int complaintID;
         [DataMember] private string comment;
         [DataMember] private string date;
         [DataMember] private bool anonymity;
@@ -24,19 +22,7 @@ namespace smart_house
         public Complaint()
         {
         }
-
-        public int ComplaintID
-        {
-            get => complaintID;
-            set => complaintID = value;
-        }
-
-        public int ComplaintIDSeeder
-        {
-            get => complaintIDSeeder;
-            set => complaintIDSeeder = value;
-        }
-
+        
         public string Comment
         { 
             get => comment; 
@@ -81,15 +67,16 @@ namespace smart_house
 
         public string GetInfo()
         {
-            string info = Type.ToString() + "\n" + Date + "\n";
-            foreach (Student s in peopleInvolved)
+            string info = "Type: " + Type.ToString() + "\n" + "Date: " + Date + "\n" + "People involved: ";
+            info = info + peopleInvolved[0].FirstName + " " + peopleInvolved[0].LastName;
+            for (int i = 1; i < peopleInvolved.Count; i++)
             {
-                info = info + s.FirstName + " " + s.LastName + "\n";
+                info = info + ", " + peopleInvolved[i].FirstName + " " + peopleInvolved[i].LastName;
             }
 
             if (Anonymity)
-                info = info + "The creator chose to stay anonymous" + "\n";
-            else info = info + Creator.FirstName + " " + Creator.LastName + "\n";
+                info = info + "\nCreator: Anonymous" + "\n";
+            else info = info + "\nCreator: " + Creator.FirstName + " " + Creator.LastName + "\n";
 
             info = info + Comment;
             return info;

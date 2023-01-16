@@ -7,22 +7,23 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace smart_house
 {
-    public partial class addActivity : Form
+    public partial class AddActivityForm : Form
     {
-        App app;
-        login login;
+        App _app;
+        LoginForm _login;
         List<Student> participants = new List<Student>();
         List<Student> students;
-        public addActivity(App app, login login)
+        public AddActivityForm(App app, LoginForm login)
         {
             InitializeComponent();
-            this.app = app;
-            this.login = login;
+            _app = app;
+            _login = login;
 
-            students = app.Students;
+            students = _app.Students;
 
             foreach (var person in students)
             {
@@ -39,7 +40,17 @@ namespace smart_house
         private void comboBoxParticipants_SelectedIndexChanged(object sender, EventArgs e)
         {
             int index = comboBoxParticipants.SelectedIndex;
-            participants.Add(students[index]);
+            if (index != -1)
+            {
+                bool personFound = false;
+                foreach (Student s in participants)
+                {
+                    if (students[comboBoxParticipants.SelectedIndex] == s)
+                        personFound = true;
+                }
+                if (!personFound)
+                    participants.Add(students[index]);
+            }
         }
 
 
@@ -47,21 +58,27 @@ namespace smart_house
         {
             string name = textBoxName.Text;
             string description = textBoxDescription.Text;
-            string date = textBoxDate.Text;
-            string time = textBoxTime.Text;
+            string date = dateTimePicker1.Text;
 
             Enum.TryParse(comboBoxActivityType.SelectedItem.ToString(), out ActivityType selectedActivityType);
 
-            //Activity activity = new Activity(name, description, date, time, participants, selectedActivityType);
-            //app.AddActivity(activity, app.GetStudent(app.LoggedInUser));
+            Activity a = new Activity();
+            a.Description = description;
+            a.Date = date;
+            a.Type = selectedActivityType;
+            a.Participants = participants;
+            _app.AddActivity(a);
 
-            //MessageBox.Show(activity.Name);
+            MainForm f1 = new MainForm(_app, _login);
+            this.Hide();
+            f1.ShowDialog();
+            this.Close();
 
         }
 
         private void buttonBack_Click(object sender, EventArgs e)
         {
-            schedule form = new schedule(app, login);
+            ScheduleForm form = new ScheduleForm(_app, _login);
             this.Hide();
             form.ShowDialog();
             this.Close();

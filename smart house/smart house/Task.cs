@@ -10,8 +10,6 @@ namespace smart_house
     [DataContract]
     public class Task
     {
-        [DataMember] private static int taskIDSeeder = 1;
-        [DataMember] private int taskID;
         [DataMember] private string name;
         [DataMember] private string description;
         [DataMember] private string date;
@@ -20,12 +18,6 @@ namespace smart_house
 
         public Task()
         {
-        }
-
-        public int TaskID
-        {
-            get => taskID;
-            set => taskID = value;
         }
 
         public string Name
@@ -60,7 +52,7 @@ namespace smart_house
 
         public string GetInfo()
         {
-            string info = Name + "\n" + Description + "\n" + Date + "\n" + Type.ToString() + "\n" + AssignedStudent.FirstName + " " + AssignedStudent.LastName;
+            string info = "Name: " + Name + "\n" + "Description: " + Description + "\n" + "Date: " + Date + "\n" + "Type: " + Type.ToString() + "\n" + "Assigned student: " + AssignedStudent.FirstName + " " + AssignedStudent.LastName;
             return info;
         }
     }
