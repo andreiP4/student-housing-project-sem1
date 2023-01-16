@@ -20,7 +20,7 @@ namespace smart_house
             this.app = app;
             this.login = login;
 
-            labelHouseRules.Text = app.HouseRules;
+            label3.Text = app.HouseRules;
 
             foreach(Student student in app.Students)
             {

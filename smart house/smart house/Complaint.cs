@@ -80,7 +80,16 @@ namespace smart_house
 
         public string GetInfo()
         {
-            return type.ToString() + " on " + date.ToString();
+            string peopleInvString;
+            string[] peopleInvArr = new string[peopleInvolved.Count];
+
+            for(int i = 0; i < peopleInvolved.Count; i++)
+            {
+                peopleInvArr[i] = peopleInvolved[i].FirstName + " " + peopleInvolved[i].LastName;
+            }
+            peopleInvString = string.Join(", ", peopleInvArr);
+            return type.ToString() + " ( " + comment + " ) on " + date + " creator: " + creator.FirstName  + " " + creator.LastName + " people involved: " + peopleInvString;
         }
     }
 }
+ 

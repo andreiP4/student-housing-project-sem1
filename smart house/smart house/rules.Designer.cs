@@ -37,8 +37,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.listBoxStudents = new System.Windows.Forms.ListBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
             this.labelHouseRules = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -154,15 +154,6 @@
             this.panel1.Size = new System.Drawing.Size(1096, 627);
             this.panel1.TabIndex = 11;
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(38, 218);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(771, 350);
-            this.label3.TabIndex = 12;
-            this.label3.Text = resources.GetString("label3.Text");
-            // 
             // labelHouseRules
             // 
             this.labelHouseRules.AutoSize = true;
@@ -170,6 +161,15 @@
             this.labelHouseRules.Name = "labelHouseRules";
             this.labelHouseRules.Size = new System.Drawing.Size(0, 25);
             this.labelHouseRules.TabIndex = 13;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(38, 203);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(771, 350);
+            this.label3.TabIndex = 12;
+            this.label3.Text = resources.GetString("label3.Text");
             // 
             // rules
             // 

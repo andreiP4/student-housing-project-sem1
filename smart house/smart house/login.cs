@@ -89,9 +89,9 @@ namespace smart_house
 
                     if (adminFound)
                     {
-                        //adminForm f1 = new adminForm(_app, this);
-                        //this.Hide();
-                        //f1.ShowDialog();
+                        AdminForm f1 = new AdminForm(_app, this);
+                        this.Hide();
+                        f1.ShowDialog();
                     }
 
                     else

@@ -14,7 +14,7 @@ namespace smart_house
         [DataMember] private int specialEventID;
         [DataMember] private string name;
         [DataMember] private string description;
-        [DataMember] private DateTime date;
+        [DataMember] private string date;
         [DataMember] private string type;
 
         public SpecialEvent()
@@ -39,7 +39,7 @@ namespace smart_house
             set => description = value;
         }
 
-        public DateTime Date
+        public string Date
         {
             get => date;
             set => date = value;
@@ -49,6 +49,12 @@ namespace smart_house
         {
             get => type;
             set => type = value;
+        }
+
+        public string GetInfo()
+        {
+            return name + " ( " + type + " ) " + "- " + description + " on " + date;
+
         }
     }
 }
