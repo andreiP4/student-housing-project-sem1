@@ -1,6 +1,6 @@
 ﻿namespace smart_house
 {
-    partial class complaints
+    partial class ComplaintsForm
     {
         /// <summary>
         /// Required designer variable.
@@ -58,10 +58,10 @@
             this.buttonComplaintsComplaints.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonComplaintsComplaints.Font = new System.Drawing.Font("Century Gothic", 9.785F);
             this.buttonComplaintsComplaints.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonComplaintsComplaints.Location = new System.Drawing.Point(859, 26);
-            this.buttonComplaintsComplaints.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsComplaints.Location = new System.Drawing.Point(430, 14);
+            this.buttonComplaintsComplaints.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonComplaintsComplaints.Name = "buttonComplaintsComplaints";
-            this.buttonComplaintsComplaints.Size = new System.Drawing.Size(223, 101);
+            this.buttonComplaintsComplaints.Size = new System.Drawing.Size(112, 53);
             this.buttonComplaintsComplaints.TabIndex = 7;
             this.buttonComplaintsComplaints.Text = "Complaints Page";
             this.buttonComplaintsComplaints.UseVisualStyleBackColor = false;
@@ -72,10 +72,10 @@
             this.buttonComplaintsSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonComplaintsSchedule.Font = new System.Drawing.Font("Century Gothic", 9.785F);
             this.buttonComplaintsSchedule.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonComplaintsSchedule.Location = new System.Drawing.Point(585, 26);
-            this.buttonComplaintsSchedule.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsSchedule.Location = new System.Drawing.Point(292, 14);
+            this.buttonComplaintsSchedule.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonComplaintsSchedule.Name = "buttonComplaintsSchedule";
-            this.buttonComplaintsSchedule.Size = new System.Drawing.Size(224, 101);
+            this.buttonComplaintsSchedule.Size = new System.Drawing.Size(112, 53);
             this.buttonComplaintsSchedule.TabIndex = 6;
             this.buttonComplaintsSchedule.Text = "Schedule Page";
             this.buttonComplaintsSchedule.UseVisualStyleBackColor = false;
@@ -87,10 +87,10 @@
             this.buttonComplaintsRules.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonComplaintsRules.Font = new System.Drawing.Font("Century Gothic", 9.785F);
             this.buttonComplaintsRules.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonComplaintsRules.Location = new System.Drawing.Point(326, 26);
-            this.buttonComplaintsRules.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsRules.Location = new System.Drawing.Point(163, 14);
+            this.buttonComplaintsRules.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonComplaintsRules.Name = "buttonComplaintsRules";
-            this.buttonComplaintsRules.Size = new System.Drawing.Size(200, 101);
+            this.buttonComplaintsRules.Size = new System.Drawing.Size(100, 53);
             this.buttonComplaintsRules.TabIndex = 5;
             this.buttonComplaintsRules.Text = "House Overview";
             this.buttonComplaintsRules.UseVisualStyleBackColor = false;
@@ -102,10 +102,10 @@
             this.buttonComplaintsMain.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonComplaintsMain.Font = new System.Drawing.Font("Century Gothic", 9.785F);
             this.buttonComplaintsMain.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonComplaintsMain.Location = new System.Drawing.Point(49, 26);
-            this.buttonComplaintsMain.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.buttonComplaintsMain.Location = new System.Drawing.Point(24, 14);
+            this.buttonComplaintsMain.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonComplaintsMain.Name = "buttonComplaintsMain";
-            this.buttonComplaintsMain.Size = new System.Drawing.Size(211, 101);
+            this.buttonComplaintsMain.Size = new System.Drawing.Size(106, 53);
             this.buttonComplaintsMain.TabIndex = 4;
             this.buttonComplaintsMain.Text = "Main page";
             this.buttonComplaintsMain.UseVisualStyleBackColor = false;
@@ -115,20 +115,20 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Century Gothic", 10.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(43, 156);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(22, 81);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(237, 36);
+            this.label1.Size = new System.Drawing.Size(121, 20);
             this.label1.TabIndex = 8;
             this.label1.Text = "My Complaints:";
             // 
             // adminComp
             // 
             this.adminComp.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.875F);
-            this.adminComp.Location = new System.Drawing.Point(17, 109);
-            this.adminComp.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.adminComp.Location = new System.Drawing.Point(8, 57);
+            this.adminComp.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.adminComp.Name = "adminComp";
-            this.adminComp.Size = new System.Drawing.Size(367, 55);
+            this.adminComp.Size = new System.Drawing.Size(184, 29);
             this.adminComp.TabIndex = 16;
             this.adminComp.Text = "Create admin complaint";
             this.adminComp.UseVisualStyleBackColor = true;
@@ -137,10 +137,10 @@
             // regComp
             // 
             this.regComp.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.875F);
-            this.regComp.Location = new System.Drawing.Point(17, 42);
-            this.regComp.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.regComp.Location = new System.Drawing.Point(8, 22);
+            this.regComp.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.regComp.Name = "regComp";
-            this.regComp.Size = new System.Drawing.Size(367, 57);
+            this.regComp.Size = new System.Drawing.Size(184, 30);
             this.regComp.TabIndex = 13;
             this.regComp.Text = "Create regular complain";
             this.regComp.UseVisualStyleBackColor = true;
@@ -149,12 +149,12 @@
             // listBoxComplaints
             // 
             this.listBoxComplaints.FormattingEnabled = true;
-            this.listBoxComplaints.ItemHeight = 25;
-            this.listBoxComplaints.Location = new System.Drawing.Point(49, 218);
+            this.listBoxComplaints.Location = new System.Drawing.Point(24, 113);
+            this.listBoxComplaints.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxComplaints.Name = "listBoxComplaints";
-            this.listBoxComplaints.Size = new System.Drawing.Size(297, 229);
+            this.listBoxComplaints.Size = new System.Drawing.Size(202, 121);
             this.listBoxComplaints.TabIndex = 17;
-            this.listBoxComplaints.Click += new System.EventHandler(this.listBoxComplaints_Click);
+            this.listBoxComplaints.SelectedIndexChanged += new System.EventHandler(this.listBoxComplaints_SelectedIndexChanged);
             // 
             // groupBox1
             // 
@@ -167,9 +167,11 @@
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 10.875F);
-            this.groupBox1.Location = new System.Drawing.Point(460, 172);
+            this.groupBox1.Location = new System.Drawing.Point(230, 89);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(605, 356);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Size = new System.Drawing.Size(302, 250);
             this.groupBox1.TabIndex = 18;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Information for selected complaint";
@@ -177,20 +179,22 @@
             // textBox1
             // 
             this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBox1.Location = new System.Drawing.Point(151, 202);
+            this.textBox1.Location = new System.Drawing.Point(76, 105);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(2);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
-            this.textBox1.Size = new System.Drawing.Size(439, 127);
+            this.textBox1.Size = new System.Drawing.Size(222, 135);
             this.textBox1.TabIndex = 8;
             // 
             // labelCreator
             // 
             this.labelCreator.AutoSize = true;
             this.labelCreator.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelCreator.Location = new System.Drawing.Point(113, 152);
+            this.labelCreator.Location = new System.Drawing.Point(56, 79);
+            this.labelCreator.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelCreator.Name = "labelCreator";
-            this.labelCreator.Size = new System.Drawing.Size(157, 25);
+            this.labelCreator.Size = new System.Drawing.Size(85, 13);
             this.labelCreator.TabIndex = 7;
             this.labelCreator.Text = "(not selected)";
             // 
@@ -198,9 +202,10 @@
             // 
             this.labelDate.AutoSize = true;
             this.labelDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelDate.Location = new System.Drawing.Point(88, 100);
+            this.labelDate.Location = new System.Drawing.Point(44, 52);
+            this.labelDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelDate.Name = "labelDate";
-            this.labelDate.Size = new System.Drawing.Size(157, 25);
+            this.labelDate.Size = new System.Drawing.Size(85, 13);
             this.labelDate.TabIndex = 5;
             this.labelDate.Text = "(not selected)";
             // 
@@ -208,9 +213,10 @@
             // 
             this.labelName.AutoSize = true;
             this.labelName.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelName.Location = new System.Drawing.Point(99, 49);
+            this.labelName.Location = new System.Drawing.Point(50, 25);
+            this.labelName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelName.Name = "labelName";
-            this.labelName.Size = new System.Drawing.Size(157, 25);
+            this.labelName.Size = new System.Drawing.Size(85, 13);
             this.labelName.TabIndex = 4;
             this.labelName.Text = "(not selected)";
             // 
@@ -218,9 +224,10 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label7.Location = new System.Drawing.Point(18, 152);
+            this.label7.Location = new System.Drawing.Point(9, 79);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(89, 25);
+            this.label7.Size = new System.Drawing.Size(44, 13);
             this.label7.TabIndex = 3;
             this.label7.Text = "Creator:";
             // 
@@ -228,9 +235,10 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label6.Location = new System.Drawing.Point(18, 202);
+            this.label6.Location = new System.Drawing.Point(9, 105);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(126, 25);
+            this.label6.Size = new System.Drawing.Size(63, 13);
             this.label6.TabIndex = 2;
             this.label6.Text = "Description:";
             // 
@@ -238,9 +246,10 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label5.Location = new System.Drawing.Point(18, 101);
+            this.label5.Location = new System.Drawing.Point(9, 53);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(63, 25);
+            this.label5.Size = new System.Drawing.Size(33, 13);
             this.label5.TabIndex = 1;
             this.label5.Text = "Date:";
             // 
@@ -248,9 +257,10 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label4.Location = new System.Drawing.Point(18, 50);
+            this.label4.Location = new System.Drawing.Point(9, 26);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(74, 25);
+            this.label4.Size = new System.Drawing.Size(38, 13);
             this.label4.TabIndex = 0;
             this.label4.Text = "Name:";
             // 
@@ -264,9 +274,10 @@
             this.panel1.Controls.Add(this.buttonComplaintsSchedule);
             this.panel1.Controls.Add(this.buttonComplaintsComplaints);
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(25, 25);
+            this.panel1.Location = new System.Drawing.Point(12, 13);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1140, 666);
+            this.panel1.Size = new System.Drawing.Size(570, 346);
             this.panel1.TabIndex = 19;
             // 
             // groupBox2
@@ -274,24 +285,26 @@
             this.groupBox2.Controls.Add(this.regComp);
             this.groupBox2.Controls.Add(this.adminComp);
             this.groupBox2.Font = new System.Drawing.Font("Century Gothic", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox2.Location = new System.Drawing.Point(49, 468);
+            this.groupBox2.Location = new System.Drawing.Point(24, 243);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(405, 184);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox2.Size = new System.Drawing.Size(202, 96);
             this.groupBox2.TabIndex = 19;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Create a complaint";
             // 
-            // complaints
+            // ComplaintsForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
             this.BackgroundImage = global::smart_house.Properties.Resources.housing3;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.ClientSize = new System.Drawing.Size(600, 366);
             this.Controls.Add(this.panel1);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.Name = "complaints";
+            this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.Name = "ComplaintsForm";
             this.Text = "complaints";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.complaints_FormClosing);
             this.groupBox1.ResumeLayout(false);

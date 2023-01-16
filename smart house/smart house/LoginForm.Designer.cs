@@ -1,6 +1,6 @@
 ﻿namespace smart_house
 {
-    partial class login
+    partial class LoginForm
     {
         /// <summary>
         /// Required designer variable.

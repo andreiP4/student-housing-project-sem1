@@ -48,24 +48,24 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Activity.cs" />
-    <Compile Include="addActivity.cs">
+    <Compile Include="AddActivityForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="addActivity.Designer.cs">
-      <DependentUpon>addActivity.cs</DependentUpon>
+    <Compile Include="AddActivityForm.Designer.cs">
+      <DependentUpon>AddActivityForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="addTaskForm.cs">
+    <Compile Include="AddTaskForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="addTaskForm.Designer.cs">
-      <DependentUpon>addTaskForm.cs</DependentUpon>
+    <Compile Include="AddTaskForm.Designer.cs">
+      <DependentUpon>AddTaskForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Admin.cs" />
-    <Compile Include="adminComp.cs">
+    <Compile Include="AddAdminComplaintForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="adminComp.Designer.cs">
-      <DependentUpon>adminComp.cs</DependentUpon>
+    <Compile Include="AddAdminComplaintForm.Designer.cs">
+      <DependentUpon>AddAdminComplaintForm.cs</DependentUpon>
     </Compile>
     <Compile Include="AdminForm.cs">
       <SubType>Form</SubType>
@@ -74,62 +74,58 @@
       <DependentUpon>AdminForm.cs</DependentUpon>
     </Compile>
     <Compile Include="App.cs" />
-    <Compile Include="App1.cs" />
     <Compile Include="Complaint.cs" />
-    <Compile Include="Complaint1.cs" />
-    <Compile Include="complaints.cs">
+    <Compile Include="ComplaintsForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="complaints.Designer.cs">
-      <DependentUpon>complaints.cs</DependentUpon>
+    <Compile Include="ComplaintsForm.Designer.cs">
+      <DependentUpon>ComplaintsForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Enums.cs" />
-    <Compile Include="Event1.cs" />
     <Compile Include="FIleManager.cs" />
-    <Compile Include="login.cs">
+    <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="login.Designer.cs">
-      <DependentUpon>login.cs</DependentUpon>
+    <Compile Include="LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="main.cs">
+    <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="main.Designer.cs">
-      <DependentUpon>main.cs</DependentUpon>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="regular.cs">
+    <Compile Include="AddComplaintForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="regular.Designer.cs">
-      <DependentUpon>regular.cs</DependentUpon>
+    <Compile Include="AddComplaintForm.Designer.cs">
+      <DependentUpon>AddComplaintForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="rules.cs">
+    <Compile Include="RulesForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="rules.Designer.cs">
-      <DependentUpon>rules.cs</DependentUpon>
+    <Compile Include="RulesForm.Designer.cs">
+      <DependentUpon>RulesForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="schedule.cs">
+    <Compile Include="ScheduleForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="schedule.Designer.cs">
-      <DependentUpon>schedule.cs</DependentUpon>
+    <Compile Include="ScheduleForm.Designer.cs">
+      <DependentUpon>ScheduleForm.cs</DependentUpon>
     </Compile>
     <Compile Include="SpecialEvent.cs" />
     <Compile Include="Student.cs" />
-    <Compile Include="studentDetailsForm.cs">
+    <Compile Include="StudentDetailsForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="studentDetailsForm.Designer.cs">
-      <DependentUpon>studentDetailsForm.cs</DependentUpon>
+    <Compile Include="StudentDetailsForm.Designer.cs">
+      <DependentUpon>StudentDetailsForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Task.cs" />
-    <Compile Include="User1.cs" />
-    <EmbeddedResource Include="addActivity.resx">
-      <DependentUpon>addActivity.cs</DependentUpon>
+    <EmbeddedResource Include="AddActivityForm.resx">
+      <DependentUpon>AddActivityForm.cs</DependentUpon>
     </EmbeddedResource>
     <Compile Include="UserManagerForm.cs">
       <SubType>Form</SubType>
@@ -137,23 +133,23 @@
     <Compile Include="UserManagerForm.Designer.cs">
       <DependentUpon>UserManagerForm.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="addTaskForm.resx">
-      <DependentUpon>addTaskForm.cs</DependentUpon>
+    <EmbeddedResource Include="AddTaskForm.resx">
+      <DependentUpon>AddTaskForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="adminComp.resx">
-      <DependentUpon>adminComp.cs</DependentUpon>
+    <EmbeddedResource Include="AddAdminComplaintForm.resx">
+      <DependentUpon>AddAdminComplaintForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AdminForm.resx">
       <DependentUpon>AdminForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="complaints.resx">
-      <DependentUpon>complaints.cs</DependentUpon>
+    <EmbeddedResource Include="ComplaintsForm.resx">
+      <DependentUpon>ComplaintsForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="login.resx">
-      <DependentUpon>login.cs</DependentUpon>
+    <EmbeddedResource Include="LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="main.resx">
-      <DependentUpon>main.cs</DependentUpon>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -165,17 +161,17 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="regular.resx">
-      <DependentUpon>regular.cs</DependentUpon>
+    <EmbeddedResource Include="AddComplaintForm.resx">
+      <DependentUpon>AddComplaintForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="rules.resx">
-      <DependentUpon>rules.cs</DependentUpon>
+    <EmbeddedResource Include="RulesForm.resx">
+      <DependentUpon>RulesForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="schedule.resx">
-      <DependentUpon>schedule.cs</DependentUpon>
+    <EmbeddedResource Include="ScheduleForm.resx">
+      <DependentUpon>ScheduleForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="studentDetailsForm.resx">
-      <DependentUpon>studentDetailsForm.cs</DependentUpon>
+    <EmbeddedResource Include="StudentDetailsForm.resx">
+      <DependentUpon>StudentDetailsForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserManagerForm.resx">
       <DependentUpon>UserManagerForm.cs</DependentUpon>

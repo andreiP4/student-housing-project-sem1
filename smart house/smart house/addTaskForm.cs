@@ -7,24 +7,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace smart_house
 {
-    public partial class addTaskForm : Form
+    public partial class AddTaskForm : Form
     {
-        App app;
-        login login;
-        public addTaskForm(App app, login login)
+        App _app;
+        LoginForm _login;
+        public AddTaskForm(App app, LoginForm login)
         {
             InitializeComponent();
-            this.app = app;
-            this.login = login;
+            _app = app;
+            _login = login;
 
             foreach (var taskType in Enum.GetValues(typeof(TaskType)))
             {
                 comboBoxTaskType.Items.Add(taskType);
             }
-            foreach (var student in app.Students)
+            foreach (var student in _app.Students)
             {
                 comboBoxAssignedStudent.Items.Add(student.FirstName + " " + student.LastName);
             }
@@ -38,18 +39,26 @@ namespace smart_house
             string date = dateTimePicker1.Text;
 
             Enum.TryParse(comboBoxTaskType.SelectedItem.ToString(), out TaskType selectedTaskType);
-            Student assignedStudent = app.Students[comboBoxAssignedStudent.SelectedIndex];
-            
-            app.AddTask(new Task(name, description, date, assignedStudent, selectedTaskType));
-            schedule form = new schedule(app, login);
+            Student assignedStudent = _app.Students[comboBoxAssignedStudent.SelectedIndex];
+
+            Task t = new Task();
+            t.Description = description;
+            t.Date = date;
+            t.Type = selectedTaskType;
+            t.AssignedStudent = assignedStudent;
+            _app.AddTask(t);
+
+            MainForm f1 = new MainForm(_app, _login);
             this.Hide();
-            form.ShowDialog();
+            f1.ShowDialog();
             this.Close();
+
+
         }
 
         private void buttonBack_Click(object sender, EventArgs e)
         {
-            schedule form = new schedule(app, login);
+            ScheduleForm form = new ScheduleForm(_app, _login);
             this.Hide();
             form.ShowDialog();
             this.Close();

@@ -12,8 +12,6 @@ namespace smart_house
     [DataContract]
     public class Activity
     {
-        [DataMember] private static int activityIDSeeder = 1;
-        [DataMember] private int activityID;
         [DataMember] private string name;
         [DataMember] private string description;
         [DataMember] private string date;
@@ -35,12 +33,6 @@ namespace smart_house
             activityID = activityIDSeeder;
             activityIDSeeder++;
 
-        }
-
-        public int ActivityID
-        {
-            get => activityID;
-            set => activityID = value;
         }
 
         public string Name
@@ -75,10 +67,11 @@ namespace smart_house
 
         public string GetInfo()
         {
-            string info = Name + "\n" + Description + "\n" + Date + "\n" + Type.ToString() + "\n";
-            foreach (Student s in participants)
+            string info = "Name: " + Name + "\n" + "Description: " + Description + "\n" + "Date: " + Date + "\n" + "Type: " + Type.ToString() + "\n";
+            info = info + participants[0].FirstName + " " + participants[0].LastName;
+            for (int i = 1; i < participants.Count; i++)
             {
-                info = info + s.FirstName + " " + s.LastName + "\n";
+                info = info + ", " + participants[i].FirstName + " " + participants[i].LastName;
             }
 
             return info;

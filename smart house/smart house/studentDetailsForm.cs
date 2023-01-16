@@ -10,10 +10,10 @@ using System.Windows.Forms;
 
 namespace smart_house
 {
-    public partial class studentDetailsForm : Form
+    public partial class StudentDetailsForm : Form
     {
         Student student;
-        public studentDetailsForm(Student student)
+        public StudentDetailsForm(Student student)
         {
             InitializeComponent();
             this.student = student;

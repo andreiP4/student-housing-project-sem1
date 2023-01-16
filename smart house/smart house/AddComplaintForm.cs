@@ -11,15 +11,15 @@ using System.Windows.Forms;
 
 namespace smart_house
 {
-    public partial class regular : Form
+    public partial class AddComplaintForm : Form
     {
         private App _app;
-        private login _login;
+        private LoginForm _login;
         private Student user;
         List<Student> students = new List<Student>();
         List<Student> peopleInvolved = new List<Student>();
 
-        public regular(App app, login login)
+        public AddComplaintForm(App app, LoginForm login)
         {
             InitializeComponent();
             comboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
@@ -44,7 +44,7 @@ namespace smart_house
 
         private void back_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints(_app, _login);
+            ComplaintsForm f4 = new ComplaintsForm(_app, _login);
             this.Hide();
             f4.ShowDialog();
             this.Close();
@@ -54,7 +54,16 @@ namespace smart_house
         {
             int index = comboPerson.SelectedIndex;
             if (index != -1)
-                peopleInvolved.Add(students[index]);
+            {
+                bool personFound = false;
+                foreach (Student s in peopleInvolved)
+                {
+                    if (students[comboPerson.SelectedIndex] == s)
+                        personFound = true;
+                }
+                if (!personFound)
+                    peopleInvolved.Add(students[index]);
+            }
         }
 
         private void enter_Click(object sender, EventArgs e)
@@ -66,8 +75,6 @@ namespace smart_house
             bool anonymity = checkBoxAnonimity.Checked;
             
             Complaint c = new Complaint();
-            c.ComplaintID = c.ComplaintIDSeeder;
-            c.ComplaintIDSeeder++;
             c.Comment = comment;
             c.Date = date;
             c.Anonymity = anonymity;
@@ -77,7 +84,7 @@ namespace smart_house
             c.PeopleInvolved = peopleInvolved;
             _app.AddComplaint(c);
 
-            main f1 = new main(_app, _login);
+            MainForm f1 = new MainForm(_app, _login);
             this.Hide();
             f1.ShowDialog();
             this.Close();
