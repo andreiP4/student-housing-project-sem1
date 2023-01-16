@@ -103,5 +103,10 @@ namespace smart_house
         {
             login.Close();
         }
+
+        private void regular_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

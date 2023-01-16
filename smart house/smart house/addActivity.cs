@@ -52,6 +52,16 @@ namespace smart_house
 
             Enum.TryParse(comboBoxActivityType.SelectedItem.ToString(), out ActivityType selectedActivityType);
 
+            //Activity a = new Activity();
+            //a.ActivityID = a.ActivityIDSeeder;
+            //a.ActivityIDSeeder++;
+            //a.Name = name;
+            //a.Description = description;
+            //a.Date = date;
+            //a.time = time;
+            //a.Type = selectedActivityType;
+            //a.Participants = participants;
+            //_app.AddActivity(a);
             //Activity activity = new Activity(name, description, date, time, participants, selectedActivityType);
             //app.AddActivity(activity, app.GetStudent(app.LoggedInUser));
 
@@ -65,6 +75,11 @@ namespace smart_house
             this.Hide();
             form.ShowDialog();
             this.Close();
+        }
+
+        private void textBoxName_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

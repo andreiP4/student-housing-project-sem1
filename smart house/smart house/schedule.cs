@@ -14,6 +14,7 @@ namespace smart_house
     {
         private App app;
         private login login;
+
         public schedule(App app, login login)
         {
             InitializeComponent();
@@ -68,5 +69,14 @@ namespace smart_house
             addTaskForm.ShowDialog();
             this.Close();
         }
+
+        private void scheduleListBox_Click(object sender, EventArgs e)
+        {
+
+            //Activity selectedActivity = ;
+            //name.Text = selectedComplaint.Type.ToString();
+        }
+
+        
     }
 }
