@@ -20,21 +20,7 @@ namespace smart_house
 
         public Activity()
         {
-            activityID = activityIDSeeder;
-            activityIDSeeder++;
         }
-        public Activity(string name, string description, string date, List<Student> participants, ActivityType type)
-        {
-            this.name = name;
-            this.description = description;
-            this.date = date;
-            this.participants = participants;
-            this.type = type;
-            activityID = activityIDSeeder;
-            activityIDSeeder++;
-
-        }
-
         public string Name
         {
             get => name;
