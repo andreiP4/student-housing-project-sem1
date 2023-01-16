@@ -22,6 +22,7 @@ namespace smart_house
             InitializeComponent();
             _app = app;
             _login = login;
+            List<Complaint> complaintsReceived = new List<Complaint>();
 
             user = _login.LoggedInStudent;
 
@@ -31,13 +32,30 @@ namespace smart_house
                 {
                     if (user.StudentID == s.StudentID && c.ToAdmin == false)
                     {
-                        listBoxReminders.Items.Add(c.GetInfo());
+                        complaintsReceived.Add(c);
                     }
                 }
             }
+
+
+            if (complaintsReceived.Count > 0)
+            {
+                for (int i = 0; i < complaintsReceived.Count; i++)
+                {
+                    Panel panel = new Panel();
+                    panel.Name = "panel";
+                    Label label = new Label();
+                    label.Text = complaintsReceived[i].Type.ToString();
+                    panel.Size = new Size(90, 150);
+                    panel.Controls.Add(label);
+                    panel.BackColor = Color.LightGray;
+                    panel.Visible = true;
+                    flowLayoutPanelRemiders.Controls.Add(panel);
+                }
+            }
+
         }
-            
-       
+
 
         private void buttonMainRules_Click(object sender, EventArgs e)
         {

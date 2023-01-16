@@ -41,10 +41,9 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Century Gothic", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(133, 132);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(200, 206);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(193, 40);
+            this.label1.Size = new System.Drawing.Size(301, 63);
             this.label1.TabIndex = 0;
             this.label1.Text = "Username:";
             // 
@@ -54,10 +53,9 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Century Gothic", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(146, 197);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Location = new System.Drawing.Point(219, 308);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(180, 40);
+            this.label2.Size = new System.Drawing.Size(281, 63);
             this.label2.TabIndex = 1;
             this.label2.Text = "Password:";
             // 
@@ -65,21 +63,19 @@
             // 
             this.textBoxLoginName.BackColor = System.Drawing.SystemColors.Window;
             this.textBoxLoginName.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxLoginName.Location = new System.Drawing.Point(332, 144);
-            this.textBoxLoginName.Margin = new System.Windows.Forms.Padding(2);
+            this.textBoxLoginName.Location = new System.Drawing.Point(498, 218);
             this.textBoxLoginName.Name = "textBoxLoginName";
-            this.textBoxLoginName.Size = new System.Drawing.Size(238, 28);
+            this.textBoxLoginName.Size = new System.Drawing.Size(355, 41);
             this.textBoxLoginName.TabIndex = 2;
             // 
             // textBoxLoginPassword
             // 
             this.textBoxLoginPassword.BackColor = System.Drawing.SystemColors.Window;
             this.textBoxLoginPassword.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxLoginPassword.Location = new System.Drawing.Point(332, 209);
-            this.textBoxLoginPassword.Margin = new System.Windows.Forms.Padding(2);
+            this.textBoxLoginPassword.Location = new System.Drawing.Point(498, 318);
             this.textBoxLoginPassword.Name = "textBoxLoginPassword";
             this.textBoxLoginPassword.PasswordChar = '*';
-            this.textBoxLoginPassword.Size = new System.Drawing.Size(238, 28);
+            this.textBoxLoginPassword.Size = new System.Drawing.Size(355, 41);
             this.textBoxLoginPassword.TabIndex = 3;
             // 
             // buttonLogin
@@ -87,12 +83,12 @@
             this.buttonLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(69)))), ((int)(((byte)(85)))), ((int)(((byte)(110)))));
             this.buttonLogin.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.buttonLogin.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.buttonLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonLogin.Font = new System.Drawing.Font("Century Gothic", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonLogin.ForeColor = System.Drawing.Color.White;
-            this.buttonLogin.Location = new System.Drawing.Point(304, 263);
-            this.buttonLogin.Margin = new System.Windows.Forms.Padding(2);
+            this.buttonLogin.Location = new System.Drawing.Point(456, 411);
             this.buttonLogin.Name = "buttonLogin";
-            this.buttonLogin.Size = new System.Drawing.Size(141, 65);
+            this.buttonLogin.Size = new System.Drawing.Size(212, 102);
             this.buttonLogin.TabIndex = 5;
             this.buttonLogin.Text = "Log in";
             this.buttonLogin.UseVisualStyleBackColor = false;
@@ -100,18 +96,17 @@
             // 
             // login
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
             this.BackgroundImage = global::smart_house.Properties.Resources.housing1;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(732, 498);
+            this.ClientSize = new System.Drawing.Size(1098, 778);
             this.Controls.Add(this.buttonLogin);
             this.Controls.Add(this.textBoxLoginPassword);
             this.Controls.Add(this.textBoxLoginName);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "login";
             this.Text = "login";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.login_FormClosing);
