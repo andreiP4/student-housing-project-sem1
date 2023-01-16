@@ -10,11 +10,11 @@ using System.Windows.Forms;
 
 namespace smart_house
 {
-    public partial class rules : Form
+    public partial class RulesForm : Form
     {
         private App app;
-        private login login;
-        public rules(App app, login login)
+        private LoginForm login;
+        public RulesForm(App app, LoginForm login)
         {
             InitializeComponent();
             this.app = app;
@@ -30,7 +30,7 @@ namespace smart_house
 
         private void buttonRulesMain_Click(object sender, EventArgs e)
         {
-            main f1 = new main(app, login);
+            MainForm f1 = new MainForm(app, login);
             this.Hide();
             f1.ShowDialog();
             this.Close();
@@ -38,7 +38,7 @@ namespace smart_house
 
         private void buttonRulesSchedule_Click(object sender, EventArgs e)
         {
-            schedule f3 = new schedule(app, login);
+            ScheduleForm f3 = new ScheduleForm(app, login);
             this.Hide();
             f3.ShowDialog();
             this.Close();
@@ -46,7 +46,7 @@ namespace smart_house
 
         private void buttonRulesComplaints_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints(app, login);
+            ComplaintsForm f4 = new ComplaintsForm(app, login);
             this.Hide();
             f4.ShowDialog();
             this.Close();
@@ -60,7 +60,7 @@ namespace smart_house
         {
             Student student = app.Students[listBoxStudents.SelectedIndex];
 
-            studentDetailsForm form = new studentDetailsForm(student);
+            StudentDetailsForm form = new StudentDetailsForm(student);
             form.Show();
         }
     }

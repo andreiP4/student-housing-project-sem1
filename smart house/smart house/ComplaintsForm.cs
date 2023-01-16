@@ -10,13 +10,13 @@ using System.Windows.Forms;
 
 namespace smart_house
 {
-    public partial class complaints : Form
+    public partial class ComplaintsForm : Form
     {
         private App _app;
-        private login _login;
+        private LoginForm _login;
         private List<Complaint> complaintList = new List<Complaint>();
         private Student user;
-        public complaints(App app, login login)
+        public ComplaintsForm(App app, LoginForm login)
         {
             InitializeComponent();
 
@@ -48,7 +48,7 @@ namespace smart_house
 
         private void buttonComplaintsMain_Click(object sender, EventArgs e)
         {
-            main f1 = new main(_app, _login);
+            MainForm f1 = new MainForm(_app, _login);
             this.Hide();
             f1.ShowDialog();
             this.Close();
@@ -56,7 +56,7 @@ namespace smart_house
 
         private void buttonComplaintsRules_Click(object sender, EventArgs e)
         {
-            rules f2 = new rules(_app, _login);
+            RulesForm f2 = new RulesForm(_app, _login);
             this.Hide();
             f2.ShowDialog();
             this.Close();
@@ -64,7 +64,7 @@ namespace smart_house
 
         private void buttonComplaintsSchedule_Click(object sender, EventArgs e)
         {
-            schedule f3 = new schedule(_app, _login);
+            ScheduleForm f3 = new ScheduleForm(_app, _login);
             this.Hide();
             f3.ShowDialog();
             this.Close();
@@ -72,7 +72,7 @@ namespace smart_house
 
         private void regComp_Click(object sender, EventArgs e)
         {
-            regular f5= new regular(_app, _login);
+            AddComplaintForm f5= new AddComplaintForm(_app, _login);
             this.Hide();
             f5.ShowDialog();
             this.Close();
@@ -80,7 +80,7 @@ namespace smart_house
 
         private void adminComp_Click(object sender, EventArgs e)
         {
-            adminComp f6= new adminComp(_app, _login);  
+            AddAdminComplaintForm f6= new AddAdminComplaintForm(_app, _login);  
             this.Hide();
             f6.ShowDialog();
             this.Close();
@@ -89,23 +89,26 @@ namespace smart_house
         {
             _login.Close();
         }
+        
 
-        private void listBoxComplaints_Click(object sender, EventArgs e)
+        private void listBoxComplaints_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Complaint selectedComplaint = complaintList[listBoxComplaints.SelectedIndex];
-
-            labelName.Text = selectedComplaint.Type.ToString();
-            labelDate.Text = selectedComplaint.Date;
-            if (selectedComplaint.Anonymity == false)
+            if (listBoxComplaints.SelectedIndex != -1)
             {
-                labelCreator.Text = selectedComplaint.Creator.FirstName + " " + selectedComplaint.Creator.LastName;
-            }
-            else
-            {
-                labelCreator.Text = "The creator chose to stay anonymous";
-            }
-            textBox1.Text = selectedComplaint.Comment;
+                Complaint selectedComplaint = complaintList[listBoxComplaints.SelectedIndex];
 
+                labelName.Text = selectedComplaint.Type.ToString();
+                labelDate.Text = selectedComplaint.Date;
+                if (selectedComplaint.Anonymity == false)
+                {
+                    labelCreator.Text = selectedComplaint.Creator.FirstName + " " + selectedComplaint.Creator.LastName;
+                }
+                else
+                {
+                    labelCreator.Text = "The creator chose to stay anonymous";
+                }
+                textBox1.Text = selectedComplaint.Comment;
+            }
         }
     }
 }

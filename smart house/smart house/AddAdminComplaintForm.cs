@@ -10,15 +10,15 @@ using System.Windows.Forms;
 
 namespace smart_house
 {
-    public partial class adminComp : Form
+    public partial class AddAdminComplaintForm : Form
     {
         private App _app;
-        private login _login;
+        private LoginForm _login;
         private Student user;
         List<Student> students = new List<Student>();
         List<Student> peopleInvolved = new List<Student>();
 
-        public adminComp(App app, login login)
+        public AddAdminComplaintForm(App app, LoginForm login)
         {
             InitializeComponent();
             AdminComboProblem.DataSource = Enum.GetValues(typeof(ComplaintType));
@@ -43,7 +43,7 @@ namespace smart_house
 
         private void backAdmin_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints(_app, _login);
+            ComplaintsForm f4 = new ComplaintsForm(_app, _login);
             this.Hide();
             f4.ShowDialog();
             this.Close();
@@ -57,8 +57,6 @@ namespace smart_house
             string comment = CommTextBoxAdmin.Text;
 
             Complaint c = new Complaint();
-            c.ComplaintID = c.ComplaintIDSeeder;
-            c.ComplaintIDSeeder++;
             c.Comment = comment;
             c.Date = date;
             c.Anonymity = false;
@@ -68,7 +66,7 @@ namespace smart_house
             c.PeopleInvolved = peopleInvolved;
             _app.AddComplaint(c);
 
-            main f1 = new main(_app, _login);
+            MainForm f1 = new MainForm(_app, _login);
             this.Hide();
             f1.ShowDialog();
             this.Close();
@@ -82,7 +80,16 @@ namespace smart_house
         {
             int index = AdminComboPerson.SelectedIndex;
             if (index != -1)
-                peopleInvolved.Add(students[index]);
+            {
+                bool personFound = false;
+                foreach (Student s in peopleInvolved)
+                {
+                    if (students[AdminComboPerson.SelectedIndex] == s)
+                        personFound = true;
+                }
+                if (!personFound)
+                    peopleInvolved.Add(students[index]);
+            }
         }
     }
 }

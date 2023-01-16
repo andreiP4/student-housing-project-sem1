@@ -13,9 +13,9 @@ namespace smart_house
     public partial class AdminForm : Form
     {
         App app;
-        login login;
+        LoginForm login;
         List<Complaint> adminComplaints = new List<Complaint>();
-        public AdminForm(App app, login login)
+        public AdminForm(App app, LoginForm login)
         {
             InitializeComponent();
             this.app = app;
@@ -25,7 +25,7 @@ namespace smart_house
             {
                 if(complaint.ToAdmin == true)
                 {
-                    listBoxComplaints.Items.Add(complaint.Type);
+                    listBoxComplaints.Items.Add(complaint.Creator + " " + complaint.Creator.LastName);
                     adminComplaints.Add(complaint);
                 }
             }
@@ -48,15 +48,17 @@ namespace smart_house
             listBoxComplaints.Items.Clear();
             foreach(var c in adminComplaints)
             {
-                listBoxComplaints.Items.Add(c.Type);
+                listBoxComplaints.Items.Add(c.Creator.FirstName + " " + c.Creator.LastName);
             }
         }
 
         private void buttonInfoOfComplaint_Click(object sender, EventArgs e)
         {
-            Complaint complaint = adminComplaints[listBoxComplaints.SelectedIndex];
-
-            MessageBox.Show(complaint.GetInfo());
+            if (listBoxComplaints.SelectedIndex != -1)
+            {
+                Complaint complaint = adminComplaints[listBoxComplaints.SelectedIndex];
+                MessageBox.Show(complaint.GetInfo());
+            }
         }
 
         private void buttonRemoveEvent_Click(object sender, EventArgs e)
@@ -71,15 +73,7 @@ namespace smart_house
                 listBoxEvents.Items.Add(ev.Name);
             }
         }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            SpecialEvent specEvent = app.SpecialEvents[listBoxEvents.SelectedIndex];
-
-            MessageBox.Show(specEvent.GetInfo());
-
-        }
-
+        
         private void buttonCreateEvent_Click(object sender, EventArgs e)
         {
             SpecialEvent newEvent = new SpecialEvent();
@@ -116,5 +110,16 @@ namespace smart_house
         {
             login.Close();
         }
+
+        private void buttonInfoEvent_Click(object sender, EventArgs e)
+        {
+            if (listBoxEvents.SelectedIndex != -1)
+            {
+                SpecialEvent specEvent = app.SpecialEvents[listBoxEvents.SelectedIndex];
+                
+                MessageBox.Show(specEvent.GetInfo());
+            }
+        }
     }
 }
+

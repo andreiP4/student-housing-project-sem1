@@ -12,10 +12,10 @@ using System.Windows.Forms;
 
 namespace smart_house
 {
-    public partial class main : Form
+    public partial class MainForm: Form
     {
         private App _app;
-        private login _login;
+        private LoginForm _login;
         private Student user;
         private List<Complaint> complaintsReceived = new List<Complaint>();
         private List<Activity> activitiesReceived = new List<Activity>();
@@ -23,7 +23,7 @@ namespace smart_house
         private List<SpecialEvent> specialEventsReceived = new List<SpecialEvent>();
         private List<Panel> panels = new List<Panel>();
 
-        public main(App app, login login)
+        public MainForm(App app, LoginForm login)
         {
             InitializeComponent();
             _app = app;
@@ -49,20 +49,21 @@ namespace smart_house
             {
                 foreach (Student s in a.Participants)
                 {
-                    if (s.StudentID == user.StudentID)
+                    if (s.StudentID == user.StudentID && DateTime.Parse(a.Date) > DateTime.Now)
                         activitiesReceived.Add(a);
                 }
             }
 
             foreach (Task t in _app.Tasks)
             {
-                if (t.AssignedStudent.StudentID == user.StudentID)
+                if (t.AssignedStudent.StudentID == user.StudentID && DateTime.Parse(t.Date) > DateTime.Now)
                     tasksReceived.Add(t);
             }
 
             foreach (SpecialEvent se in _app.SpecialEvents)
             {
-                specialEventsReceived.Add(se);
+                if (DateTime.Parse(se.Date) > DateTime.Now)
+                    specialEventsReceived.Add(se);
             }
 
 
@@ -153,7 +154,7 @@ namespace smart_house
 
         private void buttonMainRules_Click(object sender, EventArgs e)
         {
-            rules f2 = new rules(_app, _login);
+            RulesForm f2 = new RulesForm(_app, _login);
             this.Hide();
             f2.ShowDialog();
             this.Close();
@@ -161,7 +162,7 @@ namespace smart_house
 
         private void buttonMainSchedule_Click(object sender, EventArgs e)
         {
-            schedule f3 = new schedule(_app, _login);
+            ScheduleForm f3 = new ScheduleForm(_app, _login);
             this.Hide();
             f3.ShowDialog();
             this.Close();
@@ -169,7 +170,7 @@ namespace smart_house
 
         private void buttonMainComplaints_Click(object sender, EventArgs e)
         {
-            complaints f4 = new complaints(_app, _login);
+            ComplaintsForm f4 = new ComplaintsForm(_app, _login);
             this.Hide();
             f4.ShowDialog();
             this.Close();

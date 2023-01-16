@@ -13,8 +13,8 @@ namespace smart_house
     public partial class UserManagerForm : Form
     {
         private App _app;
-        private login _login;
-        public UserManagerForm(App app, login login)
+        private LoginForm _login;
+        public UserManagerForm(App app, LoginForm login)
         {
             InitializeComponent();
             _app = app;
@@ -97,6 +97,31 @@ namespace smart_house
             {
                 if (s.Username == comboBoxRemoveStudent.SelectedItem.ToString())
                 {
+                    foreach (Complaint c in _app.Complaints)
+                    {
+                        if (c.Creator.StudentID == s.StudentID)
+                            _app.RemoveComplaint(c);
+
+                        foreach (Student st in c.PeopleInvolved)
+                        {
+                            if (s.StudentID == st.StudentID)
+                                c.PeopleInvolved.Remove(st);
+                        }
+                    }
+
+                    foreach (Task t in _app.Tasks)
+                    {
+                        if (t.AssignedStudent.StudentID == s.StudentID)
+                            _app.RemoveTask(t);
+                    }
+
+                    foreach (Activity a in _app.Activities)
+                    {
+                        foreach (Student st in a.Participants)
+                            if (s.StudentID == st.StudentID)
+                                a.Participants.Remove(st);
+                    }
+                    
                     _app.RemoveStudent(s);
                     comboBoxRemoveStudent.Items.Remove(comboBoxRemoveStudent.SelectedItem);
                     ClearFields();

@@ -61,7 +61,7 @@ namespace smart_house
         {
             try
             {
-                using (FileStream ClearFile = new FileStream(filepath, FileMode.Truncate, FileAccess.Write));
+                //using (FileStream ClearFile = new FileStream(filepath, FileMode.Truncate, FileAccess.Write));
                 using (FileStream fs = new FileStream(filepath, FileMode.OpenOrCreate, FileAccess.Write))
                 {
                     Type typeToSerialize = typeof(App);
