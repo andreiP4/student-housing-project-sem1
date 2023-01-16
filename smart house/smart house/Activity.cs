@@ -14,7 +14,7 @@ namespace smart_house
         [DataMember] private int activityID;
         [DataMember] private string name;
         [DataMember] private string description;
-        [DataMember] private DateTime date;
+        [DataMember] private string date;
         [DataMember] private ActivityType type;
         [DataMember] private List<Student> participants;
 
@@ -40,7 +40,7 @@ namespace smart_house
             set => description = value;
         }
 
-        public DateTime Date
+        public string Date
         {
             get => date; 
             set => date = value;
@@ -56,6 +56,17 @@ namespace smart_house
         {
             get => participants; 
             set => participants = value;
+        }
+
+        public string GetInfo()
+        {
+            string info = Name + "\n" + Description + "\n" + Date + "\n" + Type.ToString() + "\n";
+            foreach (Student s in participants)
+            {
+                info = info + s.FirstName + " " + s.LastName + "\n";
+            }
+
+            return info;
         }
     }
 }

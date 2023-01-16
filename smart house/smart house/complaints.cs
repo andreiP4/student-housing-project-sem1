@@ -41,7 +41,7 @@ namespace smart_house
             {
                 foreach (Complaint c in complaintList)
                 {
-                    listBoxComplaints.Items.Add(c.GetInfo());
+                    listBoxComplaints.Items.Add(c.Type.ToString() + " on " + c.Date);
                 }
             }
         }
