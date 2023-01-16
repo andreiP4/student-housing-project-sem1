@@ -14,11 +14,43 @@ namespace smart_house
     {
         private App app;
         private login login;
+        private List<Activity> activitiesReceived = new List<Activity>();
+        private List<Task> tasksReceived = new List<Task>();
+        private List<SpecialEvent> specialEventsReceived = new List<SpecialEvent>();
+
         public schedule(App app, login login)
         {
             InitializeComponent();
             this.app = app;
             this.login = login;
+
+            foreach (Activity a in app.Activities)
+            {
+                foreach (Student s in a.Participants)
+                {
+                    if (s.StudentID == login.LoggedInStudent.StudentID)
+                    {
+                        activitiesReceived.Add(a);
+                        listBoxSchedule.Items.Add(a.Name);
+                    }
+                }
+            }
+
+            foreach (Task t in app.Tasks)
+            {
+                if (t.AssignedStudent.StudentID == login.LoggedInStudent.StudentID)
+                {
+                    tasksReceived.Add(t);
+                    listBoxSchedule.Items.Add(t.Name);
+                }
+                    
+            }
+
+            foreach (SpecialEvent se in app.SpecialEvents)
+            {
+                specialEventsReceived.Add(se);
+                listBoxSchedule.Items.Add(se.Name);
+            }
         }
 
         private void buttonScheduleMaim_Click(object sender, EventArgs e)
@@ -67,6 +99,11 @@ namespace smart_house
             this.Hide();
             addTaskForm.ShowDialog();
             this.Close();
+        }
+
+        private void listBoxSchedule_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }

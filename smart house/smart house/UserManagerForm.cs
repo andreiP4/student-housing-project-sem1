@@ -109,7 +109,7 @@ namespace smart_house
         {
             foreach (Admin a in _app.Admins)
             {
-                if (a.Username == comboBoxRemoveStudent.SelectedItem.ToString())
+                if (a.Username == comboBoxRemoveAdmin.SelectedItem.ToString())
                 {
                     _app.RemoveAdmin(a);
                     comboBoxRemoveAdmin.Items.Remove(comboBoxRemoveAdmin.SelectedItem);
