@@ -128,7 +128,7 @@
             this.adminComp.Location = new System.Drawing.Point(17, 109);
             this.adminComp.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.adminComp.Name = "adminComp";
-            this.adminComp.Size = new System.Drawing.Size(322, 67);
+            this.adminComp.Size = new System.Drawing.Size(367, 55);
             this.adminComp.TabIndex = 16;
             this.adminComp.Text = "Create admin complaint";
             this.adminComp.UseVisualStyleBackColor = true;
@@ -140,7 +140,7 @@
             this.regComp.Location = new System.Drawing.Point(17, 42);
             this.regComp.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.regComp.Name = "regComp";
-            this.regComp.Size = new System.Drawing.Size(322, 57);
+            this.regComp.Size = new System.Drawing.Size(367, 57);
             this.regComp.TabIndex = 13;
             this.regComp.Text = "Create regular complain";
             this.regComp.UseVisualStyleBackColor = true;
@@ -167,18 +167,20 @@
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 10.875F);
-            this.groupBox1.Location = new System.Drawing.Point(434, 172);
+            this.groupBox1.Location = new System.Drawing.Point(460, 172);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(631, 356);
+            this.groupBox1.Size = new System.Drawing.Size(605, 356);
             this.groupBox1.TabIndex = 18;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Information for selected complaint";
             // 
             // textBox1
             // 
+            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.textBox1.Location = new System.Drawing.Point(151, 202);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
+            this.textBox1.ReadOnly = true;
             this.textBox1.Size = new System.Drawing.Size(439, 127);
             this.textBox1.TabIndex = 8;
             // 
@@ -274,7 +276,7 @@
             this.groupBox2.Font = new System.Drawing.Font("Century Gothic", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.groupBox2.Location = new System.Drawing.Point(49, 468);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(363, 184);
+            this.groupBox2.Size = new System.Drawing.Size(405, 184);
             this.groupBox2.TabIndex = 19;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Create a complaint";
