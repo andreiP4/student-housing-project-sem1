@@ -47,57 +47,57 @@
             // 
             this.comboBoxActivityType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxActivityType.FormattingEnabled = true;
-            this.comboBoxActivityType.Location = new System.Drawing.Point(98, 82);
-            this.comboBoxActivityType.Margin = new System.Windows.Forms.Padding(2);
+            this.comboBoxActivityType.Location = new System.Drawing.Point(299, 164);
+            this.comboBoxActivityType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.comboBoxActivityType.Name = "comboBoxActivityType";
-            this.comboBoxActivityType.Size = new System.Drawing.Size(98, 21);
+            this.comboBoxActivityType.Size = new System.Drawing.Size(192, 33);
             this.comboBoxActivityType.TabIndex = 0;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(27, 85);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(157, 169);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(67, 13);
+            this.label1.Size = new System.Drawing.Size(134, 25);
             this.label1.TabIndex = 1;
             this.label1.Text = "Activity type:";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(27, 171);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Location = new System.Drawing.Point(157, 335);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(63, 13);
+            this.label2.Size = new System.Drawing.Size(126, 25);
             this.label2.TabIndex = 2;
             this.label2.Text = "Description:";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(27, 142);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.Location = new System.Drawing.Point(157, 279);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(33, 13);
+            this.label3.Size = new System.Drawing.Size(63, 25);
             this.label3.TabIndex = 3;
             this.label3.Text = "Date:";
             // 
             // textBoxDescription
             // 
-            this.textBoxDescription.Location = new System.Drawing.Point(98, 171);
-            this.textBoxDescription.Margin = new System.Windows.Forms.Padding(2);
+            this.textBoxDescription.Location = new System.Drawing.Point(303, 332);
+            this.textBoxDescription.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxDescription.Multiline = true;
             this.textBoxDescription.Name = "textBoxDescription";
-            this.textBoxDescription.Size = new System.Drawing.Size(98, 57);
+            this.textBoxDescription.Size = new System.Drawing.Size(284, 106);
             this.textBoxDescription.TabIndex = 4;
             // 
             // buttonAdd
             // 
-            this.buttonAdd.Location = new System.Drawing.Point(127, 237);
-            this.buttonAdd.Margin = new System.Windows.Forms.Padding(2);
+            this.buttonAdd.Location = new System.Drawing.Point(449, 472);
+            this.buttonAdd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonAdd.Name = "buttonAdd";
-            this.buttonAdd.Size = new System.Drawing.Size(69, 46);
+            this.buttonAdd.Size = new System.Drawing.Size(138, 88);
             this.buttonAdd.TabIndex = 6;
             this.buttonAdd.Text = "Add";
             this.buttonAdd.UseVisualStyleBackColor = true;
@@ -106,28 +106,28 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(27, 54);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label4.Location = new System.Drawing.Point(157, 110);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(38, 13);
+            this.label4.Size = new System.Drawing.Size(74, 25);
             this.label4.TabIndex = 7;
             this.label4.Text = "Name:";
             // 
             // textBoxName
             // 
-            this.textBoxName.Location = new System.Drawing.Point(98, 51);
-            this.textBoxName.Margin = new System.Windows.Forms.Padding(2);
+            this.textBoxName.Location = new System.Drawing.Point(299, 104);
+            this.textBoxName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxName.Name = "textBoxName";
-            this.textBoxName.Size = new System.Drawing.Size(98, 20);
+            this.textBoxName.Size = new System.Drawing.Size(192, 31);
             this.textBoxName.TabIndex = 8;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(27, 115);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label5.Location = new System.Drawing.Point(157, 227);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(65, 13);
+            this.label5.Size = new System.Drawing.Size(131, 25);
             this.label5.TabIndex = 9;
             this.label5.Text = "Participants:";
             // 
@@ -135,10 +135,10 @@
             // 
             this.comboBoxParticipants.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxParticipants.FormattingEnabled = true;
-            this.comboBoxParticipants.Location = new System.Drawing.Point(98, 112);
-            this.comboBoxParticipants.Margin = new System.Windows.Forms.Padding(2);
+            this.comboBoxParticipants.Location = new System.Drawing.Point(299, 221);
+            this.comboBoxParticipants.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.comboBoxParticipants.Name = "comboBoxParticipants";
-            this.comboBoxParticipants.Size = new System.Drawing.Size(98, 21);
+            this.comboBoxParticipants.Size = new System.Drawing.Size(192, 33);
             this.comboBoxParticipants.TabIndex = 10;
             this.comboBoxParticipants.SelectedIndexChanged += new System.EventHandler(this.comboBoxParticipants_SelectedIndexChanged);
             // 
@@ -146,19 +146,19 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.5F);
-            this.label7.Location = new System.Drawing.Point(49, 15);
-            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label7.Location = new System.Drawing.Point(201, 35);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(125, 25);
+            this.label7.Size = new System.Drawing.Size(240, 48);
             this.label7.TabIndex = 13;
             this.label7.Text = "Add Activity";
             // 
             // buttonBack
             // 
-            this.buttonBack.Location = new System.Drawing.Point(30, 237);
-            this.buttonBack.Margin = new System.Windows.Forms.Padding(2);
+            this.buttonBack.Location = new System.Drawing.Point(93, 472);
+            this.buttonBack.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonBack.Name = "buttonBack";
-            this.buttonBack.Size = new System.Drawing.Size(69, 46);
+            this.buttonBack.Size = new System.Drawing.Size(138, 88);
             this.buttonBack.TabIndex = 14;
             this.buttonBack.Text = "Go back";
             this.buttonBack.UseVisualStyleBackColor = true;
@@ -167,16 +167,17 @@
             // dateTimePicker1
             // 
             this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dateTimePicker1.Location = new System.Drawing.Point(98, 139);
+            this.dateTimePicker1.Location = new System.Drawing.Point(299, 273);
+            this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(98, 20);
+            this.dateTimePicker1.Size = new System.Drawing.Size(192, 31);
             this.dateTimePicker1.TabIndex = 15;
             // 
             // AddActivityForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(226, 295);
+            this.ClientSize = new System.Drawing.Size(683, 618);
             this.Controls.Add(this.dateTimePicker1);
             this.Controls.Add(this.buttonBack);
             this.Controls.Add(this.label7);
@@ -190,7 +191,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.comboBoxActivityType);
-            this.Margin = new System.Windows.Forms.Padding(2);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "AddActivityForm";
             this.Text = "addActivity";
             this.ResumeLayout(false);

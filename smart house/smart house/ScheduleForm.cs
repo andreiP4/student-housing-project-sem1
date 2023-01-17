@@ -112,6 +112,8 @@ namespace smart_house
                 labelPeople.Text = selectedTask.AssignedStudent.FirstName + " " + selectedTask.AssignedStudent.LastName;
                 textBoxDescription.Text = selectedTask.Description;
             }
+            listBoxActivities.SelectedIndex = -1;
+            listBoxSpecialEvents.SelectedIndex = -1;
         }
 
         private void listBoxActivities_SelectedIndexChanged(object sender, EventArgs e)
@@ -131,6 +133,8 @@ namespace smart_house
                 }
                 textBoxDescription.Text = selectedActivity.Description;
             }
+            listBoxSpecialEvents.SelectedIndex = -1;
+            listBoxTasks.SelectedIndex = -1;
         }
 
         private void listBoxSpecialEvents_SelectedIndexChanged(object sender, EventArgs e)
@@ -145,6 +149,8 @@ namespace smart_house
                 labelPeople.Text = "(none)";
                 textBoxDescription.Text = selectedSpecialEvent.Description;
             }
+            listBoxActivities.SelectedIndex = -1;
+            listBoxTasks.SelectedIndex = -1;
         }
     }
 }

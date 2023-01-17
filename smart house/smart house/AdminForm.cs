@@ -25,7 +25,7 @@ namespace smart_house
             {
                 if(complaint.ToAdmin == true)
                 {
-                    listBoxComplaints.Items.Add(complaint.Creator + " " + complaint.Creator.LastName);
+                    listBoxComplaints.Items.Add(complaint.Type.ToString() + " on " + complaint.Date);
                     adminComplaints.Add(complaint);
                 }
             }

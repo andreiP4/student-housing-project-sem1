@@ -63,6 +63,7 @@ namespace smart_house
             Enum.TryParse(comboBoxActivityType.SelectedItem.ToString(), out ActivityType selectedActivityType);
 
             Activity a = new Activity();
+            a.Name = name;
             a.Description = description;
             a.Date = date;
             a.Type = selectedActivityType;

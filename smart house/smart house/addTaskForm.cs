@@ -42,6 +42,7 @@ namespace smart_house
             Student assignedStudent = _app.Students[comboBoxAssignedStudent.SelectedIndex];
 
             Task t = new Task();
+            t.Name = name;
             t.Description = description;
             t.Date = date;
             t.Type = selectedTaskType;
