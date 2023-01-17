@@ -47,10 +47,10 @@
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Century Gothic", 13.875F);
-            this.label1.Location = new System.Drawing.Point(340, 148);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(170, 77);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(219, 44);
+            this.label1.Size = new System.Drawing.Size(111, 22);
             this.label1.TabIndex = 0;
             this.label1.Text = "House rules";
             // 
@@ -60,10 +60,10 @@
             this.buttonRulesComplaints.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonRulesComplaints.Font = new System.Drawing.Font("Century Gothic", 9.875F);
             this.buttonRulesComplaints.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonRulesComplaints.Location = new System.Drawing.Point(833, 35);
-            this.buttonRulesComplaints.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.buttonRulesComplaints.Location = new System.Drawing.Point(416, 18);
+            this.buttonRulesComplaints.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonRulesComplaints.Name = "buttonRulesComplaints";
-            this.buttonRulesComplaints.Size = new System.Drawing.Size(205, 99);
+            this.buttonRulesComplaints.Size = new System.Drawing.Size(102, 51);
             this.buttonRulesComplaints.TabIndex = 7;
             this.buttonRulesComplaints.Text = "Complaints page";
             this.buttonRulesComplaints.UseVisualStyleBackColor = false;
@@ -75,10 +75,10 @@
             this.buttonRulesSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonRulesSchedule.Font = new System.Drawing.Font("Century Gothic", 9.875F);
             this.buttonRulesSchedule.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonRulesSchedule.Location = new System.Drawing.Point(577, 35);
-            this.buttonRulesSchedule.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.buttonRulesSchedule.Location = new System.Drawing.Point(288, 18);
+            this.buttonRulesSchedule.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonRulesSchedule.Name = "buttonRulesSchedule";
-            this.buttonRulesSchedule.Size = new System.Drawing.Size(208, 99);
+            this.buttonRulesSchedule.Size = new System.Drawing.Size(104, 51);
             this.buttonRulesSchedule.TabIndex = 6;
             this.buttonRulesSchedule.Text = "Schedule page";
             this.buttonRulesSchedule.UseVisualStyleBackColor = false;
@@ -90,10 +90,10 @@
             this.buttonRulesRules.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonRulesRules.Font = new System.Drawing.Font("Century Gothic", 9.875F);
             this.buttonRulesRules.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonRulesRules.Location = new System.Drawing.Point(327, 35);
-            this.buttonRulesRules.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.buttonRulesRules.Location = new System.Drawing.Point(164, 18);
+            this.buttonRulesRules.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonRulesRules.Name = "buttonRulesRules";
-            this.buttonRulesRules.Size = new System.Drawing.Size(213, 99);
+            this.buttonRulesRules.Size = new System.Drawing.Size(106, 51);
             this.buttonRulesRules.TabIndex = 5;
             this.buttonRulesRules.Text = "House overview";
             this.buttonRulesRules.UseVisualStyleBackColor = false;
@@ -104,10 +104,10 @@
             this.buttonRulesMain.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonRulesMain.Font = new System.Drawing.Font("Century Gothic", 9.875F);
             this.buttonRulesMain.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.buttonRulesMain.Location = new System.Drawing.Point(70, 35);
-            this.buttonRulesMain.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.buttonRulesMain.Location = new System.Drawing.Point(35, 18);
+            this.buttonRulesMain.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.buttonRulesMain.Name = "buttonRulesMain";
-            this.buttonRulesMain.Size = new System.Drawing.Size(211, 99);
+            this.buttonRulesMain.Size = new System.Drawing.Size(106, 51);
             this.buttonRulesMain.TabIndex = 4;
             this.buttonRulesMain.Text = "Main page";
             this.buttonRulesMain.UseVisualStyleBackColor = false;
@@ -118,21 +118,21 @@
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Century Gothic", 11.875F);
-            this.label2.Location = new System.Drawing.Point(809, 153);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Location = new System.Drawing.Point(404, 80);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(267, 39);
+            this.label2.Size = new System.Drawing.Size(133, 21);
             this.label2.TabIndex = 8;
             this.label2.Text = "House members";
             // 
             // listBoxStudents
             // 
             this.listBoxStudents.FormattingEnabled = true;
-            this.listBoxStudents.ItemHeight = 25;
-            this.listBoxStudents.Location = new System.Drawing.Point(816, 227);
-            this.listBoxStudents.Margin = new System.Windows.Forms.Padding(4);
+            this.listBoxStudents.HorizontalScrollbar = true;
+            this.listBoxStudents.Location = new System.Drawing.Point(408, 118);
+            this.listBoxStudents.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.listBoxStudents.Name = "listBoxStudents";
-            this.listBoxStudents.Size = new System.Drawing.Size(240, 154);
+            this.listBoxStudents.Size = new System.Drawing.Size(122, 82);
             this.listBoxStudents.TabIndex = 10;
             this.listBoxStudents.DoubleClick += new System.EventHandler(this.listBoxStudents_DoubleClick);
             // 
@@ -148,40 +148,41 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.buttonRulesComplaints);
             this.panel1.Controls.Add(this.buttonRulesSchedule);
-            this.panel1.Location = new System.Drawing.Point(51, 40);
-            this.panel1.Margin = new System.Windows.Forms.Padding(6);
+            this.panel1.Location = new System.Drawing.Point(26, 21);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1096, 627);
+            this.panel1.Size = new System.Drawing.Size(548, 326);
             this.panel1.TabIndex = 11;
             // 
             // labelHouseRules
             // 
             this.labelHouseRules.AutoSize = true;
-            this.labelHouseRules.Location = new System.Drawing.Point(865, 444);
+            this.labelHouseRules.Location = new System.Drawing.Point(432, 231);
+            this.labelHouseRules.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelHouseRules.Name = "labelHouseRules";
-            this.labelHouseRules.Size = new System.Drawing.Size(0, 25);
+            this.labelHouseRules.Size = new System.Drawing.Size(0, 13);
             this.labelHouseRules.TabIndex = 13;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(38, 203);
-            this.label3.MaximumSize = new System.Drawing.Size(771, 0);
+            this.label3.Location = new System.Drawing.Point(19, 106);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.MaximumSize = new System.Drawing.Size(386, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(771, 350);
+            this.label3.Size = new System.Drawing.Size(383, 182);
             this.label3.TabIndex = 12;
             this.label3.Text = resources.GetString("label3.Text");
             // 
-            // rules
+            // RulesForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::smart_house.Properties.Resources.housing3;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1200, 704);
+            this.ClientSize = new System.Drawing.Size(600, 366);
             this.Controls.Add(this.panel1);
-            this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.Name = "rules";
+            this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.Name = "RulesForm";
             this.Text = "Form2";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rules_FormClosing);
             this.panel1.ResumeLayout(false);

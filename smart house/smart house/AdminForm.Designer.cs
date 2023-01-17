@@ -77,6 +77,7 @@
             // listBoxComplaints
             // 
             this.listBoxComplaints.FormattingEnabled = true;
+            this.listBoxComplaints.HorizontalScrollbar = true;
             this.listBoxComplaints.Location = new System.Drawing.Point(15, 10);
             this.listBoxComplaints.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxComplaints.Name = "listBoxComplaints";
@@ -177,6 +178,7 @@
             // listBoxEvents
             // 
             this.listBoxEvents.FormattingEnabled = true;
+            this.listBoxEvents.HorizontalScrollbar = true;
             this.listBoxEvents.Location = new System.Drawing.Point(21, 16);
             this.listBoxEvents.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxEvents.Name = "listBoxEvents";
