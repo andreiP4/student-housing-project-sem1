@@ -53,13 +53,14 @@ namespace smart_house
 
         public string GetInfo()
         {
-            string info = "Name: " + Name + "\n" + "Description: " + Description + "\n" + "Date: " + Date + "\n" + "Type: " + Type.ToString() + "\n";
+            string info = "Activity\n\nName: " + Name + "\n" + "Date: " + Date + "\n" + "Type: " + Type.ToString() + "\n" + "Participants: ";
             info = info + participants[0].FirstName + " " + participants[0].LastName;
             for (int i = 1; i < participants.Count; i++)
             {
                 info = info + ", " + participants[i].FirstName + " " + participants[i].LastName;
             }
 
+            info = info + "\nDescription: " + Description + "\n";
             return info;
         }
     }

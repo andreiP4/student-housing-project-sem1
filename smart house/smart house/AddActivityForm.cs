@@ -13,18 +13,22 @@ namespace smart_house
 {
     public partial class AddActivityForm : Form
     {
-        App _app;
-        LoginForm _login;
-        List<Student> participants = new List<Student>();
-        List<Student> students;
+        private App _app;
+        private LoginForm _login;
+        private List<Student> participants = new List<Student>();
+        private List<Student> students = new List<Student>();
         public AddActivityForm(App app, LoginForm login)
         {
             InitializeComponent();
             _app = app;
             _login = login;
 
-            students = _app.Students;
-
+            foreach (Student s in _app.Students)
+            {
+                if (_login.LoggedInStudent.AddressID == s.AddressID)
+                    students.Add(s);
+            }
+            
             foreach (var person in students)
             {
                 comboBoxParticipants.Items.Add(person.FirstName + " " + person.LastName);
@@ -35,7 +39,6 @@ namespace smart_house
                 comboBoxActivityType.Items.Add(activitytype);
             }
 
-            
         }
         private void comboBoxParticipants_SelectedIndexChanged(object sender, EventArgs e)
         {

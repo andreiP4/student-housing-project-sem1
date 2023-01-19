@@ -65,7 +65,7 @@
             this.buttonRulesComplaints.Name = "buttonRulesComplaints";
             this.buttonRulesComplaints.Size = new System.Drawing.Size(102, 51);
             this.buttonRulesComplaints.TabIndex = 7;
-            this.buttonRulesComplaints.Text = "Complaints page";
+            this.buttonRulesComplaints.Text = "Complaints";
             this.buttonRulesComplaints.UseVisualStyleBackColor = false;
             this.buttonRulesComplaints.Click += new System.EventHandler(this.buttonRulesComplaints_Click);
             // 
@@ -80,7 +80,7 @@
             this.buttonRulesSchedule.Name = "buttonRulesSchedule";
             this.buttonRulesSchedule.Size = new System.Drawing.Size(104, 51);
             this.buttonRulesSchedule.TabIndex = 6;
-            this.buttonRulesSchedule.Text = "Schedule page";
+            this.buttonRulesSchedule.Text = "Schedule";
             this.buttonRulesSchedule.UseVisualStyleBackColor = false;
             this.buttonRulesSchedule.Click += new System.EventHandler(this.buttonRulesSchedule_Click);
             // 
@@ -109,7 +109,7 @@
             this.buttonRulesMain.Name = "buttonRulesMain";
             this.buttonRulesMain.Size = new System.Drawing.Size(106, 51);
             this.buttonRulesMain.TabIndex = 4;
-            this.buttonRulesMain.Text = "Main page";
+            this.buttonRulesMain.Text = "Reminders";
             this.buttonRulesMain.UseVisualStyleBackColor = false;
             this.buttonRulesMain.Click += new System.EventHandler(this.buttonRulesMain_Click);
             // 
@@ -128,9 +128,8 @@
             // listBoxStudents
             // 
             this.listBoxStudents.FormattingEnabled = true;
-            this.listBoxStudents.HorizontalScrollbar = true;
             this.listBoxStudents.Location = new System.Drawing.Point(408, 118);
-            this.listBoxStudents.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.listBoxStudents.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxStudents.Name = "listBoxStudents";
             this.listBoxStudents.Size = new System.Drawing.Size(122, 82);
             this.listBoxStudents.TabIndex = 10;
@@ -183,7 +182,8 @@
             this.Controls.Add(this.panel1);
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "RulesForm";
-            this.Text = "Form2";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "House overview";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.rules_FormClosing);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

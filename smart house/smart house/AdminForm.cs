@@ -48,7 +48,7 @@ namespace smart_house
             listBoxComplaints.Items.Clear();
             foreach(var c in adminComplaints)
             {
-                listBoxComplaints.Items.Add(c.Creator.FirstName + " " + c.Creator.LastName);
+                listBoxComplaints.Items.Add(complaint.Type.ToString() + " on " + complaint.Date);
             }
         }
 
@@ -57,7 +57,7 @@ namespace smart_house
             if (listBoxComplaints.SelectedIndex != -1)
             {
                 Complaint complaint = adminComplaints[listBoxComplaints.SelectedIndex];
-                MessageBox.Show(complaint.GetInfo());
+                MessageBox.Show(complaint.GetAdminInfo());
             }
         }
 

@@ -31,7 +31,7 @@ namespace smart_house
 
             foreach (Student s in _app.Students)
             {
-                if (s != user)
+                if (s != user && s.AddressID == user.AddressID)
                     students.Add(s);
             }
 
@@ -66,7 +66,7 @@ namespace smart_house
             c.PeopleInvolved = peopleInvolved;
             _app.AddComplaint(c);
 
-            MainForm f1 = new MainForm(_app, _login);
+            ComplaintsForm f1 = new ComplaintsForm(_app, _login);
             this.Hide();
             f1.ShowDialog();
             this.Close();
@@ -78,13 +78,18 @@ namespace smart_house
 
         private void AdminComboProblem_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
+        }
+
+        private void AdminComboPerson_SelectedIndexChanged(object sender, EventArgs e)
+        {
             int index = AdminComboPerson.SelectedIndex;
             if (index != -1)
             {
                 bool personFound = false;
                 foreach (Student s in peopleInvolved)
                 {
-                    if (students[AdminComboPerson.SelectedIndex] == s)
+                    if (students[index] == s)
                         personFound = true;
                 }
                 if (!personFound)

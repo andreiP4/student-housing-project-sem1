@@ -140,15 +140,14 @@
             // 
             this.CommTextBox.Location = new System.Drawing.Point(129, 168);
             this.CommTextBox.Margin = new System.Windows.Forms.Padding(2);
-            this.CommTextBox.Multiline = true;
             this.CommTextBox.Name = "CommTextBox";
-            this.CommTextBox.Size = new System.Drawing.Size(92, 61);
+            this.CommTextBox.Size = new System.Drawing.Size(92, 20);
             this.CommTextBox.TabIndex = 10;
             // 
             // checkBoxAnonimity
             // 
             this.checkBoxAnonimity.AutoSize = true;
-            this.checkBoxAnonimity.Location = new System.Drawing.Point(75, 234);
+            this.checkBoxAnonimity.Location = new System.Drawing.Point(73, 204);
             this.checkBoxAnonimity.Name = "checkBoxAnonimity";
             this.checkBoxAnonimity.Size = new System.Drawing.Size(110, 17);
             this.checkBoxAnonimity.TabIndex = 11;
@@ -182,7 +181,8 @@
             this.Controls.Add(this.label1);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "AddComplaintForm";
-            this.Text = "regular";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Add Complaint";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.regularComplaint_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();

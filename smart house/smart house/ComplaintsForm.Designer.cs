@@ -63,7 +63,7 @@
             this.buttonComplaintsComplaints.Name = "buttonComplaintsComplaints";
             this.buttonComplaintsComplaints.Size = new System.Drawing.Size(112, 53);
             this.buttonComplaintsComplaints.TabIndex = 7;
-            this.buttonComplaintsComplaints.Text = "Complaints Page";
+            this.buttonComplaintsComplaints.Text = "Complaints";
             this.buttonComplaintsComplaints.UseVisualStyleBackColor = false;
             // 
             // buttonComplaintsSchedule
@@ -77,7 +77,7 @@
             this.buttonComplaintsSchedule.Name = "buttonComplaintsSchedule";
             this.buttonComplaintsSchedule.Size = new System.Drawing.Size(112, 53);
             this.buttonComplaintsSchedule.TabIndex = 6;
-            this.buttonComplaintsSchedule.Text = "Schedule Page";
+            this.buttonComplaintsSchedule.Text = "Schedule";
             this.buttonComplaintsSchedule.UseVisualStyleBackColor = false;
             this.buttonComplaintsSchedule.Click += new System.EventHandler(this.buttonComplaintsSchedule_Click);
             // 
@@ -107,7 +107,7 @@
             this.buttonComplaintsMain.Name = "buttonComplaintsMain";
             this.buttonComplaintsMain.Size = new System.Drawing.Size(106, 53);
             this.buttonComplaintsMain.TabIndex = 4;
-            this.buttonComplaintsMain.Text = "Main page";
+            this.buttonComplaintsMain.Text = "Reminders";
             this.buttonComplaintsMain.UseVisualStyleBackColor = false;
             this.buttonComplaintsMain.Click += new System.EventHandler(this.buttonComplaintsMain_Click);
             // 
@@ -149,7 +149,6 @@
             // listBoxComplaints
             // 
             this.listBoxComplaints.FormattingEnabled = true;
-            this.listBoxComplaints.HorizontalScrollbar = true;
             this.listBoxComplaints.Location = new System.Drawing.Point(24, 113);
             this.listBoxComplaints.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxComplaints.Name = "listBoxComplaints";
@@ -168,11 +167,11 @@
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 10.875F);
-            this.groupBox1.Location = new System.Drawing.Point(230, 89);
+            this.groupBox1.Location = new System.Drawing.Point(230, 81);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox1.Size = new System.Drawing.Size(302, 250);
+            this.groupBox1.Size = new System.Drawing.Size(302, 258);
             this.groupBox1.TabIndex = 18;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Information for selected complaint";
@@ -306,7 +305,8 @@
             this.Controls.Add(this.panel1);
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "ComplaintsForm";
-            this.Text = "complaints";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Complaints";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.complaints_FormClosing);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();

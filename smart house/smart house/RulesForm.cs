@@ -24,7 +24,8 @@ namespace smart_house
 
             foreach(Student student in app.Students)
             {
-                listBoxStudents.Items.Add(student.FirstName + " " + student.LastName);
+                if (login.LoggedInStudent.AddressID == student.AddressID)
+                    listBoxStudents.Items.Add(student.FirstName + " " + student.LastName);
             }
         }
 

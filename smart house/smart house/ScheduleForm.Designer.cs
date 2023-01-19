@@ -72,7 +72,7 @@
             // buttonScheduleAddActivity
             // 
             this.buttonScheduleAddActivity.Location = new System.Drawing.Point(12, 43);
-            this.buttonScheduleAddActivity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonScheduleAddActivity.Margin = new System.Windows.Forms.Padding(2);
             this.buttonScheduleAddActivity.Name = "buttonScheduleAddActivity";
             this.buttonScheduleAddActivity.Size = new System.Drawing.Size(170, 26);
             this.buttonScheduleAddActivity.TabIndex = 13;
@@ -83,7 +83,7 @@
             // buttonAddTask
             // 
             this.buttonAddTask.Location = new System.Drawing.Point(12, 16);
-            this.buttonAddTask.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonAddTask.Margin = new System.Windows.Forms.Padding(2);
             this.buttonAddTask.Name = "buttonAddTask";
             this.buttonAddTask.Size = new System.Drawing.Size(170, 24);
             this.buttonAddTask.TabIndex = 14;
@@ -96,7 +96,7 @@
             this.listBoxTasks.FormattingEnabled = true;
             this.listBoxTasks.HorizontalScrollbar = true;
             this.listBoxTasks.Location = new System.Drawing.Point(21, 120);
-            this.listBoxTasks.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.listBoxTasks.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxTasks.Name = "listBoxTasks";
             this.listBoxTasks.Size = new System.Drawing.Size(75, 121);
             this.listBoxTasks.TabIndex = 15;
@@ -114,30 +114,33 @@
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Location = new System.Drawing.Point(264, 99);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Location = new System.Drawing.Point(264, 79);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox1.Size = new System.Drawing.Size(276, 216);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Size = new System.Drawing.Size(276, 236);
             this.groupBox1.TabIndex = 16;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Information about event";
             // 
             // textBoxDescription
             // 
-            this.textBoxDescription.Location = new System.Drawing.Point(76, 111);
-            this.textBoxDescription.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxDescription.Location = new System.Drawing.Point(78, 146);
+            this.textBoxDescription.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxDescription.Multiline = true;
             this.textBoxDescription.Name = "textBoxDescription";
             this.textBoxDescription.ReadOnly = true;
-            this.textBoxDescription.Size = new System.Drawing.Size(186, 75);
+            this.textBoxDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.textBoxDescription.Size = new System.Drawing.Size(186, 86);
             this.textBoxDescription.TabIndex = 9;
             // 
             // labelType
             // 
             this.labelType.AutoSize = true;
             this.labelType.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelType.Location = new System.Drawing.Point(53, 44);
+            this.labelType.Location = new System.Drawing.Point(55, 54);
             this.labelType.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelType.Name = "labelType";
             this.labelType.Size = new System.Drawing.Size(85, 13);
@@ -148,7 +151,7 @@
             // 
             this.labelDate.AutoSize = true;
             this.labelDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelDate.Location = new System.Drawing.Point(53, 68);
+            this.labelDate.Location = new System.Drawing.Point(55, 78);
             this.labelDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelDate.Name = "labelDate";
             this.labelDate.Size = new System.Drawing.Size(85, 13);
@@ -157,12 +160,11 @@
             // 
             // labelPeople
             // 
-            this.labelPeople.AutoSize = true;
             this.labelPeople.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelPeople.Location = new System.Drawing.Point(53, 89);
+            this.labelPeople.Location = new System.Drawing.Point(55, 99);
             this.labelPeople.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelPeople.Name = "labelPeople";
-            this.labelPeople.Size = new System.Drawing.Size(85, 13);
+            this.labelPeople.Size = new System.Drawing.Size(209, 41);
             this.labelPeople.TabIndex = 6;
             this.labelPeople.Text = "(not selected)";
             // 
@@ -170,7 +172,7 @@
             // 
             this.labelName.AutoSize = true;
             this.labelName.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelName.Location = new System.Drawing.Point(53, 21);
+            this.labelName.Location = new System.Drawing.Point(55, 31);
             this.labelName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelName.Name = "labelName";
             this.labelName.Size = new System.Drawing.Size(85, 13);
@@ -180,7 +182,8 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(10, 112);
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(12, 149);
             this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(63, 13);
@@ -190,7 +193,8 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(10, 89);
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(12, 99);
             this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(43, 13);
@@ -200,7 +204,8 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(10, 68);
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(12, 78);
             this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(33, 13);
@@ -210,7 +215,8 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(10, 44);
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(12, 54);
             this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(34, 13);
@@ -220,7 +226,8 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(10, 21);
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(12, 31);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(38, 13);
@@ -232,9 +239,9 @@
             this.groupBox2.Controls.Add(this.buttonAddTask);
             this.groupBox2.Controls.Add(this.buttonScheduleAddActivity);
             this.groupBox2.Location = new System.Drawing.Point(37, 252);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
             this.groupBox2.Size = new System.Drawing.Size(193, 77);
             this.groupBox2.TabIndex = 17;
             this.groupBox2.TabStop = false;
@@ -256,7 +263,7 @@
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Location = new System.Drawing.Point(16, 6);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(558, 337);
             this.panel1.TabIndex = 18;
@@ -292,7 +299,7 @@
             this.buttonScheduleComplaints.Name = "buttonScheduleComplaints";
             this.buttonScheduleComplaints.Size = new System.Drawing.Size(102, 51);
             this.buttonScheduleComplaints.TabIndex = 24;
-            this.buttonScheduleComplaints.Text = "Complaints page";
+            this.buttonScheduleComplaints.Text = "Complaints";
             this.buttonScheduleComplaints.UseVisualStyleBackColor = false;
             this.buttonScheduleComplaints.Click += new System.EventHandler(this.buttonScheduleComplaints_Click);
             // 
@@ -307,7 +314,7 @@
             this.buttonScheduleSchedule.Name = "buttonScheduleSchedule";
             this.buttonScheduleSchedule.Size = new System.Drawing.Size(104, 51);
             this.buttonScheduleSchedule.TabIndex = 23;
-            this.buttonScheduleSchedule.Text = "Schedule page";
+            this.buttonScheduleSchedule.Text = "Schedule";
             this.buttonScheduleSchedule.UseVisualStyleBackColor = false;
             // 
             // buttonScheduleRules
@@ -336,7 +343,7 @@
             this.buttonScheduleMain.Name = "buttonScheduleMain";
             this.buttonScheduleMain.Size = new System.Drawing.Size(106, 51);
             this.buttonScheduleMain.TabIndex = 21;
-            this.buttonScheduleMain.Text = "Main page";
+            this.buttonScheduleMain.Text = "Reminders";
             this.buttonScheduleMain.UseVisualStyleBackColor = false;
             this.buttonScheduleMain.Click += new System.EventHandler(this.buttonScheduleMain_Click);
             // 
@@ -355,7 +362,7 @@
             this.listBoxSpecialEvents.FormattingEnabled = true;
             this.listBoxSpecialEvents.HorizontalScrollbar = true;
             this.listBoxSpecialEvents.Location = new System.Drawing.Point(179, 120);
-            this.listBoxSpecialEvents.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.listBoxSpecialEvents.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxSpecialEvents.Name = "listBoxSpecialEvents";
             this.listBoxSpecialEvents.Size = new System.Drawing.Size(75, 121);
             this.listBoxSpecialEvents.TabIndex = 19;
@@ -366,7 +373,7 @@
             this.listBoxActivities.FormattingEnabled = true;
             this.listBoxActivities.HorizontalScrollbar = true;
             this.listBoxActivities.Location = new System.Drawing.Point(100, 120);
-            this.listBoxActivities.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.listBoxActivities.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxActivities.Name = "listBoxActivities";
             this.listBoxActivities.Size = new System.Drawing.Size(75, 121);
             this.listBoxActivities.TabIndex = 18;
@@ -382,7 +389,8 @@
             this.Controls.Add(this.panel1);
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "ScheduleForm";
-            this.Text = "schedule";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Schedule";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.schedule_FormClosing);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();

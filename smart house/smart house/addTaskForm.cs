@@ -27,7 +27,8 @@ namespace smart_house
             }
             foreach (var student in _app.Students)
             {
-                comboBoxAssignedStudent.Items.Add(student.FirstName + " " + student.LastName);
+                if (_login.LoggedInStudent.AddressID == student.AddressID)
+                    comboBoxAssignedStudent.Items.Add(student.FirstName + " " + student.LastName);
             }
 
         }

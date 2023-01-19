@@ -372,7 +372,8 @@
             this.Controls.Add(this.groupBoxAddStudent);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "UserManagerForm";
-            this.Text = "UserManager";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Manager page";
             this.groupBoxAddStudent.ResumeLayout(false);
             this.groupBoxAddStudent.PerformLayout();
             this.groupBoxAddAdmin.ResumeLayout(false);

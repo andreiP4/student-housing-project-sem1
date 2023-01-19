@@ -87,7 +87,7 @@ namespace smart_house
         private void buttonBackToLogin_Click(object sender, EventArgs e)
         {
             this.Hide();
-            _login.ShowDialog();
+            _login.Show();
             this.Close();
         }
 

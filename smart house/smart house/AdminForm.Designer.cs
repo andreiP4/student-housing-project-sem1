@@ -77,7 +77,6 @@
             // listBoxComplaints
             // 
             this.listBoxComplaints.FormattingEnabled = true;
-            this.listBoxComplaints.HorizontalScrollbar = true;
             this.listBoxComplaints.Location = new System.Drawing.Point(15, 10);
             this.listBoxComplaints.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxComplaints.Name = "listBoxComplaints";
@@ -178,7 +177,6 @@
             // listBoxEvents
             // 
             this.listBoxEvents.FormattingEnabled = true;
-            this.listBoxEvents.HorizontalScrollbar = true;
             this.listBoxEvents.Location = new System.Drawing.Point(21, 16);
             this.listBoxEvents.Margin = new System.Windows.Forms.Padding(2);
             this.listBoxEvents.Name = "listBoxEvents";
@@ -363,7 +361,8 @@
             this.Controls.Add(this.label1);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "AdminForm";
-            this.Text = "AdminForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Admin page";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.AdminForm_FormClosing);
             this.groupBox1.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);

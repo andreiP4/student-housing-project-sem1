@@ -31,7 +31,7 @@ namespace smart_house
             user = _login.LoggedInStudent;
             foreach (Student s in _app.Students)
             {
-                if (s != user)
+                if (s != user && s.AddressID == user.AddressID)
                     students.Add(s);
             }
 

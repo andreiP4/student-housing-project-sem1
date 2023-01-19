@@ -54,7 +54,7 @@ namespace smart_house
 
         public string GetInfo()
         {
-            string info = "Name: " + Name + "\n" + "Description: " + Description + "\n" + "Date: " + Date + "\n" + "Type: " + Type.ToString() + "\n" + "Assigned student: " + AssignedStudent.FirstName + " " + AssignedStudent.LastName;
+            string info = "Task\n\nName: " + Name + "\n" + "Date: " + Date + "\n" + "Type: " + Type.ToString() + "\n" + "Assigned student: " + AssignedStudent.FirstName + " " + AssignedStudent.LastName + "\nDescription: " + Description;
             return info;
         }
     }

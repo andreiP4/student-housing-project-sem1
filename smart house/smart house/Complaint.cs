@@ -67,18 +67,30 @@ namespace smart_house
 
         public string GetInfo()
         {
-            string info = "Type: " + Type.ToString() + "\n" + "Date: " + Date + "\n" + "People involved: ";
-            info = info + peopleInvolved[0].FirstName + " " + peopleInvolved[0].LastName;
+            string info = "Complaint\n\nDate: " + Date + "\nType: " + Type.ToString() + "\n";
+
+            if (Anonymity)
+                info = info + "Creator: Anonymous" + "\n";
+            else info = info + "Creator: " + Creator.FirstName + " " + Creator.LastName + "\n";
+
+            info = info + "Comment: " + Comment;
+            return info;
+        }
+
+        public string GetAdminInfo()
+        {
+            string info = "Complaint\n\nDate: " + Date + "\nType: " + Type.ToString() + "\n";
+
+            if (Anonymity)
+                info = info + "Creator: Anonymous" + "\n";
+            else info = info + "Creator: " + Creator.FirstName + " " + Creator.LastName + "\nPeople involved: " + peopleInvolved[0].FirstName + " " + peopleInvolved[0].LastName;
+
             for (int i = 1; i < peopleInvolved.Count; i++)
             {
                 info = info + ", " + peopleInvolved[i].FirstName + " " + peopleInvolved[i].LastName;
             }
-
-            if (Anonymity)
-                info = info + "\nCreator: Anonymous" + "\n";
-            else info = info + "\nCreator: " + Creator.FirstName + " " + Creator.LastName + "\n";
-
-            info = info + Comment;
+            
+            info = info + "\nComment: " + Comment;
             return info;
         }
     }

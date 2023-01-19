@@ -45,7 +45,7 @@ namespace smart_house
 
         public string GetInfo()
         {
-            return "Name: " + Name + "\nDescription: " + Description + "\nType: " + Type + "\nDate: " + Date;
+            return "Event\n\nName: " + Name + "\nDate: " + Date + "\nType: " + Type + "\nDescription: " + Description;
 
         }
     }
